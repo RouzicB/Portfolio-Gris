@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { m, type Variants } from "framer-motion";
+import { AnimatePresence, m, type Variants } from "framer-motion";
 import { pad } from "../../lib/journey";
 import { projectCategories } from "../../data/projects";
 import type { ProjectCard, ProjectCategory } from "../../types";
@@ -48,9 +48,11 @@ const SIGNATURE: Record<ProjectCategory, CSSProperties> = {
 type Page = { cat: ProjectCategory; label: string; total: number; cards: { project: ProjectCard; number: number; thumb: number }[] };
 
 /**
- * 06 — Projets : une galerie d'arches, page par page, chaque page dans le cadre de sa famille.
+ * 06 — Projets : une galerie d'arches, page par page, dans le cadre de leur famille.
  * Le cadre entoure les cartes d'une même famille (design & UX/UI, puis développement) : un filet fin, un onglet au nom
- * de la famille posé sur le filet, et une signature discrète dans son fond. Une page ne mélange jamais les deux familles.
+ * de la famille posé sur le filet, et une signature discrète dans son fond. Il reste en place tant qu'on parcourt la
+ * même famille (seules les cartes défilent) et ne change qu'en passant de l'une à l'autre. Une page ne mélange jamais
+ * les deux familles.
  * Chaque projet est une arche de verre dépoli, sa mise en scène dans la fenêtre et une pierre de clé au sommet.
  * Grandes flèches de part et d'autre de la galerie ; dessous, une frise de losanges regroupés par famille (le nom d'une
  * famille y mène directement). Glissement au doigt ou geste horizontal du trackpad pour parcourir le reste.
@@ -58,7 +60,8 @@ type Page = { cat: ProjectCategory; label: string; total: number; cards: { proje
 export default function Projets({ cards }: { cards: ProjectCard[] }) {
   const viewRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1200);
-  const perPage = perPageFor(width - 24);
+  // La largeur mesurée est celle de l'intérieur du cadre (marges de défilement comprises : 2 × 8 px)
+  const perPage = perPageFor(width - 16);
   const [page, setPage] = useState(0);
 
   // Pages : chaque famille découpée en pages de `perPage` cartes (la dernière peut être incomplète, centrée)
@@ -93,9 +96,8 @@ export default function Projets({ cards }: { cards: ProjectCard[] }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const framePad = width < 600 ? FRAME_PAD.phone : FRAME_PAD.wide;
-  // clientWidth compte la marge intérieure du cadre de défilement (px-3 : 2 × 12 px)
-  const cardWidth = (width - 24 - 2 * framePad - (perPage - 1) * GAP) / perPage;
+  const framePad = width < 560 ? FRAME_PAD.phone : FRAME_PAD.wide;
+  const cardWidth = (width - 16 - (perPage - 1) * GAP) / perPage;
 
   // Glissement au doigt et geste horizontal du trackpad (le voyage vertical les ignore)
   useEffect(() => {
@@ -159,55 +161,71 @@ export default function Projets({ cards }: { cards: ProjectCard[] }) {
         <div className="relative sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-4">
           <SideArrow dir="prev" disabled={current === 0} onClick={() => go(current - 1)} />
 
-          {/* Marge haute pour l'onglet du cadre, la pierre de clé et le soulèvement au survol, reprise par une marge négative */}
-          <div ref={viewRef} className="-mx-3 -mt-4 overflow-hidden px-3 pb-4 pt-6 short:pb-2">
-            {/* `translate` et non `transform` : seule la première est animée (globals.css réserve `transform` à Framer) */}
-            <m.ul
-              variants={cascade}
-              className="flex transition-[translate] duration-700 motion-reduce:transition-none"
-              style={{ translate: `${-current * 100}% 0`, transitionTimingFunction: `cubic-bezier(${WASH.join(",")})` }}
-            >
-              {pages.map((p, k) => {
-                const visible = k === current;
-                const FamilyIcon = CATEGORY_ICON[p.cat];
-                return (
-                  <li
-                    key={`${p.cat}-${k}`}
-                    className="flex w-full shrink-0 justify-center transition-opacity duration-500 motion-reduce:transition-none"
-                    style={{ opacity: visible ? 1 : 0 }}
-                    inert={!visible}
-                    aria-hidden={!visible}
+          {/* Le cadre de la famille : il reste en place tant qu'on parcourt la même famille, seules les cartes défilent ;
+              en passant du design au développement, son onglet et sa signature changent en fondu.
+              Rayons emboîtés : coins du cadre = bas des arches (1,5 rem) + marge du cadre */}
+          <section
+            aria-label={here ? `${here.label}, ${here.total} ${here.total > 1 ? "projets" : "projet"}` : undefined}
+            className="relative isolate rounded-[calc(1.5rem+var(--pad))] border border-ink/15"
+            style={{ ["--pad" as string]: `${framePad}px`, padding: `${framePad + 14}px ${framePad}px ${framePad}px` }}
+          >
+            {projectCategories.map((c) => (
+              <span
+                key={c.id}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] transition-opacity duration-700"
+                style={{ ...SIGNATURE[c.id], opacity: here?.cat === c.id ? 1 : 0 }}
+              />
+            ))}
+            {/* Onglet posé sur le filet : la famille, son icône, son nombre de projets */}
+            <m.div variants={fadeIn} className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
+              <AnimatePresence mode="wait" initial={false}>
+                {here && (
+                  <m.span
+                    key={here.cat}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.3, ease: WASH }}
+                    className="veil label-spaced flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-3 pr-3.5 text-ink"
                   >
-                    {/* Le cadre de la famille : il entoure ses cartes. Rayons emboîtés : bas du cadre = bas des arches (1,5 rem)
-                        + marge du cadre */}
-                    <section
-                      aria-label={`${p.label}, ${p.total} ${p.total > 1 ? "projets" : "projet"}`}
-                      className="relative isolate rounded-[calc(1.5rem+var(--pad))] border border-ink/15"
-                      style={{ ["--pad" as string]: `${framePad}px`, padding: `${framePad + 14}px ${framePad}px ${framePad}px` }}
+                    <FamilyGlyph cat={here.cat} />
+                    {here.label}
+                    <span className="tabular-nums text-ink-soft">· {pad(here.total)}</span>
+                  </m.span>
+                )}
+              </AnimatePresence>
+            </m.div>
+
+            {/* Marge haute pour la pierre de clé et le soulèvement au survol, reprise par une marge négative */}
+            <div ref={viewRef} className="-mx-2 -mt-5 overflow-hidden px-2 pb-1 pt-5">
+              {/* `translate` et non `transform` : seule la première est animée (globals.css réserve `transform` à Framer) */}
+              <m.ul
+                variants={cascade}
+                className="flex transition-[translate] duration-700 motion-reduce:transition-none"
+                style={{ translate: `${-current * 100}% 0`, transitionTimingFunction: `cubic-bezier(${WASH.join(",")})` }}
+              >
+                {pages.map((p, k) => {
+                  const visible = k === current;
+                  return (
+                    <li
+                      key={`${p.cat}-${k}`}
+                      className="flex w-full shrink-0 justify-center transition-opacity duration-500 motion-reduce:transition-none"
+                      style={{ opacity: visible ? 1 : 0, gap: GAP }}
+                      inert={!visible}
+                      aria-hidden={!visible}
                     >
-                      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit]" style={SIGNATURE[p.cat]} />
-                      {/* Onglet posé sur le filet : la famille, son icône, son nombre de projets */}
-                      <m.span
-                        variants={fadeIn}
-                        className="veil label-spaced absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-3 pr-3.5 text-ink"
-                      >
-                        <FamilyIcon size={15} />
-                        {p.label}
-                        <span className="tabular-nums text-ink-soft">· {pad(p.total)}</span>
-                      </m.span>
-                      <ul className="flex justify-center" style={{ gap: GAP }}>
-                        {p.cards.map((c) => (
-                          <li key={c.project.slug} className="shrink-0" style={{ width: cardWidth }}>
-                            <ArchCard project={c.project} number={c.number} thumb={c.thumb} />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  </li>
-                );
-              })}
-            </m.ul>
-          </div>
+                      {p.cards.map((c) => (
+                        <div key={c.project.slug} className="shrink-0" style={{ width: cardWidth }}>
+                          <ArchCard project={c.project} number={c.number} thumb={c.thumb} />
+                        </div>
+                      ))}
+                    </li>
+                  );
+                })}
+              </m.ul>
+            </div>
+          </section>
 
           <SideArrow dir="next" disabled={current === pages.length - 1} onClick={() => go(current + 1)} />
         </div>

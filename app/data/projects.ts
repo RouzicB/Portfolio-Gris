@@ -65,6 +65,7 @@ const all: Project[] = [
     stage: "bleu",
     cover: "/projets/lokali/lokali-explorer.webp",
     thumb: "/projets/lokali/logo.svg",
+    mockup: "/projets/lokali/mockup.webp",
     videos: [
       {
         src: "/projets/lokali/lokali-explorer.mp4",
@@ -134,6 +135,7 @@ const all: Project[] = [
     stage: "bleu",
     cover: "/projets/meetsign/meetsign-suivi.webp",
     thumb: "/projets/meetsign/logo.svg",
+    mockup: "/projets/meetsign/mockup.webp",
     videos: [
       {
         src: "/projets/meetsign/meetsign-campagne.mp4",

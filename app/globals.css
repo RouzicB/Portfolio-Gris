@@ -140,6 +140,20 @@ body {
   }
 }
 
+/* Lavis de titre : un coup de pinceau d'aquarelle posé derrière le titre d'une section (pas une carte) :
+   bord déchiré, pointes sèches aux deux bouts. La forme vient d'un masque SVG (contour déplacé par un bruit),
+   étiré à la taille du titre ; le verre dépoli et le grain sont ceux des autres surfaces. */
+@utility title-wash {
+  background-color: color-mix(in srgb, var(--veil) 86%, var(--wash-far));
+  background-image:
+    radial-gradient(70% 120% at 0% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    var(--lavis-grain);
+  backdrop-filter: blur(10px) saturate(1.1);
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-20%25' width='110%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.09' numOctaves='3' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='7'/%3E%3C/filter%3E%3Cg filter='url(%23f)'%3E%3Cpath d='M16 24C80 10 300 6 386 18C396 34 397 64 386 80C300 94 90 96 12 82C4 64 5 40 16 24Z'/%3E%3Cpath d='M360 16C376 15 392 17 399 21C394 24 380 24 366 23Z'/%3E%3Cpath d='M20 86C10 88 3 86 1 82C6 80 14 80 22 81Z'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--brush) center / 100% 100% no-repeat;
+  mask: var(--brush) center / 100% 100% no-repeat;
+}
+
 /* Bouton principal : une pierre d'encre */
 @utility stone {
   /* Texte clair sur encre : jamais le halo de lisibilité hérité du décor */

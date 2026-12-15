@@ -105,15 +105,15 @@ export default function SectionShell({
           animate={reveal}
         >
           {heading ? (
-            // Le titre dans un cartouche : un lavis avec son filet et sa pierre de clé, l'icône de la section dans un anneau.
-            // Il se détache ainsi du décor quoi qu'il passe derrière (pétales, troncs), sans halo autour des lettres.
-            // Rayons : le grand coin épouse l'anneau (rayon de l'anneau + marge), règle des rayons emboîtés.
-            <m.header variants={fadeUp} className="relative z-10 mb-7 md:mb-10 short:mb-5 short:md:mb-6">
-              <div className="veil panel inline-flex max-w-full items-center gap-5 rounded-[1.75rem_0.6rem_1.75rem_0.6rem] px-6 py-5 sm:gap-6 sm:rounded-[3.25rem_0.75rem_3.25rem_0.75rem] sm:py-5 sm:pl-5 sm:pr-10 short:sm:py-4">
-                <span aria-hidden className="hidden size-16 shrink-0 place-items-center rounded-full border border-ink/20 text-ink sm:grid">
-                  <Icon size={26} />
-                </span>
-                <div className="min-w-0">
+            // Le titre, comme sur un écran de menu : un médaillon (anneaux, anneau pointillé qui tourne lentement, perle en
+            // orbite, pierre de clé), et derrière le texte un coup de pinceau de lavis aux bords déchirés (title-wash), pas
+            // une carte. Le lavis déborde largement du texte : ses bords déchirés et ses pointes sèches ne mordent jamais dessus.
+            // Le haut du coup de pinceau est plus bas à gauche (le trait y attaque) : il déborde davantage vers le haut.
+            <m.header variants={fadeUp} className="relative z-10 mb-9 md:mb-12 short:mb-5 short:md:mb-7">
+              <div className="relative inline-flex max-w-full items-center gap-5 py-8 pl-3 pr-12 sm:gap-8 sm:py-11 sm:pl-6 sm:pr-24 short:sm:py-7 short:sm:pr-20">
+                <span aria-hidden className="title-wash absolute -bottom-2 -left-6 -top-5 right-0 sm:-bottom-3 sm:-left-10 sm:-top-6" />
+                <Medallion Icon={Icon} />
+                <div className="relative min-w-0">
                   <p className="label-spaced flex items-center gap-2 text-ink-soft">
                     <Icon size={16} className="text-ink sm:hidden" />
                     <span className="tabular-nums text-ink">{pad(index + 1)}</span>
@@ -135,5 +135,31 @@ export default function SectionShell({
         </m.div>
       </div>
     </m.section>
+  );
+}
+
+/**
+ * Médaillon d'un titre de section : deux anneaux fins, un anneau pointillé qui tourne lentement et porte une perle,
+ * la pierre de clé au sommet, l'icône de la section au centre sur un disque de lavis (même famille que l'emblème
+ * de l'accueil). Masqué sur téléphone, où l'icône passe dans la ligne du numéro.
+ */
+function Medallion({ Icon }: { Icon: (typeof icons)[keyof typeof icons] }) {
+  return (
+    <span aria-hidden className="relative hidden size-[5.25rem] shrink-0 text-ink sm:block short:size-[4.5rem]">
+      <svg viewBox="0 0 84 84" className="absolute inset-0 size-full overflow-visible">
+        <circle cx="42" cy="42" r="41" fill="none" stroke="currentColor" strokeWidth="0.7" opacity="0.35" />
+        <circle cx="42" cy="42" r="30.5" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.6" />
+        <path d="M42 -2.5 L45 1 L42 4.5 L39 1Z" fill="var(--accent)" />
+      </svg>
+      <span className="emblem-spin-slow absolute inset-0 block">
+        <svg viewBox="0 0 84 84" className="size-full overflow-visible">
+          <circle cx="42" cy="42" r="36" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="0.5 4" strokeLinecap="round" opacity="0.7" />
+          <circle cx="78" cy="42" r="2.6" fill="var(--accent)" />
+        </svg>
+      </span>
+      <span className="veil absolute inset-[13px] grid place-items-center rounded-full">
+        <Icon size={26} />
+      </span>
+    </span>
   );
 }
