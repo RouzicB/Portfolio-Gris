@@ -1,14 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { m, type Variants } from "framer-motion";
 import { pad } from "../../lib/journey";
 import { projectCategories } from "../../data/projects";
 import type { ProjectCard, ProjectCategory } from "../../types";
 import { ArrowRightIcon, ChevronIcon, ConceptionIcon, InterfaceIcon, type Icon } from "../icons/GrisIcons";
-import { WASH, fadeUp, group } from "../journey/motion";
-import { ROMAN } from "../ui/Chapter";
+import { WASH, fadeIn, fadeUp, group } from "../journey/motion";
 import ProjectThumb from "../ui/ProjectThumb";
 import SectionShell from "./SectionShell";
 
@@ -16,85 +15,87 @@ const MotionLink = m.create(Link);
 
 /** Cartes visibles à la fois selon la largeur disponible */
 const perPageFor = (width: number) => (width < 600 ? 1 : width < 940 ? 2 : 3);
+/** Écart entre deux cartes, et marge intérieure du cadre de section (px) */
+const GAP = 20;
+const FRAME_PAD = { phone: 12, wide: 18 };
 
 /**
- * Arches de la galerie : un seul maillon de la cascade de la section, qui les fait entrer au même pas qu'elle (0,06 s).
- * Les arches des pages suivantes, masquées, ne retardent ainsi pas le reste de la section.
+ * Cartes de la galerie : un seul maillon de la cascade de la section, qui les fait entrer au même pas qu'elle (0,06 s).
+ * Les pages suivantes, masquées, ne retardent ainsi pas le reste de la section.
  */
 const cascade: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
 
-/** Ce que dit l'arche d'ouverture de chaque chapitre */
-const CHAPTER_TEXT: Record<ProjectCategory, string> = {
-  design: "Recherche, interfaces, identités et design systems : du problème de départ à l'écran.",
-  dev: "Des applications que j'ai conçues et développées de bout en bout, en entreprise.",
-};
-
-/** Icône de chaque chapitre : les mêmes que les profils designer et développeur de la section Aptitudes */
-const CHAPTER_ICON: Record<ProjectCategory, Icon> = { design: ConceptionIcon, dev: InterfaceIcon };
-
-type Item =
-  | { kind: "chapter"; key: string; cat: ProjectCategory; numeral: string; label: string; count: number }
-  | { kind: "project"; key: string; cat: ProjectCategory; project: ProjectCard; number: number; thumb: number };
+/** Icône de chaque famille : les mêmes que les profils designer et développeur de la section Aptitudes */
+const CATEGORY_ICON: Record<ProjectCategory, Icon> = { design: ConceptionIcon, dev: InterfaceIcon };
 
 /**
- * 06 — Projets : une galerie d'arches en deux chapitres.
- * Chaque famille de projets (design & UX/UI, puis développement) s'ouvre sur une arche de chapitre — son chiffre romain,
- * son nom, ce qu'on y trouve — suivie de ses études de cas, chacune une arche de verre dépoli avec sa vignette et une pierre
- * de clé. Sous la galerie, une frise de losanges regroupés par chapitre montre les deux familles d'un coup d'œil ; le nom
- * d'un chapitre y mène directement. Flèches, glissement au doigt ou geste horizontal du trackpad pour parcourir le reste.
+ * Signature discrète de chaque famille, comme dans la section Aptitudes : une fleur de pigment dans le coin du cadre
+ * pour le design, un quadrillage fin qui s'efface depuis le sien pour le développement.
+ */
+const SIGNATURE: Record<ProjectCategory, CSSProperties> = {
+  design: {
+    backgroundImage:
+      "radial-gradient(45% 55% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%), radial-gradient(30% 40% at 100% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%)",
+  },
+  dev: {
+    backgroundImage:
+      "linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px)",
+    backgroundSize: "22px 22px",
+    maskImage: "radial-gradient(80% 70% at 100% 0%, #000, transparent 80%)",
+  },
+};
+
+type Page = { cat: ProjectCategory; label: string; total: number; cards: { project: ProjectCard; number: number; thumb: number }[] };
+
+/**
+ * 06 — Projets : une galerie d'arches, page par page, chaque page dans le cadre de sa famille.
+ * Le cadre entoure les cartes d'une même famille (design & UX/UI, puis développement) : un filet fin, un onglet au nom
+ * de la famille posé sur le filet, et une signature discrète dans son fond. Une page ne mélange jamais les deux familles.
+ * Chaque projet est une arche de verre dépoli, sa mise en scène dans la fenêtre et une pierre de clé au sommet.
+ * Grandes flèches de part et d'autre de la galerie ; dessous, une frise de losanges regroupés par famille (le nom d'une
+ * famille y mène directement). Glissement au doigt ou geste horizontal du trackpad pour parcourir le reste.
  */
 export default function Projets({ cards }: { cards: ProjectCard[] }) {
-  let thumb = 0;
-  const items: Item[] = projectCategories.flatMap(({ id, label }, c) => {
-    const list = cards.filter((p) => p.category === id);
-    if (!list.length) return [];
-    return [
-      { kind: "chapter" as const, key: `chapitre-${id}`, cat: id, numeral: ROMAN[c], label, count: list.length },
-      ...list.map((p, i) => ({ kind: "project" as const, key: p.slug, cat: id, project: p, number: i + 1, thumb: thumb++ })),
-    ];
-  });
-
-  return (
-    <SectionShell index={5}>
-      <Gallery items={items} />
-    </SectionShell>
-  );
-}
-
-function Gallery({ items }: { items: Item[] }) {
   const viewRef = useRef<HTMLDivElement>(null);
-  const [perPage, setPerPage] = useState(3);
+  const [width, setWidth] = useState(1200);
+  const perPage = perPageFor(width - 24);
   const [page, setPage] = useState(0);
-  const pages = Math.ceil(items.length / perPage);
-  const current = Math.max(0, Math.min(page, pages - 1));
-  // Gardé à jour pour les gestes (écouteurs posés une seule fois)
-  const nav = useRef({ current, pages });
-  useEffect(() => {
-    nav.current = { current, pages };
+
+  // Pages : chaque famille découpée en pages de `perPage` cartes (la dernière peut être incomplète, centrée)
+  let thumb = 0;
+  const pages: Page[] = projectCategories.flatMap(({ id, label }) => {
+    const list = cards.filter((p) => p.category === id).map((project, i) => ({ project, number: i + 1, thumb: thumb++ }));
+    return Array.from({ length: Math.ceil(list.length / perPage) }, (_, k) => ({
+      cat: id,
+      label,
+      total: list.length,
+      cards: list.slice(k * perPage, (k + 1) * perPage),
+    }));
   });
-  const step = (d: number) => setPage(Math.max(0, Math.min(nav.current.pages - 1, nav.current.current + d)));
-  const first = current * perPage;
-  const last = Math.min(first + perPage, items.length);
+  const current = Math.max(0, Math.min(page, pages.length - 1));
+  const here = pages[current];
 
-  // Chapitre de chaque page (celui de sa première arche) ; la frise les regroupe
-  const pageCat = (k: number) => items[k * perPage].cat;
-  const chapters = projectCategories
-    .map((c, n) => ({ ...c, numeral: ROMAN[n], pages: Array.from({ length: pages }, (_, k) => k).filter((k) => pageCat(k) === c.id) }))
-    .filter((c) => c.pages.length);
-  const here = chapters.find((c) => c.id === pageCat(current));
+  // Gardé à jour pour les gestes (écouteurs posés une seule fois)
+  const nav = useRef({ current, count: pages.length });
+  useEffect(() => {
+    nav.current = { current, count: pages.length };
+  });
+  const go = (p: number) => setPage(Math.max(0, Math.min(pages.length - 1, p)));
+  const step = (d: number) => setPage(Math.max(0, Math.min(nav.current.count - 1, nav.current.current + d)));
 
-  // Largeur du cadre → nombre d'arches visibles
+  // Largeur du cadre → nombre et largeur des arches
   useEffect(() => {
     const el = viewRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      if (el.clientWidth > 0) setPerPage(perPageFor(el.clientWidth));
+      if (el.clientWidth > 0) setWidth(el.clientWidth);
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-
-  const go = (p: number) => setPage(Math.max(0, Math.min(pages - 1, p)));
+  const framePad = width < 600 ? FRAME_PAD.phone : FRAME_PAD.wide;
+  // clientWidth compte la marge intérieure du cadre de défilement (px-3 : 2 × 12 px)
+  const cardWidth = (width - 24 - 2 * framePad - (perPage - 1) * GAP) / perPage;
 
   // Glissement au doigt et geste horizontal du trackpad (le voyage vertical les ignore)
   useEffect(() => {
@@ -138,76 +139,92 @@ function Gallery({ items }: { items: Item[] }) {
     };
   }, []);
 
-  return (
-    <div
-      role="region"
-      aria-roledescription="carrousel"
-      aria-label="Galerie des études de cas"
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(current + 1);
-        else if (e.key === "ArrowLeft") go(current - 1);
-      }}
-    >
-      {/* Marge haute assez grande pour la pierre de clé et le soulèvement au survol (sinon rognés par le cadre),
-          reprise par une marge négative : la mise en page ne bouge pas */}
-      <m.div ref={viewRef} variants={cascade} className="-mx-3 -mt-6 overflow-hidden px-3 pb-6 pt-8 short:pb-3">
-        {/* `translate` et non `transform` : seule la première est animée (globals.css réserve `transform` à Framer) */}
-        <ul
-          className="flex transition-[translate] duration-700 motion-reduce:transition-none"
-          style={{
-            translate: `calc(${-current * 100}% - ${current} * var(--gap)) 0`,
-            transitionTimingFunction: `cubic-bezier(${WASH.join(",")})`,
-            ["--gap" as string]: "1.25rem",
-            gap: "var(--gap)",
-          }}
-        >
-          {items.map((item, i) => {
-            const visible = i >= first && i < last;
-            return (
-              <li
-                key={item.key}
-                // Changement de page : les arches qui partent s'effacent, celles qui arrivent montent l'une après l'autre
-                className="shrink-0 transition-[opacity,translate] ease-out motion-reduce:transition-none"
-                style={{
-                  width: `calc((100% - ${perPage - 1} * var(--gap)) / ${perPage})`,
-                  opacity: visible ? 1 : 0,
-                  translate: visible ? "0 0" : "0 14px",
-                  transitionDuration: visible ? "650ms" : "300ms",
-                  transitionDelay: visible ? `${120 + (i - first) * 90}ms` : "0ms",
-                }}
-                inert={!visible}
-                aria-hidden={!visible}
-              >
-                {item.kind === "chapter" ? <ChapterArch item={item} /> : <ArchCard item={item} />}
-              </li>
-            );
-          })}
-        </ul>
-      </m.div>
+  // Frise : les pages regroupées par famille
+  const families = projectCategories
+    .map((c) => ({ ...c, pages: pages.map((p, k) => (p.cat === c.id ? k : -1)).filter((k) => k >= 0) }))
+    .filter((c) => c.pages.length);
 
-      {/* Frise : le chapitre en cours, les losanges des pages regroupés par chapitre, les flèches */}
-      <m.div variants={group} className="flex items-center justify-between gap-4">
-        {/* Chapitre en cours, en toutes lettres là où la frise est masquée (téléphone) ; ailleurs, la frise le dit déjà */}
-        <m.p variants={fadeUp} className="label-spaced legible min-w-0 truncate text-ink md:invisible" aria-live="polite">
-          {here && <ChapterIcon cat={here.id} className="mr-2 inline align-[-3px]" />}
-          <span className="text-ink-soft">{here?.numeral} · </span>
-          {here?.label}
-        </m.p>
-        <div className="flex items-center gap-2">
-          <m.button
-            variants={fadeUp}
-            type="button"
-            onClick={() => go(current - 1)}
-            disabled={current === 0}
-            aria-label="Projets précédents"
-            className="veil grid size-10 shrink-0 place-items-center rounded-full text-ink transition hover:-translate-x-0.5 disabled:pointer-events-none disabled:opacity-40"
-          >
-            <ChevronIcon size={18} className="rotate-180" />
-          </m.button>
-          <m.ol variants={fadeUp} className="flex items-center gap-3 max-md:hidden" aria-label="Chapitres et pages">
-            {chapters.map((c, n) => (
+  return (
+    <SectionShell index={5}>
+      <div
+        role="region"
+        aria-roledescription="carrousel"
+        aria-label="Galerie des études de cas"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(current + 1);
+          else if (e.key === "ArrowLeft") go(current - 1);
+        }}
+      >
+        {/* Les flèches de part et d'autre de la galerie (téléphone : posées sur les bords, par-dessus) */}
+        <div className="relative sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+          <SideArrow dir="prev" disabled={current === 0} onClick={() => go(current - 1)} />
+
+          {/* Marge haute pour l'onglet du cadre, la pierre de clé et le soulèvement au survol, reprise par une marge négative */}
+          <div ref={viewRef} className="-mx-3 -mt-4 overflow-hidden px-3 pb-4 pt-6 short:pb-2">
+            {/* `translate` et non `transform` : seule la première est animée (globals.css réserve `transform` à Framer) */}
+            <m.ul
+              variants={cascade}
+              className="flex transition-[translate] duration-700 motion-reduce:transition-none"
+              style={{ translate: `${-current * 100}% 0`, transitionTimingFunction: `cubic-bezier(${WASH.join(",")})` }}
+            >
+              {pages.map((p, k) => {
+                const visible = k === current;
+                const FamilyIcon = CATEGORY_ICON[p.cat];
+                return (
+                  <li
+                    key={`${p.cat}-${k}`}
+                    className="flex w-full shrink-0 justify-center transition-opacity duration-500 motion-reduce:transition-none"
+                    style={{ opacity: visible ? 1 : 0 }}
+                    inert={!visible}
+                    aria-hidden={!visible}
+                  >
+                    {/* Le cadre de la famille : il entoure ses cartes. Rayons emboîtés : bas du cadre = bas des arches (1,5 rem)
+                        + marge du cadre */}
+                    <section
+                      aria-label={`${p.label}, ${p.total} ${p.total > 1 ? "projets" : "projet"}`}
+                      className="relative isolate rounded-[calc(1.5rem+var(--pad))] border border-ink/15"
+                      style={{ ["--pad" as string]: `${framePad}px`, padding: `${framePad + 14}px ${framePad}px ${framePad}px` }}
+                    >
+                      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit]" style={SIGNATURE[p.cat]} />
+                      {/* Onglet posé sur le filet : la famille, son icône, son nombre de projets */}
+                      <m.span
+                        variants={fadeIn}
+                        className="veil label-spaced absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-3 pr-3.5 text-ink"
+                      >
+                        <FamilyIcon size={15} />
+                        {p.label}
+                        <span className="tabular-nums text-ink-soft">· {pad(p.total)}</span>
+                      </m.span>
+                      <ul className="flex justify-center" style={{ gap: GAP }}>
+                        {p.cards.map((c) => (
+                          <li key={c.project.slug} className="shrink-0" style={{ width: cardWidth }}>
+                            <ArchCard project={c.project} number={c.number} thumb={c.thumb} />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  </li>
+                );
+              })}
+            </m.ul>
+          </div>
+
+          <SideArrow dir="next" disabled={current === pages.length - 1} onClick={() => go(current + 1)} />
+        </div>
+
+        {/* Frise : la famille en cours et les losanges des pages, regroupés par famille */}
+        <m.div variants={group} className="mt-3 flex items-center justify-center short:mt-1">
+          <m.p variants={fadeUp} className="label-spaced legible inline-flex items-center gap-2 text-ink md:hidden" aria-live="polite">
+            {here && <FamilyGlyph cat={here.cat} />}
+            {here?.label}
+            <span className="tabular-nums text-ink-soft">
+              · {pad(current + 1)} / {pad(pages.length)}
+            </span>
+          </m.p>
+          <m.ol variants={fadeUp} className="flex items-center gap-3 max-md:hidden" aria-label="Familles et pages">
+            {families.map((c, n) => (
               <Fragment key={c.id}>
-                {/* Entre deux chapitres : une petite arche et sa pierre de clé, comme celles de la galerie */}
+                {/* Entre deux familles : une petite arche et sa pierre de clé, comme celles de la galerie */}
                 {n > 0 && (
                   <li aria-hidden className="flex items-center gap-1.5 px-1">
                     <span className="h-px w-3 bg-gradient-to-r from-transparent to-ink/40" />
@@ -220,14 +237,14 @@ function Gallery({ items }: { items: Item[] }) {
                   </li>
                 )}
                 <li className="flex items-center gap-1">
-                  {/* Icône et nom du chapitre : y mènent directement */}
+                  {/* Icône et nom de la famille : y mènent directement */}
                   <button
                     type="button"
                     onClick={() => go(c.pages[0])}
-                    aria-current={here?.id === c.id ? "true" : undefined}
-                    className={`label-spaced mr-1 inline-flex items-center gap-2 whitespace-nowrap transition hover:text-ink ${here?.id === c.id ? "text-ink" : "text-ink-soft"}`}
+                    aria-current={here?.cat === c.id ? "true" : undefined}
+                    className={`label-spaced mr-1 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap transition hover:text-ink ${here?.cat === c.id ? "text-ink" : "text-ink-soft"}`}
                   >
-                    <ChapterIcon cat={c.id} />
+                    <FamilyGlyph cat={c.id} />
                     {c.label}
                   </button>
                   {c.pages.map((k) => (
@@ -235,9 +252,9 @@ function Gallery({ items }: { items: Item[] }) {
                       key={k}
                       type="button"
                       onClick={() => go(k)}
-                      aria-label={`Page ${k + 1} sur ${pages}`}
+                      aria-label={`Page ${k + 1} sur ${pages.length}`}
                       aria-current={k === current ? "page" : undefined}
-                      className="grid size-6 place-items-center"
+                      className="grid size-6 cursor-pointer place-items-center"
                     >
                       <span
                         className={`block size-2.5 rotate-45 border border-ink transition duration-500 ${k === current ? "scale-110 bg-ink" : "bg-transparent"}`}
@@ -248,109 +265,72 @@ function Gallery({ items }: { items: Item[] }) {
               </Fragment>
             ))}
           </m.ol>
-          <m.button
-            variants={fadeUp}
-            type="button"
-            onClick={() => go(current + 1)}
-            disabled={current === pages - 1}
-            aria-label="Projets suivants"
-            className="veil grid size-10 shrink-0 place-items-center rounded-full text-ink transition hover:translate-x-0.5 disabled:pointer-events-none disabled:opacity-40"
-          >
-            <ChevronIcon size={18} />
-          </m.button>
-        </div>
-      </m.div>
-    </div>
+        </m.div>
+      </div>
+    </SectionShell>
   );
 }
 
-/** Icône d'un chapitre, à la taille d'un libellé */
-function ChapterIcon({ cat, className = "" }: { cat: ProjectCategory; className?: string }) {
-  const I = CHAPTER_ICON[cat];
-  return <I size={15} aria-hidden className={`shrink-0 ${className}`} />;
+/** Grande flèche de côté : à côté de la galerie (sur téléphone, posée sur son bord, à mi-hauteur des cartes) */
+function SideArrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boolean; onClick: () => void }) {
+  const prev = dir === "prev";
+  return (
+    <m.button
+      variants={fadeUp}
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={prev ? "Projets précédents" : "Projets suivants"}
+      className={`veil z-10 grid size-12 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition disabled:pointer-events-none disabled:opacity-35 max-sm:absolute max-sm:top-[42%] max-sm:size-10 ${
+        prev ? "hover:-translate-x-0.5 max-sm:-left-2" : "hover:translate-x-0.5 max-sm:-right-2"
+      }`}
+    >
+      <ChevronIcon size={20} className={prev ? "rotate-180" : ""} />
+    </m.button>
+  );
 }
 
-/** Coque commune d'une arche : verre dépoli, pierre de clé au sommet */
-const ARCH = "veil group relative flex h-full flex-col rounded-b-3xl arch p-2.5 text-left";
-const Keystone = () => (
-  <span aria-hidden className="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent shadow-[0_0_12px_var(--accent)]" />
-);
+/** Icône d'une famille, à la taille d'un libellé */
+function FamilyGlyph({ cat }: { cat: ProjectCategory }) {
+  const I = CATEGORY_ICON[cat];
+  return <I size={15} aria-hidden className="shrink-0" />;
+}
 
 /**
- * Arche d'ouverture d'un chapitre : pas de vignette, mais une fenêtre gravée d'arches concentriques autour du chiffre
- * romain, puis le nom du chapitre, ce qu'on y trouve et le nombre d'études
+ * Une arche de verre : la mise en scène du projet dans la fenêtre (à défaut, sa vignette peinte), une pierre de clé
+ * au sommet. Rayons emboîtés : arche 1,5 rem − marge 0,625 rem = fenêtre 0,875 rem − 0,5 rem = moulure 0,375 rem
+ * (le haut en plein cintre suit la même règle : chaque arche mesure sa propre demi-largeur).
  */
-function ChapterArch({ item }: { item: Extract<Item, { kind: "chapter" }> }) {
-  return (
-    <m.div variants={fadeUp} className={ARCH}>
-      <span className="relative block aspect-[5/4] overflow-hidden rounded-b-2xl arch bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] short:aspect-[2/1]">
-        {/* Arches concentriques, comme une voûte vue de face */}
-        {[0, 1, 2, 3].map((k) => (
-          <span
-            key={k}
-            aria-hidden
-            className="absolute rounded-b-xl arch border border-ink/15"
-            style={{ inset: `${0.5 + k * 1.1}rem ${0.5 + k * 1.1}rem -1rem` }}
-          />
-        ))}
-        {/* Le chiffre seul au centre de la fenêtre (l'espacement des lettres compensé à gauche, sinon il penche à gauche) ;
-            le filet et son losange, posés dessous, ne le décentrent pas */}
-        <span className="absolute inset-0 grid place-items-center">
-          <span className="relative">
-            <span className="block pl-[0.12em] font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none tracking-[0.12em] text-ink short:text-5xl">
-              {item.numeral}
-            </span>
-            <span aria-hidden className="absolute left-1/2 top-full mt-4 flex -translate-x-1/2 items-center gap-2 short:mt-2">
-              <span className="h-px w-8 bg-ink/30" />
-              <span className="size-2 rotate-45 bg-accent" />
-              <span className="h-px w-8 bg-ink/30" />
-            </span>
-          </span>
-        </span>
-      </span>
-      <Keystone />
-      <span className="flex flex-1 flex-col px-3 pb-3 pt-4 text-center short:pb-2 short:pt-3">
-        <span className="label-spaced inline-flex items-center justify-center gap-2 pl-[0.28em] text-ink-soft">
-          <ChapterIcon cat={item.cat} />
-          Chapitre {item.numeral}
-        </span>
-        <span className="title-spaced mt-2 pl-[0.32em] text-xl text-ink">{item.label}</span>
-        <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink short:line-clamp-1">{CHAPTER_TEXT[item.cat]}</span>
-        <span className="mt-auto flex items-center justify-center gap-3 pt-4 text-xs text-ink-soft short:pt-2">
-          <span className="h-px w-6 bg-ink/30" aria-hidden />
-          <span className="tabular-nums">
-            {pad(item.count)} {item.count > 1 ? "études de cas" : "étude de cas"}
-          </span>
-          <span className="h-px w-6 bg-ink/30" aria-hidden />
-        </span>
-      </span>
-    </m.div>
-  );
-}
-
-/** Une étude de cas : la vignette peinte dans la fenêtre de l'arche */
-function ArchCard({ item }: { item: Extract<Item, { kind: "project" }> }) {
-  const p = item.project;
+function ArchCard({ project: p, number, thumb }: { project: ProjectCard; number: number; thumb: number }) {
   return (
     <MotionLink
       href={`/projets/${p.slug}`}
       variants={fadeUp}
-      className={`${ARCH} transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10`}
+      className="veil group relative flex h-full flex-col rounded-b-3xl arch p-2.5 text-left transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10"
     >
       {/* Fenêtre de l'arche */}
-      <span className="relative block aspect-[5/4] overflow-hidden rounded-b-2xl arch short:aspect-[2/1]">
+      <span className="relative block aspect-[5/4] overflow-hidden rounded-b-[0.875rem] arch short:aspect-[2/1]">
         <span className="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
-          <ProjectThumb project={p} index={item.thumb} frame="arch" />
+          {p.mockup ? (
+            // eslint-disable-next-line @next/next/no-img-element -- fichiers statiques déjà optimisés (WebP)
+            <img src={p.mockup} alt="" loading="lazy" className="size-full object-cover object-[50%_62%]" />
+          ) : (
+            <ProjectThumb project={p} index={thumb} frame="arch" />
+          )}
         </span>
         {/* Moulure intérieure */}
-        <span aria-hidden className="absolute inset-2 rounded-b-xl arch border border-white/50" />
+        <span aria-hidden className="absolute inset-2 rounded-b-[0.375rem] arch border border-white/50" />
       </span>
-      <Keystone />
+      {/* Pierre de clé */}
+      <span
+        aria-hidden
+        className="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent shadow-[0_0_12px_var(--accent)]"
+      />
 
       <span className="flex flex-1 flex-col px-3 pb-3 pt-4 text-center short:pb-2 short:pt-3">
         {/* Espacement des lettres compensé à gauche : le numéro et l'année restent au centre de l'arche */}
         <span className="label-spaced pl-[0.28em] tabular-nums text-ink-soft">
-          <span className="text-ink">{pad(item.number)}</span> · {p.year}
+          <span className="text-ink">{pad(number)}</span> · {p.year}
         </span>
         <span className="title-spaced mt-2 pl-[0.32em] text-xl text-ink">{p.title}</span>
         <span className="mt-1 text-xs text-ink-soft">{p.context}</span>

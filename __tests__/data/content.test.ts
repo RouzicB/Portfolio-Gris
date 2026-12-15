@@ -2,6 +2,7 @@ import { sections } from "@/app/data/sections";
 import { palettes } from "@/app/data/palettes";
 import { careerNodes } from "@/app/data/career";
 import { projects } from "@/app/data/projects";
+import { convictions } from "@/app/data/convictions";
 import { profiles } from "@/app/data/skills";
 import { specs } from "@/app/data/site";
 import { icons } from "@/app/components/icons/GrisIcons";
@@ -38,7 +39,7 @@ describe("contenu", () => {
   });
 
   it("référence uniquement des icônes existantes", () => {
-    [...sections, ...specs, ...profiles].forEach((item) => expect(icons[item.icon]).toBeDefined());
+    [...sections, ...specs, ...profiles, ...convictions].forEach((item) => expect(icons[item.icon]).toBeDefined());
   });
 
   it("a une seule étape en cours, des projets uniques et deux profils outillés", () => {

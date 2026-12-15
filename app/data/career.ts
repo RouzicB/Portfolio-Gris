@@ -2,13 +2,13 @@ import type { FlowChapter, FlowEdge, FlowNode } from "../types";
 
 /*
  * Parcours de Baptiste Rouzic, en arborescence horizontale (le temps se lit de gauche à droite).
- * Couloirs : 0 = formation, 1 = expériences professionnelles, 2 = chemins non empruntés.
- * Le parcours commence au BUT (2022) ; années 4 et 5 d'études = 2025 – 2027.
- * ⚠ Les deux « chemins non empruntés » et les textes de détail sont des propositions : à ajuster.
+ * Couloirs : 0 = formation, 1 = expériences professionnelles. Seul le chemin pris est montré.
+ * Le parcours commence au B.U.T. (2022) ; années 4 et 5 d'études = 2025 – 2027.
+ * « B.U.T. » s'écrit avec ses points : sans eux, on lirait le mot « but ».
  */
 
 export const careerChapters: FlowChapter[] = [
-  { id: "but", title: "BUT MMI", cols: [0, 3] },
+  { id: "but", title: "B.U.T. MMI", cols: [0, 3] },
   { id: "mastere", title: "Mastère", cols: [4, 5] },
   { id: "suite", title: "La suite", cols: [6, 6] },
 ];
@@ -16,13 +16,13 @@ export const careerChapters: FlowChapter[] = [
 export const careerNodes: FlowNode[] = [
   {
     id: "but-tronc",
-    short: "BUT MMI · Tronc commun",
+    short: "B.U.T. MMI · Tronc commun",
     kind: "start",
     domain: "formation",
-    title: "BUT MMI · Tronc commun",
+    title: "B.U.T. MMI · Tronc commun",
     place: "3 semestres (S1 – S3)",
     period: "2022 – 2024",
-    text: "Métiers du multimédia et de l'internet : développement, design graphique, audiovisuel, communication. Une base large avant de choisir sa voie.",
+    text: "Bachelor universitaire de technologie, métiers du multimédia et de l'internet : développement, design graphique, audiovisuel, communication. Une base large avant de choisir sa voie.",
     tags: ["Développement", "Design graphique", "Communication"],
     col: 0,
     row: 0,
@@ -37,20 +37,11 @@ export const careerNodes: FlowNode[] = [
     row: 0,
   },
   {
-    id: "creation",
-    short: "Création numérique",
-    kind: "locked",
-    title: "Parcours création numérique",
-    text: "Chemin non emprunté… même si le design est revenu par une autre porte.",
-    col: 2,
-    row: 2,
-  },
-  {
     id: "but-dev",
-    short: "BUT MMI · Spécialité Dév",
+    short: "B.U.T. MMI · Spécialité Dév",
     kind: "step",
     domain: "formation",
-    title: "BUT MMI · Spécialité Dév",
+    title: "B.U.T. MMI · Spécialité Dév",
     place: "3 semestres (S4 – S6)",
     period: "2024 – 2025",
     text: "Développement web et dispositifs interactifs : front, back, intégration, et une attention constante à l'expérience de celles et ceux qui utilisent ce qu'on code.",
@@ -87,20 +78,11 @@ export const careerNodes: FlowNode[] = [
   {
     id: "choix-apres-but",
     kind: "choice",
-    title: "Après le BUT ?",
+    title: "Après le B.U.T. ?",
     period: "2025",
     text: "Deuxième choix : rester sur le développement pur, ou relier le code et le design dans un mastère UX/UI.",
     col: 4,
     row: 0,
-  },
-  {
-    id: "master-dev",
-    short: "Master dév.",
-    kind: "locked",
-    title: "Master 100 % développement",
-    text: "Chemin non emprunté : le code reste un atout, mais c'est l'expérience utilisateur qui a gagné.",
-    col: 5,
-    row: 2,
   },
   {
     id: "mastere",
@@ -142,12 +124,10 @@ export const careerNodes: FlowNode[] = [
 export const careerEdges: FlowEdge[] = [
   { from: "but-tronc", to: "choix-specialite" },
   { from: "choix-specialite", to: "but-dev" },
-  { from: "choix-specialite", to: "creation" },
   { from: "but-dev", to: "sesa" },
   { from: "but-dev", to: "chu" },
   { from: "but-dev", to: "choix-apres-but" },
   { from: "choix-apres-but", to: "mastere" },
-  { from: "choix-apres-but", to: "master-dev" },
   { from: "mastere", to: "renault" },
   { from: "mastere", to: "suite" },
   { from: "renault", to: "suite" },

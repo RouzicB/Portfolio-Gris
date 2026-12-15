@@ -85,7 +85,7 @@ export default function CvPage() {
             </m.header>
 
             {/* Options : la version (comme un mode clair / sombre), ouvrir, télécharger */}
-            <m.div variants={fadeUp} className="veil rounded-2xl p-3">
+            <m.div variants={fadeUp} className="veil rounded-[2.25rem] p-3">
               <h2 id="cv-version" className="sr-only">
                 {version.title}
               </h2>
@@ -214,7 +214,7 @@ export default function CvPage() {
                 height={2246}
                 alt={x.id === current ? `Aperçu du CV, ${x.title.toLowerCase()} (ouvre le PDF dans un nouvel onglet)` : ""}
                 aria-hidden={x.id !== current}
-                className={`col-start-1 row-start-1 block aspect-[1588/2246] h-auto w-full rounded-lg transition-opacity duration-500 ${
+                className={`col-start-1 row-start-1 block aspect-[1588/2246] h-auto w-full rounded-lg transition-opacity lg:rounded-[0.375rem] duration-500 ${
                   x.id === current ? "opacity-100" : "opacity-0"
                 }`}
               />

@@ -27,9 +27,28 @@ export default function Aptitudes() {
   );
 }
 
+/**
+ * Signature discrète de chaque métier, posée sous le contenu : le designer a une fleur de pigment dans son coin (le geste,
+ * l'aquarelle), le développeur un quadrillage fin qui s'efface depuis le sien (la grille, le code). Les pastilles d'outils
+ * et les puces suivent : rondes et en losange d'un côté, à angles nets et carrées de l'autre.
+ */
+const SIGNATURE = {
+  design: {
+    backgroundImage:
+      "radial-gradient(55% 42% at 6% 4%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%), radial-gradient(26% 20% at 24% 16%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%)",
+  },
+  dev: {
+    backgroundImage:
+      "linear-gradient(to right, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px)",
+    backgroundSize: "22px 22px",
+    maskImage: "radial-gradient(75% 60% at 100% 0%, #000, transparent 78%)",
+  },
+} as const;
+
 function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrored?: boolean }) {
   const Icon = icons[profile.icon];
   const id = `apt-${profile.id}`;
+  const dev = profile.id === "dev";
   return (
     <m.section
       variants={fadeUp}
@@ -38,6 +57,7 @@ function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrore
         mirrored ? "rounded-[0.6rem_1.75rem_0.6rem_1.75rem] sm:rounded-[0.75rem_3rem_0.75rem_3rem]" : "rounded-[1.75rem_0.6rem_1.75rem_0.6rem] sm:rounded-[3rem_0.75rem_3rem_0.75rem]"
       }`}
     >
+      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit]" style={SIGNATURE[dev ? "dev" : "design"]} />
       {/* Les deux en-têtes se regardent, comme les visages jumeaux */}
       <header className={`flex items-center gap-4 ${mirrored ? "lg:flex-row-reverse lg:text-right" : ""}`}>
         <span className="grid size-12 shrink-0 place-items-center rounded-full border border-ink/20 text-ink short:size-10">
@@ -55,7 +75,7 @@ function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrore
       <ul className="mt-5 space-y-2.5 short:mt-3 short:space-y-1.5" aria-label="Savoir-faire">
         {profile.skills.map((s) => (
           <li key={s.name} className="flex items-baseline gap-3 text-sm">
-            <span aria-hidden className="size-1.5 shrink-0 -translate-y-0.5 rotate-45 bg-accent" />
+            <span aria-hidden className={`size-1.5 shrink-0 -translate-y-0.5 bg-accent ${dev ? "" : "rotate-45"}`} />
             <span>
               <span className="text-ink">{s.name}</span>
               <span className="text-ink-soft"> · {s.detail}</span>
@@ -73,7 +93,7 @@ function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrore
         {profile.tools.map((t) => (
           <li
             key={t.brand}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 py-1.5 pl-2.5 pr-3 text-xs text-ink transition hover:border-ink/40"
+            className={`inline-flex items-center gap-2 border border-ink/15 py-1.5 pl-2.5 pr-3 text-xs text-ink transition hover:border-ink/40 ${dev ? "rounded-[0.4rem]" : "rounded-full"}`}
           >
             <BrandIcon name={t.brand} size={16} />
             {t.name}

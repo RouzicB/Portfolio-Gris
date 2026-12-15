@@ -105,18 +105,26 @@ export default function SectionShell({
           animate={reveal}
         >
           {heading ? (
-            // Au-dessus du contenu : un élément de décor dessiné dans la section (troncs des convictions) passe derrière le titre
-            <m.header variants={fadeUp} className="legible max-md:mist relative z-10 mb-8 md:mb-12 short:md:mb-6">
-              <p className="label-spaced flex items-center gap-2 text-ink">
-                <Icon size={18} className="text-ink" />
-                <span className="tabular-nums">{pad(index + 1)}</span>
-                <span aria-hidden className="h-px w-6 bg-current opacity-50" />
-                {section.label}
-              </p>
-              <h2 id={titleId} className="title-spaced mt-4 text-3xl leading-tight text-ink sm:text-5xl short:mt-3 short:sm:text-4xl">
-                {section.title}
-              </h2>
-              {section.intro && <p className="mt-3 max-w-xl text-ink">{section.intro}</p>}
+            // Le titre dans un cartouche : un lavis avec son filet et sa pierre de clé, l'icône de la section dans un anneau.
+            // Il se détache ainsi du décor quoi qu'il passe derrière (pétales, troncs), sans halo autour des lettres.
+            // Rayons : le grand coin épouse l'anneau (rayon de l'anneau + marge), règle des rayons emboîtés.
+            <m.header variants={fadeUp} className="relative z-10 mb-7 md:mb-10 short:mb-5 short:md:mb-6">
+              <div className="veil panel inline-flex max-w-full items-center gap-5 rounded-[1.75rem_0.6rem_1.75rem_0.6rem] px-6 py-5 sm:gap-6 sm:rounded-[3.25rem_0.75rem_3.25rem_0.75rem] sm:py-5 sm:pl-5 sm:pr-10 short:sm:py-4">
+                <span aria-hidden className="hidden size-16 shrink-0 place-items-center rounded-full border border-ink/20 text-ink sm:grid">
+                  <Icon size={26} />
+                </span>
+                <div className="min-w-0">
+                  <p className="label-spaced flex items-center gap-2 text-ink-soft">
+                    <Icon size={16} className="text-ink sm:hidden" />
+                    <span className="tabular-nums text-ink">{pad(index + 1)}</span>
+                    <span aria-hidden className="h-px w-6 bg-current opacity-50" />
+                    {section.label}
+                  </p>
+                  <h2 id={titleId} className="title-spaced mt-2.5 text-[1.6rem] leading-tight text-ink sm:text-4xl lg:text-5xl short:mt-2 short:lg:text-4xl">
+                    {section.title}
+                  </h2>
+                </div>
+              </div>
             </m.header>
           ) : (
             <h2 id={titleId} className="sr-only">

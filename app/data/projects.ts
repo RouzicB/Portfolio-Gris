@@ -119,6 +119,7 @@ const all: Project[] = [
     },
     cover: "/projets/vibes/couverture.webp",
     thumb: "/projets/vibes/logo.svg",
+    mockup: "/projets/vibes/mockup.webp",
     link: "https://vibes-c892c4.webflow.io/",
     linkLabel: "Voir le site en ligne",
     universe: vibesUniverse,
@@ -183,6 +184,7 @@ const all: Project[] = [
     },
     cover: "/projets/slift/mockups.webp",
     thumb: "/projets/slift/logo-blanc.webp",
+    mockup: "/projets/slift/mockup.webp",
     universe: sliftUniverse,
     book: charteSlift,
   },
@@ -250,6 +252,7 @@ const all: Project[] = [
     },
     cover: "/projets/elyndor/couverture.webp",
     thumb: "/projets/elyndor/titre.webp",
+    mockup: "/projets/elyndor/mockup.webp",
     universe: elyndorUniverse,
     book: elyndorSlides,
   },
@@ -318,6 +321,7 @@ const all: Project[] = [
     },
     cover: "/projets/affiche-ia/couverture.webp",
     thumb: "/projets/affiche-ia/vignette.webp",
+    mockup: "/projets/affiche-ia/mockup.webp",
     universe: afficheIaUniverse,
     book: afficheIaDetails,
   },
@@ -382,6 +386,7 @@ const all: Project[] = [
     },
     cover: "/projets/delta/couverture.webp",
     thumb: "/projets/delta/logo.svg",
+    mockup: "/projets/delta/mockup.webp",
     universe: deltaUniverse,
     book: deltaSlides,
   },
@@ -437,6 +442,7 @@ const all: Project[] = [
     },
     cover: "/projets/pluies-de-juillet/couverture.webp",
     thumb: "/projets/pluies-de-juillet/logo.webp",
+    mockup: "/projets/pluies-de-juillet/mockup.webp",
     universe: pluiesUniverse,
     book: pluiesEcrans,
   },
@@ -502,6 +508,7 @@ const all: Project[] = [
     },
     cover: "/projets/bambou/couverture.webp",
     thumb: "/projets/bambou/logo.svg",
+    mockup: "/projets/bambou/mockup.webp",
     universe: bambouUniverse,
     book: bambouLivret,
   },
@@ -564,6 +571,7 @@ const all: Project[] = [
     },
     cover: "/projets/holograph/couverture.webp",
     thumb: "/projets/holograph/logo.webp",
+    mockup: "/projets/holograph/mockup.webp",
     universe: holographUniverse,
     book: holographSlides,
   },
@@ -573,7 +581,7 @@ const all: Project[] = [
 export const projects: Project[] = [...all].sort((a, b) => b.year - a.year);
 
 /** Les seuls champs d'une carte : c'est tout ce que la galerie envoie au navigateur */
-export const toCard = ({ slug, title, category, context, year, summary, hues, thumb, cover }: Project): ProjectCard => ({
+export const toCard = ({ slug, title, category, context, year, summary, hues, thumb, cover, mockup }: Project): ProjectCard => ({
   slug,
   title,
   category,
@@ -583,6 +591,7 @@ export const toCard = ({ slug, title, category, context, year, summary, hues, th
   hues,
   thumb,
   cover,
+  mockup,
 });
 
 /** Les deux galeries de la section Projets, dans l'ordre d'affichage */

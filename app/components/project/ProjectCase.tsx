@@ -136,7 +136,7 @@ export default function ProjectCase({
         <m.figure variants={fadeUp} className={`veil relative mt-6 p-1.5 sm:p-2 ${leaf()}`}>
           <span aria-hidden className="absolute -top-[5px] left-1/2 z-10 size-2.5 -translate-x-1/2 rotate-45 bg-accent" />
           <div
-            className={`relative overflow-hidden rounded-[1.125rem_0.3rem_1.125rem_0.3rem] sm:rounded-[2.1rem_0.5rem_2.1rem_0.5rem] ${project.cover ? "aspect-video" : "aspect-[16/7]"}`}
+            className={`relative overflow-hidden rounded-[1.125rem_0.225rem_1.125rem_0.225rem] sm:rounded-[2rem_0.25rem_2rem_0.25rem] ${project.cover ? "aspect-video" : "aspect-[16/7]"}`}
           >
             {project.cover ? (
               // eslint-disable-next-line @next/next/no-img-element -- fichiers statiques déjà optimisés (WebP)

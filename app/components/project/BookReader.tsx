@@ -102,7 +102,7 @@ export default function BookReader({ book }: { book: Book }) {
       {/* Chapitres du document */}
       {book.chapters.length > 0 && (
       <nav aria-label={`Chapitres : ${book.title}`} className="flex justify-center">
-        <ol className="veil inline-flex flex-wrap justify-center gap-1 rounded-[1.5rem] p-1.5">
+        <ol className="veil inline-flex flex-wrap justify-center gap-1 rounded-[1.25rem] p-1.5">
           {book.chapters.map((c, k) => (
             <li key={c.title}>
               <button
@@ -134,7 +134,7 @@ export default function BookReader({ book }: { book: Book }) {
       >
         {/* Clé de voûte */}
         <span aria-hidden className="absolute -top-[5px] left-1/2 z-10 size-2.5 -translate-x-1/2 rotate-45 bg-accent" />
-        <div className="relative aspect-video w-full overflow-hidden rounded-[1.125rem_0.3rem_1.125rem_0.3rem] sm:rounded-[1.9rem_0.5rem_1.9rem_0.5rem] bg-ink/5 [:fullscreen_&]:w-[min(100%,calc((100svh-3rem)*16/9))]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[1.125rem_0.225rem_1.125rem_0.225rem] sm:rounded-[1.75rem_0.25rem_1.75rem_0.25rem] bg-ink/5 [:fullscreen_&]:w-[min(100%,calc((100svh-3rem)*16/9))]">
           <AnimatePresence initial={false} custom={dir}>
             <m.img
               key={page.src}

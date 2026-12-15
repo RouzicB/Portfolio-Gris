@@ -5,7 +5,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { careerChapters, careerEdges, careerNodes, defaultNodeId } from "../../data/career";
 import type { FlowNode } from "../../types";
 import { flowLayout, isTaken, kindLabels, type Orientation } from "../../lib/flowchart";
-import { AptitudesIcon, ArrowRightIcon, ChoixIcon, FormationIcon, TravailIcon, VerrouIcon } from "../icons/GrisIcons";
+import { AptitudesIcon, ArrowRightIcon, ChevronIcon, ChoixIcon, FormationIcon, TravailIcon, VerrouIcon } from "../icons/GrisIcons";
 import { fadeIn, fadeUp, group, WASH } from "../journey/motion";
 import SectionShell from "./SectionShell";
 
@@ -51,8 +51,9 @@ const kindClass: Record<FlowNode["kind"], string> = {
 /**
  * 05 — Parcours : l'arborescence du portfolio principal, posée à l'horizontale
  * (sur téléphone, à la verticale : le temps descend et les couloirs deviennent des colonnes).
- * Le temps se lit de gauche à droite ; couloir du haut = formation, du milieu = expériences,
- * du bas = chemins non empruntés. Chaque étape se sélectionne pour afficher son détail.
+ * Le temps se lit de gauche à droite ; couloir du haut = formation, du bas = expériences (seul le chemin pris est montré).
+ * Chaque étape se sélectionne pour afficher son détail : une invite le dit au-dessus de l'arborescence, et chaque carte
+ * porte un chevron vers le bas (le détail est dessous), plein pour l'étape affichée.
  */
 export default function Parcours() {
   const [selectedId, setSelectedId] = useState(defaultNodeId);
@@ -89,6 +90,16 @@ export default function Parcours() {
 
   return (
     <SectionShell index={4}>
+      {/* Invite : les étapes se choisissent (le détail s'affiche sous l'arborescence) */}
+      <m.p variants={fadeUp} className="veil mb-5 inline-flex items-center gap-2.5 rounded-full py-2 pl-3.5 pr-4 text-sm text-ink short:mb-3">
+        <span aria-hidden className="relative grid size-2.5 place-items-center">
+          <span className="absolute size-2.5 animate-ping rounded-full bg-accent/60 motion-reduce:hidden" />
+          <span className="size-1.5 rotate-45 bg-accent" />
+        </span>
+        <span className="pointer-coarse:hidden">Cliquez sur une étape pour lire son détail</span>
+        <span className="hidden pointer-coarse:inline">Touchez une étape pour lire son détail</span>
+        <ChevronIcon size={14} className="rotate-90" />
+      </m.p>
       {/* Canevas : défile horizontalement sur petit écran */}
       <m.div
         ref={scrollRef}
@@ -173,7 +184,7 @@ export default function Parcours() {
                 onClick={() => select(node.id)}
                 aria-pressed={isSelected}
                 aria-label={`${kindLabels[node.kind]} : ${node.title}${node.period ? `, ${node.period}` : ""}`}
-                className={`absolute flex flex-col justify-between p-2.5 text-left transition duration-300 hover:-translate-y-0.5 ${kindClass[node.kind]} ${
+                className={`group absolute flex cursor-pointer flex-col justify-between p-2.5 text-left transition duration-300 hover:-translate-y-0.5 ${kindClass[node.kind]} ${
                   isSelected ? "outline outline-2 outline-offset-2 outline-ink/60" : ""
                 }`}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
@@ -182,6 +193,15 @@ export default function Parcours() {
                 <span className={`flex min-w-0 items-center gap-1.5 whitespace-nowrap font-semibold uppercase text-ink-soft ${vertical ? "text-[10px] tracking-[0.02em]" : "text-[11px] tracking-[0.06em]"}`}>
                   <NodeGlyph node={node} size={13} className={muted ? "" : "text-ink"} />
                   {kindLabels[node.kind]}
+                  {/* Le détail est dessous : chevron vers le bas, plein pour l'étape affichée */}
+                  <span
+                    aria-hidden
+                    className={`ml-auto grid size-4 shrink-0 place-items-center rounded-full transition ${
+                      isSelected ? "bg-ink text-sky-top" : "border border-ink/25 text-ink group-hover:border-ink/60"
+                    }`}
+                  >
+                    <ChevronIcon size={9} className="rotate-90" />
+                  </span>
                 </span>
                 {node.kind === "future" ? (
                   <span className="title-spaced text-center text-2xl text-ink-soft">?</span>

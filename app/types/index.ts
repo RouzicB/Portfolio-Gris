@@ -98,7 +98,10 @@ export interface FlowChapter {
 
 export interface Conviction {
   title: string;
+  /** Une phrase, courte : la carte se lit d'un coup d'œil */
   text: string;
+  /** Pictogramme de la carte (à la place d'un numéro : ces partis pris n'ont pas d'ordre) */
+  icon: IconName;
   /** Le projet où ce parti pris s'est vérifié */
   proof: { slug: string; title: string };
 }
@@ -132,6 +135,8 @@ export interface Project {
   cover?: string;
   /** Vignette des cartes (logo détouré, pictogramme…) : centrée en entier sur la première teinte du projet */
   thumb?: string;
+  /** Mise en scène du projet pour les cartes de la galerie (scripts/mockups/build.mjs) : prime sur la vignette */
+  mockup?: string;
   /** Document du projet (charte, rapport…) feuilletable page par page dans l'étude de cas */
   book?: Book;
   /** Univers graphique (projets de marque) : logotype, couleurs, typographies, motif, photographie */
@@ -147,7 +152,7 @@ export interface Project {
  * `tint` reteinte les dessins du décor (mode de fusion « color » : la teinte change, les valeurs restent).
  */
 /** Ce qu'une carte de projet affiche (galerie, études voisines) : le reste de l'étude de cas ne quitte pas le serveur */
-export type ProjectCard = Pick<Project, "slug" | "title" | "category" | "context" | "year" | "summary" | "hues" | "thumb" | "cover">;
+export type ProjectCard = Pick<Project, "slug" | "title" | "category" | "context" | "year" | "summary" | "hues" | "thumb" | "cover" | "mockup">;
 
 export interface SceneTheme {
   palette?: Partial<Palette>;

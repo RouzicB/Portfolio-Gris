@@ -22,28 +22,29 @@ describe("Projets (galerie d'arches)", () => {
     expect([...years].sort((a, b) => b - a)).toEqual(years);
   });
 
-  it("ouvre sur le chapitre design et parcourt la galerie une page à la fois", async () => {
+  it("parcourt la galerie page par page, chaque page dans le cadre de sa famille", async () => {
     renderGallery();
-    // Trois arches visibles : l'ouverture du chapitre I (sans lien) et les deux premières études de design
-    expect(screen.getByText("Chapitre I")).toBeInTheDocument();
-    expect(screen.getAllByRole("link").map((l) => l.getAttribute("href"))).toEqual(design.slice(0, 2).map((p) => `/projets/${p.slug}`));
+    const hrefs = () => screen.getAllByRole("link").map((l) => l.getAttribute("href"));
+    // Trois arches visibles : les pages suivantes sont inertes et absentes de l'arbre d'accessibilité
+    expect(hrefs()).toEqual(design.slice(0, 3).map((p) => `/projets/${p.slug}`));
+    expect(screen.getByRole("region", { name: "Design & UX/UI, 8 projets" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Projets précédents" })).toBeDisabled();
 
     await userEvent.click(screen.getByRole("button", { name: "Projets suivants" }));
-    expect(screen.getAllByRole("link").map((l) => l.getAttribute("href"))).toEqual(design.slice(2, 5).map((p) => `/projets/${p.slug}`));
+    expect(hrefs()).toEqual(design.slice(3, 6).map((p) => `/projets/${p.slug}`));
     expect(screen.getByRole("button", { name: /Page 2 sur/ })).toHaveAttribute("aria-current", "page");
   });
 
-  it("montre les deux familles dans la frise, et mène au chapitre développement", async () => {
+  it("ne mélange jamais les familles, et la frise mène au développement", async () => {
     expect(design.length).toBeGreaterThan(0);
     expect(dev.length).toBe(2);
     renderGallery();
     expect(screen.queryByRole("tab")).toBeNull();
-    const frise = within(screen.getByRole("list", { name: "Chapitres et pages" }));
+    const frise = within(screen.getByRole("list", { name: "Familles et pages" }));
     expect(frise.getByRole("button", { name: "Design & UX/UI" })).toHaveAttribute("aria-current", "true");
     await userEvent.click(frise.getByRole("button", { name: "Développement" }));
-    expect(screen.getByText("Chapitre II")).toBeInTheDocument();
     expect(screen.getAllByRole("link").map((l) => l.getAttribute("href"))).toEqual(dev.map((p) => `/projets/${p.slug}`));
     expect(frise.getByRole("button", { name: "Développement" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Projets suivants" })).toBeDisabled();
   });
 });

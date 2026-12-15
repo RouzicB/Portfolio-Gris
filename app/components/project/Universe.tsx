@@ -98,7 +98,7 @@ export default function Universe({ universe }: { universe: UniverseData }) {
         >
           {palette.map((c) => (
             <m.li key={c.hex} variants={fadeUp} className="veil flex flex-col rounded-b-2xl arch p-1.5 pb-4">
-              <span aria-hidden className="block aspect-[4/5] w-full rounded-b-lg arch ring-1 ring-inset ring-ink/15" style={{ background: c.hex }} />
+              <span aria-hidden className="block aspect-[4/5] w-full rounded-b-[0.625rem] arch ring-1 ring-inset ring-ink/15" style={{ background: c.hex }} />
               <span className="mt-3 px-2 text-center">
                 <span className="label-spaced block text-ink">{c.name}</span>
                 <span className="mt-1 block font-mono text-xs tracking-wider text-ink">{c.hex}</span>

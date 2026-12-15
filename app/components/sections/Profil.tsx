@@ -198,7 +198,7 @@ function Portrait() {
         {/* Moulure intérieure */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-1.5 rounded-b-xl arch border border-white/40"
+          className="pointer-events-none absolute inset-1.5 rounded-b-[0.625rem] arch border border-white/40"
         />
       </div>
     </div>

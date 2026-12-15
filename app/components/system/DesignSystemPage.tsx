@@ -64,7 +64,7 @@ export default function DesignSystemPage() {
           </m.p>
 
           {/* Choix de la zone : la page entière se reteint */}
-          <m.div variants={fadeUp} role="radiogroup" aria-label="Zone affichée" className="veil mt-7 inline-flex flex-wrap justify-center gap-1 rounded-[1.5rem] p-1.5">
+          <m.div variants={fadeUp} role="radiogroup" aria-label="Zone affichée" className="veil mt-7 inline-flex flex-wrap justify-center gap-1 rounded-[1.25rem] p-1.5">
             {stageIds.map((id) => (
               <button
                 key={id}
@@ -90,7 +90,7 @@ export default function DesignSystemPage() {
           <m.ul variants={fadeUp} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
             {TOKENS.map((t) => (
               <li key={t.key} className="veil flex flex-col overflow-hidden rounded-b-2xl arch p-1.5 pb-3">
-                <span className="block aspect-[3/4] rounded-b-xl arch" style={{ background: p[t.key] }} />
+                <span className="block aspect-[3/4] rounded-b-[0.625rem] arch" style={{ background: p[t.key] }} />
                 <span className="label-spaced mt-3 text-center text-ink">{t.name}</span>
                 <code className="mt-0.5 text-center text-xs text-ink-soft">{p[t.key]}</code>
                 <span className="mt-1 px-2 text-center text-[0.7rem] leading-snug text-ink-soft">{t.role}</span>

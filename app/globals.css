@@ -109,20 +109,18 @@ body {
     inset 0 0 18px -6px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-/* Grand panneau : filet d'encre intérieur et pierre de clé au sommet */
+/* Grand panneau : filet d'encre intérieur et pierre de clé au sommet.
+   Le filet est un contour décalé vers l'intérieur (outline-offset négatif) : le navigateur réduit alors chaque rayon
+   du décalage, et le filet reste concentrique au bord, quelle que soit la forme (feuille, arche, pilule).
+   Rayon intérieur = rayon extérieur − écart : un filet au même rayon que le bord (border-radius: inherit) paraissait
+   plus rond dans les coins que le panneau qui le porte. */
 @utility panel {
   position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    /* Téléphone : filet plus près du bord, pour laisser de l'air au contenu dans les coins arrondis */
-    inset: 6px;
-    @media (width >= 40rem) {
-      inset: 9px;
-    }
-    border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
-    border-radius: inherit;
-    pointer-events: none;
+  outline: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  /* Téléphone : filet plus près du bord, pour laisser de l'air au contenu dans les coins arrondis */
+  outline-offset: -6px;
+  @media (width >= 40rem) {
+    outline-offset: -9px;
   }
   &::after {
     content: "";
