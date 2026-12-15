@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { m, useAnimationControls, useTransform } from "framer-motion";
+import { m, useAnimationControls, useTransform, type Variants } from "framer-motion";
 import { sections } from "../../data/sections";
 import { palettes } from "../../data/palettes";
 import { anchorId, contentOpacity, pad, paletteToVars, zoomScale } from "../../lib/journey";
 import { icons } from "../icons/GrisIcons";
 import { useJourney, useJourneyControls } from "../journey/JourneyContext";
 import { fadeUp, stagger } from "../journey/motion";
+
+/**
+ * En-tête : apparaît d'un bloc, sans effet propre. Chaque pièce (lavis, médaillon, texte) porte elle-même son fondu,
+ * en même temps que les autres : un conteneur en fondu couperait le flou du lavis et du disque du médaillon (voir fadeUp),
+ * qui ne s'activait qu'à la fin de l'apparition.
+ */
+const together: Variants = { hidden: {}, show: {} };
 
 /**
  * Palette propre à chaque section, posée sur la section elle-même : pendant un voyage, seul le ciel
@@ -109,11 +116,11 @@ export default function SectionShell({
             // orbite, pierre de clé), et derrière le texte un coup de pinceau de lavis aux bords déchirés (title-wash), pas
             // une carte. Le lavis déborde largement du texte : ses bords déchirés et ses pointes sèches ne mordent jamais dessus.
             // Le haut du coup de pinceau est plus bas à gauche (le trait y attaque) : il déborde davantage vers le haut.
-            <m.header variants={fadeUp} className="relative z-10 mb-9 md:mb-12 short:mb-5 short:md:mb-7">
+            <m.header variants={together} className="relative z-10 mb-9 md:mb-12 short:mb-5 short:md:mb-7">
               <div className="relative inline-flex max-w-full items-center gap-5 py-8 pl-3 pr-12 sm:gap-8 sm:py-11 sm:pl-6 sm:pr-24 short:sm:py-7 short:sm:pr-20">
-                <span aria-hidden className="title-wash absolute -bottom-2 -left-6 -top-5 right-0 sm:-bottom-3 sm:-left-10 sm:-top-6" />
+                <m.span variants={fadeUp} aria-hidden className="title-wash absolute -bottom-2 -left-6 -top-5 right-0 sm:-bottom-3 sm:-left-10 sm:-top-6" />
                 <Medallion Icon={Icon} />
-                <div className="relative min-w-0">
+                <m.div variants={fadeUp} className="relative min-w-0">
                   <p className="label-spaced flex items-center gap-2 text-ink-soft">
                     <Icon size={16} className="text-ink sm:hidden" />
                     <span className="tabular-nums text-ink">{pad(index + 1)}</span>
@@ -123,7 +130,7 @@ export default function SectionShell({
                   <h2 id={titleId} className="title-spaced mt-2.5 text-[1.6rem] leading-tight text-ink sm:text-4xl lg:text-5xl short:mt-2 short:lg:text-4xl">
                     {section.title}
                   </h2>
-                </div>
+                </m.div>
               </div>
             </m.header>
           ) : (
@@ -146,6 +153,7 @@ export default function SectionShell({
 function Medallion({ Icon }: { Icon: (typeof icons)[keyof typeof icons] }) {
   return (
     <span aria-hidden className="relative hidden size-[5.25rem] shrink-0 text-ink sm:block short:size-[4.5rem]">
+      <m.span variants={fadeUp} className="absolute inset-0 block">
       <svg viewBox="0 0 84 84" className="absolute inset-0 size-full overflow-visible">
         <circle cx="42" cy="42" r="41" fill="none" stroke="currentColor" strokeWidth="0.7" opacity="0.35" />
         <circle cx="42" cy="42" r="30.5" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.6" />
@@ -157,9 +165,11 @@ function Medallion({ Icon }: { Icon: (typeof icons)[keyof typeof icons] }) {
           <circle cx="78" cy="42" r="2.6" fill="var(--accent)" />
         </svg>
       </span>
-      <span className="veil absolute inset-[13px] grid place-items-center rounded-full">
+      </m.span>
+      {/* Le disque en verre dépoli a son propre fondu : son flou reste actif pendant l'apparition */}
+      <m.span variants={fadeUp} className="veil absolute inset-[13px] grid place-items-center rounded-full">
         <Icon size={26} />
-      </span>
+      </m.span>
     </span>
   );
 }

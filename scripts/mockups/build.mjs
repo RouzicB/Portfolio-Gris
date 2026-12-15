@@ -8,7 +8,8 @@
 // Le sujet reste centré et bas : la fenêtre des cartes est une arche (le haut est rogné en plein cintre).
 // Usage : node scripts/mockups/build.mjs [slugs…]   (chemin de Chrome : variable CHROME, sinon les emplacements habituels)
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -91,7 +92,7 @@ const SCENES = {
       <div class="abs" style="inset:0;background:url('${pub("vibes/motif.webp")}') center/700px;opacity:.22;mix-blend-mode:screen"></div>
       ${browser({ x: 190, y: 330, w: 920, h: 575 }, img(pub("vibes/ecrans/01.webp")), { dark: true })}
       ${phone({ x: 1040, y: 470, w: 250, h: 540 }, img(pub("vibes/ecrans/03.webp"), "22% 0%"))}
-      <div class="abs ticket" style="${place({ x: 170, y: 905, w: 470, h: 150 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-7deg)", 3)}">
+      <div class="abs subj ticket" style="${place({ x: 170, y: 905, w: 470, h: 150 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-7deg)", 3)}">
         <div><img src="${pub("vibes/logo.svg")}" style="height:30px"><p class="josefin" style="margin-top:14px;letter-spacing:.3em;font-size:14px;opacity:.75">ADMIT ONE · LIVE 2026</p></div>
         <div class="bars" style="margin-left:auto"></div>
       </div>`,
@@ -106,12 +107,11 @@ const SCENES = {
       .band { background: #f9d0de; color: #24533d; border-radius: 10px; display: flex; align-items: center; gap: 18px; padding: 0 28px; font-weight: 700; letter-spacing: .18em; font-size: 17px; }
       .band b { width: 46px; height: 46px; border-radius: 8px; background: #24533d; margin-left: auto; }`,
     html: `<div class="rain"></div>
-      <img class="rose" src="${pub("pluies-de-juillet/rose.webp")}" style="left:70px;top:150px;width:300px;rotate:-14deg">
-      <img class="rose" src="${pub("pluies-de-juillet/rose.webp")}" style="left:1270px;top:120px;width:190px;rotate:12deg">
-      ${browser({ x: 230, y: 350, w: 920, h: 575 }, img(pub("pluies-de-juillet/ecrans/07.webp")))}
+            ${browser({ x: 230, y: 350, w: 920, h: 575 }, img(pub("pluies-de-juillet/ecrans/07.webp")))}
+      <img class="rose subj" src="${pub("pluies-de-juillet/rose.webp")}" style="left:340px;top:290px;width:150px;rotate:-14deg;z-index:4">
       ${phone({ x: 1190, y: 470, w: 240, h: 520 }, img(pub("pluies-de-juillet/ecrans/12.webp"), "2% 30%"))}
-      <div class="abs band josefin" style="${place({ x: 170, y: 990, w: 700, h: 64 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-5deg)", 3)}">LES PLUIES DE JUILLET · 17 · 18 · 19 JUILLET<b></b></div>
-      <img class="rose" src="${pub("pluies-de-juillet/rose.webp")}" style="left:1240px;top:930px;width:250px;rotate:18deg;z-index:4">`,
+      <div class="abs subj band josefin" style="${place({ x: 170, y: 990, w: 700, h: 64 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-5deg)", 3)}">LES PLUIES DE JUILLET · 17 · 18 · 19 JUILLET<b></b></div>
+      <img class="rose subj" src="${pub("pluies-de-juillet/rose.webp")}" style="left:1240px;top:930px;width:250px;rotate:18deg;z-index:4">`,
   }),
 
   /** Holograph' : le noir, des reflets holographiques, des étoiles ; le site posé de travers (anti-design), une étiquette irisée */
@@ -130,7 +130,7 @@ const SCENES = {
       html: `<div class="holo" style="left:260px;top:180px;width:820px;height:640px"></div><div class="holo" style="left:980px;top:620px;width:520px;height:460px;opacity:.4"></div>
         ${stars.map((s) => `<span class="star" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px"></span>`).join("")}
         ${browser({ x: 180, y: 300, w: 950, h: 594 }, img(pub("holograph/maquette.webp")), { dark: true, tilt: "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-5deg)" })}
-        <div class="abs" style="left:1258px;top:420px;width:2px;height:240px;background:linear-gradient(#fff0,#e8d6ff);z-index:3;rotate:9deg"></div>
+        <div class="abs subj" style="left:1258px;top:420px;width:2px;height:240px;background:linear-gradient(#fff0,#e8d6ff);z-index:3;rotate:9deg"></div>
         <div class="obj tag" style="${place({ x: 1090, y: 600, w: 300, h: 430 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(9deg)", 3)}"><div class="plate">${img(pub("holograph/logo.webp"), "50% 50%", "contain")}</div></div>`,
     };
   },
@@ -143,15 +143,15 @@ const SCENES = {
       dir: "elyndor",
       css: `body { background: radial-gradient(55% 50% at 50% 55%, #2c2416, transparent 75%), radial-gradient(90% 80% at 50% 50%, #15141a, #08080b); }
         .ember { position: absolute; border-radius: 50%; background: #ffb347; box-shadow: 0 0 14px 4px rgba(255,150,60,.55); }
-        .ornate { position: absolute; inset: 56px; border: 1px solid rgba(217,164,65,.35); }
-        .ornate::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217,164,65,.18); }
+        .ornate { position: absolute; inset: 70px 70px 56px; border: 1px solid rgba(217,164,65,.35); border-radius: 730px 730px 0 0; }
+        .ornate::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217,164,65,.18); border-radius: 720px 720px 0 0; }
         .gem { position: absolute; width: 14px; height: 14px; rotate: 45deg; background: #d9a441; box-shadow: 0 0 16px #d9a441; }
         /* Cadre doré : 12 px de dorure, l'image à 2 px (rayons emboîtés : 14 − 12) */
         .gilt { border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #7a5a22, #f3d27e 30%, #a37a2e 55%, #f0cf7a 80%, #6e5020); }
         .gilt img { border-radius: 2px; }
         .tablet { border-radius: 26px; background: #0d0d10; padding: 14px; box-shadow: 0 0 0 1px rgba(217,164,65,.35) inset, 0 60px 80px -30px #000; }
         .tablet img { border-radius: 12px; }`,
-      html: `<div class="ornate"></div>${[[56, 56], [1544, 56], [56, 1224], [1544, 1224]].map(([x, y]) => `<span class="gem" style="left:${x - 7}px;top:${y - 7}px"></span>`).join("")}
+      html: `<div class="ornate"></div>${[[800, 70], [70, 1224], [1530, 1224]].map(([x, y]) => `<span class="gem" style="left:${x - 7}px;top:${y - 7}px"></span>`).join("")}
         ${embers.map((e) => `<span class="ember" style="left:${e.x.toFixed(0)}px;top:${e.y.toFixed(0)}px;width:${e.s.toFixed(1)}px;height:${e.s.toFixed(1)}px;opacity:${e.o.toFixed(2)}"></span>`).join("")}
         <div class="obj gilt" style="${place({ x: 210, y: 330, w: 940, h: 553 })}">${img(pub("elyndor/slides/01.webp"), "50% 50%")}</div>
         <div class="obj tablet" style="${place({ x: 960, y: 700, w: 520, h: 352 }, CAM, 2)}">${img(pub("elyndor/maquette.webp"), "50% 50%")}</div>
@@ -166,8 +166,8 @@ const SCENES = {
       .tri { position: absolute; background: #f4f1ee; }
       .card { border-radius: 22px; background: #161616; padding: 30px 34px; display: flex; flex-direction: column; justify-content: space-between; color: #f4f1ee; }
       .card .stripe { position: absolute; left: 0; right: 0; bottom: 56px; height: 8px; background: #c14443; }`,
-    html: `<div class="tri" style="left:-60px;top:-40px;width:520px;height:430px;clip-path:polygon(0 0,100% 0,0 100%)"></div>
-      <div class="tri" style="left:1180px;top:60px;width:360px;height:300px;clip-path:polygon(100% 0,100% 100%,0 40%);opacity:.92"></div>
+    html: `<div class="tri" style="left:250px;top:290px;width:300px;height:245px;clip-path:polygon(0 0,100% 0,0 100%)"></div>
+      <div class="tri" style="left:1090px;top:265px;width:250px;height:210px;clip-path:polygon(100% 0,100% 100%,0 40%);opacity:.92"></div>
       <div class="tri" style="left:1060px;top:1000px;width:620px;height:320px;clip-path:polygon(30% 0,100% 100%,0 100%);background:#1a1a1a;opacity:.85"></div>
       <div class="tri" style="left:-40px;top:980px;width:420px;height:340px;clip-path:polygon(0 20%,100% 100%,0 100%);opacity:.9"></div>
       ${paper({ x: 150, y: 380, w: 400, h: 540 }, img(pub("slift/photo.webp"), "60% 50%"), { tilt: "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(-4deg)", cls: "poster" })}
@@ -238,17 +238,17 @@ const SCENES = {
     html: `<svg class="abs" style="inset:0" viewBox="0 0 1600 1280" fill="none" stroke="#7fd0ff" stroke-width="3" opacity=".35">
         <path d="M0 220H300L360 280V520"/><path d="M1600 300H1300L1240 360V600H1180"/><path d="M80 1280V1000H260L300 960"/><path d="M1600 1060H1380L1330 1010V900"/>
         <circle cx="360" cy="520" r="9" fill="#7fd0ff"/><circle cx="1180" cy="600" r="9" fill="#7fd0ff"/><circle cx="300" cy="960" r="9" fill="#7fd0ff"/><circle cx="1330" cy="900" r="9" fill="#7fd0ff"/></svg>
-      <span class="hud" style="left:330px;top:240px;border-right:0;border-bottom:0"></span><span class="hud" style="left:910px;top:240px;border-left:0;border-bottom:0"></span>
-      <span class="hud" style="left:330px;top:1010px;border-right:0;border-top:0"></span><span class="hud" style="left:910px;top:1010px;border-left:0;border-top:0"></span>
+      <span class="hud subj" style="left:330px;top:240px;border-right:0;border-bottom:0"></span><span class="hud subj" style="left:910px;top:240px;border-left:0;border-bottom:0"></span>
+      <span class="hud subj" style="left:330px;top:1010px;border-right:0;border-top:0"></span><span class="hud subj" style="left:910px;top:1010px;border-left:0;border-top:0"></span>
       ${paper({ x: 380, y: 280, w: 560, h: 792 }, img(pub("affiche-ia/details/01.webp")), { tilt: "rotateZ(-1.5deg)" })}
-      <span class="clip" style="left:470px;top:262px;rotate:-1.5deg"></span><span class="clip" style="left:790px;top:256px;rotate:-1.5deg"></span>
+      <span class="clip subj" style="left:470px;top:262px;rotate:-1.5deg"></span><span class="clip subj" style="left:790px;top:256px;rotate:-1.5deg"></span>
       <div class="obj" style="${place({ x: 900, y: 640, w: 460, h: 391 }, "perspective(2600px) rotateX(8deg) rotateY(-16deg) rotateZ(5deg)", 2)};border-radius:20px;background:#fff;padding:14px">${img(pub("affiche-ia/chiffres.webp"), "50% 50%", "contain")}</div>`,
   }),
 
   /** Lokali : un plan de site nocturne (lignes de niveau, grille), des repères aux couleurs des statuts ; l'explorateur,
    *  le placement d'un point sur une tablette, le logo au premier plan */
   lokali: () => {
-    const pins = [["#3fb37f", 150, 260], ["#f0a33c", 1330, 210], ["#e0544b", 1440, 470], ["#4c9be8", 120, 640], ["#3fb37f", 1390, 1080], ["#f0a33c", 260, 1120]];
+    const pins = [["#3fb37f", 330, 330], ["#f0a33c", 1200, 260], ["#e0544b", 1380, 520], ["#4c9be8", 190, 660], ["#3fb37f", 1360, 1060]];
     return {
       dir: "lokali",
       css: `body { background:
@@ -263,7 +263,7 @@ const SCENES = {
       html: `${pins.map(([c, x, y]) => `<span class="pin" style="left:${x}px;top:${y}px;background:${c}"></span>`).join("")}
         ${browser({ x: 170, y: 300, w: 1000, h: 598 }, img(pub("lokali/lokali-explorer.webp"), "50% 30%"), { dark: true })}
         <div class="obj tablet" style="${place({ x: 980, y: 640, w: 470, h: 330 }, CAM, 2)}"><div class="view">${img(pub("lokali/lokali-placer.webp"), "0% 0%")}</div></div>
-        <img class="abs" src="${pub("lokali/logo.svg")}" style="left:170px;top:960px;width:330px;z-index:3;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));rotate:-4deg">`,
+        <img class="abs subj" src="${pub("lokali/logo.svg")}" style="left:170px;top:960px;width:330px;z-index:3;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));rotate:-4deg">`,
     };
   },
 
@@ -278,10 +278,44 @@ const SCENES = {
     html: `<svg class="abs" style="left:-40px;top:120px;width:1700px;height:900px" viewBox="0 0 300 160" fill="none" stroke="#9aa6e0" stroke-width="2.4" stroke-linecap="round" opacity=".35"><path d="M8 120C40 40 62 28 70 56S52 134 92 112 132 30 154 58s-10 54 18 46 30-46 52-42-6 38 18 38 46-52 70-48"/></svg>
       ${browser({ x: 170, y: 300, w: 1000, h: 598 }, img(pub("meetsign/meetsign-suivi.webp"), "50% 0%"))}
       <div class="obj tablet" style="${place({ x: 980, y: 640, w: 470, h: 330 }, CAM, 2)}"><div class="view">${img(pub("meetsign/meetsign-campagne.webp"), "0% 0%")}</div></div>
-      <img class="abs" src="${pub("meetsign/logo.svg")}" style="left:170px;top:980px;width:380px;z-index:3;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))">
-      <div class="abs stamp" style="left:1330px;top:180px;width:170px;height:170px;rotate:-14deg;z-index:3">SIGNÉ</div>`,
+      <img class="abs subj" src="${pub("meetsign/logo.svg")}" style="left:170px;top:980px;width:380px;z-index:3;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))">
+      <div class="abs subj stamp" style="left:1060px;top:230px;width:170px;height:170px;rotate:-14deg;z-index:3">SIGNÉ</div>`,
   }),
 };
+
+// ─── Mise au centre dans l'arche ──────────────────────────────────────────────────────────────────────
+// La fenêtre des cartes est une arche au format de l'image (5:4) : tout le haut est un demi-cercle de rayon W/2.
+// Une fois la scène chargée, les sujets (.obj, .subj) passent dans une même scène, mesurée puis recentrée et mise à
+// l'échelle pour tenir dans la zone sûre : centrés sur le centre visuel de l'arche (un peu sous le milieu), sans
+// toucher la moulure, leurs coins hauts à l'intérieur du plein cintre. Le décor de fond, lui, reste plein cadre.
+const SAFE = { cx: W / 2, cy: [690, 750], side: 130, radius: W / 2 - 95, bottom: H - 100, maxScale: 1.2 };
+const FIT = `addEventListener("load", () => {
+  const S = ${JSON.stringify(SAFE)}, W = ${W};
+  const els = [...document.querySelectorAll(".obj, .subj")];
+  const rects = els.map((e) => e.getBoundingClientRect());
+  const x0 = Math.min(...rects.map((r) => r.left)), x1 = Math.max(...rects.map((r) => r.right));
+  const y0 = Math.min(...rects.map((r) => r.top)), y1 = Math.max(...rects.map((r) => r.bottom));
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  // Chaque objet (pas seulement leur rectangle commun) : dans les marges, et ses coins hauts sous le plein cintre
+  const fits = (s, cy) => rects.every((r) => {
+    const L = S.cx + s * (r.left - mx), R = S.cx + s * (r.right - mx), T = cy + s * (r.top - my), B = cy + s * (r.bottom - my);
+    if (L < S.side || R > W - S.side || B > S.bottom) return false;
+    const dy = Math.max(0, W / 2 - T);
+    return Math.max((L - W / 2) ** 2, (R - W / 2) ** 2) + dy ** 2 <= S.radius ** 2;
+  });
+  let best = { s: 0, cy: 720 };
+  for (let cy = S.cy[0]; cy <= S.cy[1]; cy += 10) {
+    let s = S.maxScale;
+    while (!fits(s, cy) && s > 0.3) s *= 0.99;
+    // À échelle presque égale, le centre le plus proche du centre visuel de l'arche (720)
+    if (s > best.s * 1.01 || (s >= best.s * 0.99 && Math.abs(cy - 720) < Math.abs(best.cy - 720))) best = { s, cy };
+  }
+  const stage = document.createElement("div");
+  stage.style.cssText = "position:absolute;inset:0;z-index:1;transform-origin:0 0";
+  document.body.insertBefore(stage, document.querySelector(".grain"));
+  for (const e of els) stage.appendChild(e);
+  stage.style.transform = "translate(" + (S.cx - best.s * mx) + "px," + (best.cy - best.s * my) + "px) scale(" + best.s + ")";
+});`;
 
 // ─── Rendu ───────────────────────────────────────────────────────────────────────────────────────────
 const wanted = process.argv.slice(2);
@@ -294,7 +328,7 @@ for (const slug of slugs) {
   if (scene.prepare) await scene.prepare();
   const html = join(work, `${slug}.html`);
   const png = join(work, `${slug}.png`);
-  writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${scene.css}</style></head><body>${scene.html}<div class="grain"></div></body></html>`);
+  writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${scene.css}</style></head><body>${scene.html}<div class="grain"></div><script>${FIT}</script></body></html>`);
   execFileSync(
     chrome,
     ["--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--virtual-time-budget=5000", "--hide-scrollbars", `--window-size=${W},${H}`, `--screenshot=${png}`, pathToFileURL(html).href],
@@ -306,3 +340,18 @@ for (const slug of slugs) {
   console.log(`${slug} : public/projets/${scene.dir}/mockup.webp`);
 }
 rmSync(work, { recursive: true, force: true });
+
+// Version de chaque mockup (empreinte de son contenu), ajoutée à son adresse : /projets/ est gardé un mois par le
+// navigateur, et sans elle un visiteur déjà venu continuerait de voir l'ancienne mise en scène.
+const versions = {};
+for (const dir of readdirSync(resolve(root, "public/projets")).sort()) {
+  const file = resolve(root, "public/projets", dir, "mockup.webp");
+  if (existsSync(file)) versions[`/projets/${dir}/mockup.webp`] = createHash("sha1").update(readFileSync(file)).digest("hex").slice(0, 10);
+}
+writeFileSync(
+  resolve(root, "app/data/mockup-versions.ts"),
+  `// Généré par scripts/mockups/build.mjs : ne pas modifier à la main
+export const MOCKUP_VERSIONS: Record<string, string> = ${JSON.stringify(versions, null, 2)};
+`,
+);
+console.log(`Versions : app/data/mockup-versions.ts (${Object.keys(versions).length} mockups)`);

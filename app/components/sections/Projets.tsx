@@ -163,20 +163,23 @@ export default function Projets({ cards }: { cards: ProjectCard[] }) {
 
           {/* Le cadre de la famille : il reste en place tant qu'on parcourt la même famille, seules les cartes défilent ;
               en passant du design au développement, son onglet et sa signature changent en fondu.
+              À l'arrivée sur la section, son filet et sa signature apparaissent en fondu sur un calque à part : le cadre
+              lui-même ne s'efface jamais, il couperait le flou des arches en verre qu'il contient (voir fadeUp).
               Rayons emboîtés : coins du cadre = bas des arches (1,5 rem) + marge du cadre */}
           <section
             aria-label={here ? `${here.label}, ${here.total} ${here.total > 1 ? "projets" : "projet"}` : undefined}
-            className="relative isolate rounded-[calc(1.5rem+var(--pad))] border border-ink/15"
+            className="relative isolate rounded-[calc(1.5rem+var(--pad))]"
             style={{ ["--pad" as string]: `${framePad}px`, padding: `${framePad + 14}px ${framePad}px ${framePad}px` }}
           >
-            {projectCategories.map((c) => (
-              <span
-                key={c.id}
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] transition-opacity duration-700"
-                style={{ ...SIGNATURE[c.id], opacity: here?.cat === c.id ? 1 : 0 }}
-              />
-            ))}
+            <m.span variants={fadeIn} aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ink/15">
+              {projectCategories.map((c) => (
+                <span
+                  key={c.id}
+                  className="absolute -inset-px rounded-[inherit] transition-opacity duration-700"
+                  style={{ ...SIGNATURE[c.id], opacity: here?.cat === c.id ? 1 : 0 }}
+                />
+              ))}
+            </m.span>
             {/* Onglet posé sur le filet : la famille, son icône, son nombre de projets */}
             <m.div variants={fadeIn} className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
               <AnimatePresence mode="wait" initial={false}>

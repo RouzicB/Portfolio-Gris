@@ -1,4 +1,5 @@
 import type { Project, ProjectCard } from "../types";
+import { MOCKUP_VERSIONS } from "./mockup-versions";
 import { afficheIaDetails, afficheIaUniverse } from "./affiche-ia";
 import { bambouLivret, bambouUniverse } from "./bambou";
 import { charteSlift } from "./charte-slift";
@@ -692,7 +693,8 @@ export const toCard = ({ slug, title, category, context, year, summary, hues, th
   hues,
   thumb,
   cover,
-  mockup,
+  // Adresse versionnée : un mockup régénéré n'est jamais servi depuis l'ancien cache du navigateur
+  mockup: mockup && MOCKUP_VERSIONS[mockup] ? `${mockup}?v=${MOCKUP_VERSIONS[mockup]}` : mockup,
 });
 
 /** Les deux galeries de la section Projets, dans l'ordre d'affichage */
