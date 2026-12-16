@@ -6,7 +6,6 @@ export const site = {
   /** Logo de la barre haute, lettres espacées */
   logo: "ROUZIC",
   role: "Étudiant UX/UI Designer · 5e année",
-  tagline: "Je conçois des interfaces calmes et lisibles : la structure d'abord, l'émotion ensuite.",
   // à compléter
   bio: "En 5e année de Mastère UX/UI, spécialité création graphique, je relie la recherche utilisateur, l'architecture de l'information et l'interface.",
   /** Description des moteurs de recherche (environ 155 caractères : au-delà, Google la coupe) */

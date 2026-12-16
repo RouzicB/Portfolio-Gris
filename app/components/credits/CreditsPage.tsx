@@ -23,7 +23,7 @@ const tools = credits.resources.filter((r) => !("specimen" in r));
 export default function CreditsPage() {
   const { game } = credits;
   return (
-    <PageScene stage="lune" back={{ href: "/", label: "Accueil" }}>
+    <PageScene stage="encre" back={{ href: "/", label: "Accueil" }}>
       <m.main
         className="relative mx-auto max-w-[1100px] px-4 pb-24 pt-20 sm:px-8 sm:pt-24"
         variants={stagger}

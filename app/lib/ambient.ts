@@ -2,7 +2,8 @@
  * Musique d'ambiance, composée en direct dans le navigateur (Web Audio) : aucun fichier, aucun droit.
  * Sept morceaux, un par zone du voyage, chacun avec ses instruments, son allure et sa forme, dans l'esprit
  * des bandes originales contemplatives : piano seul au départ, désert de vent et de violoncelle, forêt de marimba
- * et de flûte, profondeurs de harpe et de chœur, ascension de célesta et de cordes, éclaircie pleine, berceuse finale.
+ * et de flûte, profondeurs de harpe et de chœur, ascension de célesta et de cordes, montagne calme où une flûte
+ * appelle et l'écho lui répond, nuit d'encre en gouttes et violoncelle (elle accompagne aussi la page L'essentiel).
  *
  * Chaque morceau est écrit d'avance par un tirage au sort « graine » : la mesure n° 5 d'un morceau est toujours
  * la même. Il a donc une vraie durée et une position, et on peut avancer, reculer, passer au suivant comme
@@ -20,6 +21,8 @@ type Inst =
   | "harp"
   | "celesta"
   | "musicbox"
+  | "glass"
+  | "drop"
   | "flute"
   | "strings"
   | "tremolo"
@@ -74,6 +77,10 @@ const MINOR = [0, 2, 3, 5, 7, 8, 10];
 const LYDIAN = [0, 2, 4, 6, 7, 9, 11];
 /** Mode oriental (phrygien dominant) : la seconde abaissée et la tierce majeure du désert */
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
+/** Dorien : un mineur dont la sixte reste claire, de la nuit avec une lueur dedans */
+const DORIAN = [0, 2, 3, 5, 7, 9, 10];
+/** Pentatonique majeure : cinq notes sans demi-ton, l'air ouvert des montagnes */
+const PENTA = [0, 2, 4, 7, 9];
 
 /** Durée d'une mesure, nombre de mesures d'un morceau, durée d'un morceau (s) */
 const BAR = 9;
@@ -249,55 +256,94 @@ export const TRACKS: Track[] = [
     },
   },
   {
-    // Projets : l'éclaircie. Piano en arpèges, cordes, puis chœur, violoncelle, timbale et une mélodie pleine
-    stage: "ciel",
-    title: "Éclaircie",
-    sub: "Piano et orchestre",
-    seed: 67,
-    root: 48,
-    scale: MAJOR,
-    prog: [0, 4, 5, 3],
+    // Projets : la montagne au-dessus du lac. Un air lent et calme : le vent des cimes, une nappe de cordes très douce,
+    // une note grave de piano par mesure. Une flûte lance un court appel, et la vallée le lui renvoie une demi-mesure
+    // plus tard, plus loin et plus doux. Gamme pentatonique : aucune note ne frotte
+    stage: "lilas",
+    title: "Écho",
+    sub: "Flûte et vent",
+    seed: 89,
+    root: 50,
+    scale: PENTA,
+    prog: [0, 4, 3, 1],
     compose: ({ bar, part, chord, deg, motif, rand }) => {
-      const n: Note[] = [];
-      const pattern = [chord[0] - 7, chord[2] - 7, chord[0], chord[1], chord[2], chord[1]];
-      const steps = part === "end" ? 6 : 12;
-      for (let s = 0; s < steps; s++)
-        n.push({ at: s * 0.75, inst: "piano", midi: [deg(pattern[s % 6])], vel: s === 0 ? 0.15 : 0.07 + rand() * 0.03, dur: 3 });
-      if (part !== "intro" && part !== "end") n.push({ at: 0, inst: "strings", midi: chord.map((d) => deg(d, -1)), vel: 0.04, dur: HOLD });
-      if (part === "develop") {
-        n.push({ at: 0, inst: "choirA", midi: chord.map((d) => deg(d)), vel: 0.032, dur: HOLD });
-        n.push({ at: 0, inst: "cello", midi: [deg(chord[0], -2)], vel: 0.045, dur: HOLD });
-        n.push({ at: 0, inst: "pulse", midi: [0], vel: 0.12, dur: 1 });
-        [0.2, 2.45, 4.7, 6.2].forEach((at, i) => {
-          const d = chord[0] + 7 + motif[(i + bar) % motif.length];
-          n.push({ at, inst: "flute", midi: [deg(d)], vel: 0.05, dur: i === 3 ? 2.8 : 2.2 });
-        });
+      const last = bar === BARS - 1;
+      // Dernière mesure : la nappe se pose sur l'accord de la tonique
+      const pad = last ? [0, 2, 3] : chord;
+      const n: Note[] = [
+        { at: 0, inst: "wind", midi: [0], vel: 0.022, dur: HOLD },
+        { at: 0, inst: "strings", midi: pad.map((d) => deg(d, -1)), vel: part === "develop" ? 0.042 : 0.035, dur: HOLD },
+      ];
+      if (last)
+        return [
+          ...n,
+          { at: 0.05, inst: "piano", midi: [deg(0, -1), deg(3, -1), deg(2)], vel: 0.088, dur: 8 },
+          // Un dernier appel, et son écho
+          { at: 1.2, inst: "flute", midi: [deg(5)], vel: 0.052, dur: 3.4 },
+          { at: 5.4, inst: "flute", midi: [deg(5)], vel: 0.019, dur: 3.2 },
+        ];
+      if (part !== "intro") n.push({ at: 0, inst: "piano", midi: [deg(chord[0], -1)], vel: 0.14, dur: 7 });
+      // Trois notes de harpe, lentes : elles montent à l'ouverture, redescendent à la fin
+      if (part === "intro" || part === "end") {
+        const notes = part === "intro" ? chord : [...chord].reverse();
+        notes.forEach((d, i) => n.push({ at: 0.3 + i * 1.2, inst: "harp", midi: [deg(d)], vel: 0.095 + rand() * 0.015, dur: 4 }));
       }
+      if (busy(part)) {
+        // L'appel : deux ou trois notes tenues ; puis l'écho, la même phrase renvoyée par la vallée
+        const len = part === "develop" || rand() < 0.55 ? 3 : 2;
+        for (let i = 0; i < len; i++) {
+          const at = 0.5 + i * 1.3;
+          const d = 6 + motif[(i + bar * 2) % motif.length];
+          const dur = i === len - 1 ? 2.8 : 1.5;
+          n.push({ at, inst: "flute", midi: [deg(d)], vel: 0.064, dur });
+          n.push({ at: at + 4.5, inst: "flute", midi: [deg(d)], vel: 0.022, dur });
+        }
+      }
+      if (part === "develop") n.push({ at: 0, inst: "choirO", midi: [deg(chord[0]), deg(chord[2])], vel: 0.022, dur: HOLD });
       return n;
     },
   },
   {
-    // Contact : la nuit. Une berceuse de boîte à musique à trois temps, un chœur à peine là, une basse douce
-    stage: "lune",
-    title: "Nocturne",
-    sub: "Boîte à musique",
-    seed: 79,
-    root: 45,
-    scale: MINOR,
-    prog: [0, 3, 5, 4],
+    // Contact (et la page L'essentiel) : la nuit d'encre. Un violoncelle en bourdon, des gouttes qui tombent une à une
+    // dans une grande salle, chacune suivie de son écho ; au développement, des verres chantants montent vers la lumière.
+    // La dernière mesure s'éclaire : l'accord final passe en majeur
+    stage: "encre",
+    title: "Lueur",
+    sub: "Gouttes et violoncelle",
+    seed: 97,
+    root: 49,
+    scale: DORIAN,
+    prog: [0, 3, 0, 6],
     compose: ({ bar, part, chord, deg, motif, rand }) => {
-      const n: Note[] = [
-        { at: 0, inst: "piano", midi: [deg(chord[0], -1)], vel: 0.1, dur: 5 },
-        { at: 4.5, inst: "piano", midi: [deg(chord[2], -1)], vel: 0.07, dur: 5 },
-      ];
-      if (part !== "intro") n.push({ at: 0, inst: "choirO", midi: chord.map((d) => deg(d)), vel: 0.022, dur: HOLD });
-      // Valse : groupes de trois temps (0,75 s), la mélodie sur le premier et le troisième
-      const beats = part === "end" ? [0, 3, 6] : [0, 2, 3, 5, 6, 8, 9, 11];
-      beats.forEach((s, i) => {
-        if (part !== "intro" && rand() < 0.1) return;
-        const d = s % 3 === 0 ? chord[i % 3] + 7 : chord[0] + 7 + motif[(i + bar) % motif.length];
-        n.push({ at: s * 0.75, inst: "musicbox", midi: [deg(d, 1)], vel: s % 3 === 0 ? 0.1 : 0.07, dur: 2.2 });
-      });
+      const n: Note[] = [{ at: 0, inst: "cello", midi: [deg(0, -2), deg(4, -2)], vel: part === "develop" ? 0.066 : 0.052, dur: HOLD }];
+      if (bar === BARS - 1) {
+        // L'accord de la tonique, tierce haussée d'un demi-ton : le mineur de départ finit en majeur
+        const light = [deg(0), deg(2) + 1, deg(4)];
+        return [...n, { at: 0.05, inst: "piano", midi: light, vel: 0.1, dur: 8 }, { at: 0.4, inst: "glass", midi: [deg(7)], vel: 0.05, dur: 7 }];
+      }
+      // Gouttes : sur une grille lente (0,375 s), jamais deux au même endroit
+      const count = part === "intro" ? 3 : part === "end" ? 2 : part === "develop" ? 6 : 5;
+      const taken = new Set<number>();
+      for (let k = 0; k < count; k++) {
+        const slot = Math.floor(rand() * 22);
+        if (taken.has(slot)) continue;
+        taken.add(slot);
+        const at = 0.2 + slot * 0.375;
+        const d = chord[Math.floor(rand() * 3)] + 7 * (1 + Math.floor(rand() * 2));
+        const vel = 0.095 + rand() * 0.06;
+        n.push({ at, inst: "drop", midi: [deg(d)], vel, dur: 1.4 });
+        n.push({ at: at + 0.375, inst: "drop", midi: [deg(d)], vel: vel * 0.3, dur: 1.1 });
+      }
+      if (part !== "intro") n.push({ at: 0, inst: "piano", midi: [deg(chord[0], -1)], vel: 0.095, dur: 6 });
+      if (busy(part)) n.push({ at: 0, inst: "choirO", midi: [deg(chord[0], -1), deg(chord[2], -1)], vel: 0.028, dur: HOLD });
+      if (part === "develop") {
+        // La mélodie monte de mesure en mesure, vers la trouée de lumière
+        const lift = Math.floor((bar - 8) / 2);
+        [0.6, 3.6, 6.6].forEach((at, i) => {
+          if (i === 2 && rand() < 0.35) return;
+          n.push({ at, inst: "glass", midi: [deg(chord[0] + 7 + lift + Math.abs(motif[(i + bar) % motif.length]))], vel: 0.062, dur: 3 });
+        });
+      }
       return n;
     },
   },
@@ -579,6 +625,29 @@ class Ambient {
     this.osc("sine", f * (box ? 6.1 : 5.4), this.hit(when, vel * 0.12, 0.15, 0.002), when, when + 0.2);
   }
 
+  /** Verre chanté : un sinus pur qui s'installe en douceur, un partiel d'octave à peine faux qui le fait miroiter */
+  private glass(f: number, when: number, vel: number, dur: number) {
+    const out = this.ctx!.createGain();
+    const settle = Math.min(1.2, dur * 0.4);
+    out.gain.setValueAtTime(0, when);
+    out.gain.linearRampToValueAtTime(vel, when + 0.22);
+    out.gain.exponentialRampToValueAtTime(vel * 0.55, when + settle);
+    out.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    out.connect(this.voice!);
+    const a = this.osc("sine", f, out, when, when + dur, 0.8);
+    this.osc("sine", f * 2.004, out, when, when + dur, 0.12);
+    this.osc("sine", f * 3.01, this.hit(when, vel * 0.05, dur * 0.4, 0.2), when, when + dur * 0.4);
+    this.lfo([a.detune], 4.2, 4, when, when + dur);
+  }
+
+  /** Goutte : un sinus bref qui remonte vers sa note (le « plic » d'une goutte qui tombe), puis s'éteint dans la salle */
+  private drop(f: number, when: number, vel: number, dur: number) {
+    const o = this.osc("sine", f, this.hit(when, vel, dur, 0.004), when, when + dur);
+    o.frequency.setValueAtTime(f * 0.7, when);
+    o.frequency.exponentialRampToValueAtTime(f, when + 0.045);
+    this.osc("sine", f * 2.76, this.hit(when, vel * 0.16, 0.08, 0.002), when, when + 0.1);
+  }
+
   /** Flûte : sinus doux, vibrato qui arrive après l'attaque */
   private flute(f: number, when: number, vel: number, dur: number, resumed: boolean) {
     const out = this.hold(when, vel, dur, resumed);
@@ -702,6 +771,10 @@ class Ambient {
         return freqs.forEach((f) => this.bell(f, when, v, dur, false));
       case "musicbox":
         return freqs.forEach((f) => this.bell(f, when, v, dur, true));
+      case "glass":
+        return freqs.forEach((f) => this.glass(f, when, v, dur));
+      case "drop":
+        return freqs.forEach((f) => this.drop(f, when, v, dur));
       case "flute":
         return freqs.forEach((f) => this.flute(f, when, v, dur, resumed));
       case "strings":

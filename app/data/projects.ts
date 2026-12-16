@@ -202,7 +202,7 @@ const all: Project[] = [
     tags: ["UX research", "UI design", "Identité de marque", "Webflow"],
     tools: ["Figma", "Webflow", "Notion"],
     hues: ["#121212", "#735AA2"],
-    stage: "lune",
+    stage: "encre",
     // La nuit de VIBES : noir, violet de scène, lavande
     theme: {
       palette: {
@@ -469,7 +469,7 @@ const all: Project[] = [
     tags: ["Éco-design", "Identité visuelle", "Print", "Affiche"],
     tools: ["Illustrator", "Photoshop", "Canva"],
     hues: ["#F6EFE6", "#F3997B"],
-    stage: "ciel",
+    stage: "lilas",
     // DELTA : papier crème, saumon et rose, comme l'affiche
     theme: {
       palette: {
@@ -654,7 +654,7 @@ const all: Project[] = [
     tags: ["Anti-design", "UI design", "Direction artistique", "Moodboard"],
     tools: ["Figma"],
     hues: ["#161616", "#FFA9FF"],
-    stage: "lune",
+    stage: "encre",
     // HOLOGRAPH' : le noir spatial, le rose holographique et le violet des nébuleuses
     theme: {
       palette: {

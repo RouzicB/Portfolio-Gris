@@ -25,7 +25,7 @@ const root = resolve(here, "../..");
 const DIR_FILE = resolve(root, "app/lib/decor-dir.ts");
 const currentDir = readFileSync(DIR_FILE, "utf8").match(/DECOR_DIR = "([^"]+)"/)[1];
 const OUT = resolve(root, "public" + currentDir);
-const IDS = ["gris", "rouge", "vert", "bleu", "jaune", "ciel", "lune"];
+const IDS = ["gris", "rouge", "vert", "bleu", "jaune", "lilas", "encre"];
 
 const args = process.argv.slice(2);
 const previewAt = args.indexOf("--preview");

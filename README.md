@@ -11,8 +11,8 @@ Le décor part du gris et se teinte au fil du scroll ; aucun texte ne l'annonce,
 | 03 | Méthode | Une tige qui pousse : cinq nœuds en onglets, feuilles en triangle, détail dans un panneau en feuille | Forêt verte : troncs dans la brume, lianes aux feuilles inégales, butte d'herbe, rais de lumière |
 | 04 | Aptitudes | Deux panneaux-feuilles face à face (designer / développeur web), savoir-faire sans niveau chiffré, logos des outils, « & » au centre pour ce qui relie les deux | Grotte bleue sans astre : parois sombres, rais de lumière, temple englouti, marches dans l'eau, racines claires |
 | 05 | Parcours | Arborescence horizontale : formation, expériences, choix, chemins non empruntés | Nuit dorée : grande lune, étoiles inégales, deux tours à dôme, dunes et ville lointaine |
-| 06 | Projets | Galerie d'arches (1 à 3 visibles, flèches, losanges, glissement) vers les études de cas | Ciel pastel : mer de nuages, île flottante et son escalier, tour lointaine, oiseaux à l'encre |
-| 07 | Contact | Le voyage se referme : l'emblème de l'accueil revient, adresse en très grand soulignée au pinceau, liens sur un ruban de verre, retour au début | Nuit prune, épurée : montagnes basses, lac qui reflète la lune, un arbre aux feuilles carrées, roseaux |
+| 06 | Projets | Galerie d'arches (1 à 3 visibles, flèches, losanges, glissement) vers les études de cas | Lac miroir au crépuscule : chaînes de montagnes lilas très pâles en grands aplats, brume rose, reflet dans l'eau immobile, îlette à l'arbre en fleurs |
+| 07 | Contact | Le voyage se referme : l'emblème de l'accueil revient, adresse en très grand soulignée au pinceau, liens sur un ruban de verre, retour au début | Nuit d'encre (aussi le décor de la page L'essentiel) : trouée de lumière dans la brume, arbre nu qui se défait en gouttes montant vers elle, fleurs d'encre penchées |
 
 **Crédits** (`/credits`) : direction artistique, mentions, ressources et galerie d'icônes, sur une page à part,
 accessible par un lien discret fixé en bas à gauche de l'écran.

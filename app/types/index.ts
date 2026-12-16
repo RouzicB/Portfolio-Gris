@@ -1,6 +1,9 @@
 import type { BrandName } from "../components/icons/BrandIcons";
-/** Ambiance du décor : chaque section en emprunte une, le scroll les mélange */
-export type StageId = "gris" | "rouge" | "vert" | "bleu" | "jaune" | "ciel" | "lune";
+/**
+ * Ambiance du décor : chaque section en emprunte une, le scroll les mélange.
+ * « encre », la dernière zone du voyage (Contact), sert aussi de décor à la page L'essentiel.
+ */
+export type StageId = "gris" | "rouge" | "vert" | "bleu" | "jaune" | "lilas" | "encre";
 
 /** Soleil (ou lune) : position en % de l'écran, taille en px */
 export interface Sun {

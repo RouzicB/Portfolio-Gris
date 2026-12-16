@@ -65,29 +65,32 @@ export const palettes: Record<StageId, Palette> = {
     washFar: "#c9a24a",
     sun: "#fff1c2",
   },
-  /** Ciel pastel au-dessus d'une mer de nuages */
-  ciel: {
-    skyTop: "#bfe3ea",
-    skyBottom: "#f3dbe4",
-    accent: "#b23f6a",
-    ink: "#26304a",
-    inkSoft: "#414a63",
-    veil: "rgba(250, 252, 253, 0.72)",
-    washNear: "#7fb2c4",
-    washFar: "#e8b8cc",
-    sun: "#fffaf4",
+  /** Lac miroir au crépuscule : montagnes lilas très pâles, reflétées dans une eau immobile */
+  lilas: {
+    skyTop: "#c6c3f0",
+    skyBottom: "#f4d3ec",
+    accent: "#7448b8",
+    ink: "#2a2450",
+    inkSoft: "#4a4370",
+    veil: "rgba(251, 249, 255, 0.72)",
+    washNear: "#a996e0",
+    washFar: "#e6d9f6",
+    sun: "#fffafd",
   },
-  /** Nuit prune, grande lune */
-  lune: {
-    skyTop: "#1d1530",
-    skyBottom: "#5a2448",
-    accent: "#f06a8f",
-    ink: "#fff1ec",
-    inkSoft: "#efdce2",
-    veil: "rgba(36, 22, 50, 0.7)",
-    washNear: "#3a2140",
-    washFar: "#7a3358",
-    sun: "#fff4d6",
+  /**
+   * Nuit d'encre (Contact, et la page L'essentiel) : un monde sans couleur, une trouée de lumière dans la brume,
+   * des gouttes d'encre qui montent. Verre plus couvrant que les autres nuits : la lumière passe derrière le texte.
+   */
+  encre: {
+    skyTop: "#0a0a0c",
+    skyBottom: "#202024",
+    accent: "#e8e5df",
+    ink: "#f4f2ee",
+    inkSoft: "#d0cdc8",
+    veil: "rgba(14, 14, 17, 0.74)",
+    washNear: "#45454b",
+    washFar: "#8c8b90",
+    sun: "#f7f6f2",
   },
 };
 
@@ -100,6 +103,6 @@ export const stageSuns: Record<StageId, Sun> = {
   vert: { x: 22, y: 20, size: 110 },
   bleu: { x: 67, y: 6, size: 0 }, // grotte : pas d'astre, la lumière vient de l'arbre
   jaune: { x: 84, y: 10, size: 200 },
-  ciel: { x: 74, y: 18, size: 120 },
-  lune: { x: 72, y: 40, size: 340 },
+  lilas: { x: 74, y: 18, size: 120 },
+  encre: { x: 50, y: 34, size: 0 }, // pas d'astre : la lumière est peinte dans la brume
 };

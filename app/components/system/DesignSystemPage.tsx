@@ -12,7 +12,7 @@ import { Chapter, Hairline } from "../ui/Chapter";
 import Emblem from "../ui/Emblem";
 
 /** Nom de chaque zone, tel qu'il apparaît dans le voyage */
-const ZONE: Record<StageId, string> = Object.fromEntries(sections.map((s) => [s.stage, s.label])) as Record<StageId, string>;
+const ZONE = Object.fromEntries(sections.map((s) => [s.stage, s.label])) as Record<StageId, string>;
 
 const TOKENS: { key: keyof Palette; name: string; role: string }[] = [
   { key: "skyTop", name: "Ciel", role: "Fond, texte sur pierre" },

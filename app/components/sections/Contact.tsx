@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { sections } from "../../data/sections";
 import { site } from "../../data/site";
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, MailIcon, ReseauIcon } from "../icons/GrisIcons";
+import { ArrowRightIcon, ArrowUpRightIcon, MailIcon, ReseauIcon } from "../icons/GrisIcons";
 import { useJourneyControls } from "../journey/JourneyContext";
 import { fadeIn, fadeUp } from "../journey/motion";
+import CopyEmail from "../ui/CopyEmail";
 import Emblem from "../ui/Emblem";
 import SectionShell from "./SectionShell";
 
@@ -24,23 +24,12 @@ const CvIcon = () => (
 
 /**
  * 07 — Contact : le voyage se referme comme il a commencé.
- * L'emblème aux anneaux de l'accueil revient, « Écrivons la suite » en son centre, à côté de la grande lune ;
+ * L'emblème aux anneaux de l'accueil revient, « Écrivons la suite » en son centre, près de la trouée de lumière ;
  * dessous, une lettre : la question en titre, un timbre, la disponibilité, le bouton « Écrire un e-mail »,
  * l'adresse en petit (copiable) ; à droite, une seconde carte pour LinkedIn et le CV. Le retour au début ferme la section.
  */
 export default function Contact() {
   const { goTo } = useJourneyControls();
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      window.location.href = `mailto:${site.email}`;
-    }
-  };
 
   return (
     <SectionShell index={6} heading={false}>
@@ -105,21 +94,7 @@ export default function Contact() {
               </a>
 
               {/* L'adresse, en petit, à copier */}
-              <div className="mt-3 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
-                <span className="break-all">{site.email}</span>
-                <button
-                  type="button"
-                  onClick={copy}
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-ink/[0.08]"
-                  aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
-                  title={copied ? "Adresse copiée" : "Copier l'adresse"}
-                >
-                  {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-                </button>
-                <span className="sr-only" aria-live="polite">
-                  {copied ? "Adresse copiée" : ""}
-                </span>
-              </div>
+              <CopyEmail className="mt-3 justify-center" />
             </div>
           </m.article>
 

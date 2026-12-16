@@ -5,6 +5,7 @@ import "@fontsource-variable/quicksand";
 import "./globals.css";
 import Providers from "./components/Providers";
 import CreditsLink from "./components/layouts/CreditsLink";
+import EssentielLink from "./components/layouts/EssentielLink";
 import MusicToggle from "./components/layouts/MusicToggle";
 import SoundPrompt from "./components/layouts/SoundPrompt";
 import { palettes } from "./data/palettes";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Providers>
           {children}
           <CreditsLink />
+          <EssentielLink />
           <MusicToggle />
           <SoundPrompt />
         </Providers>

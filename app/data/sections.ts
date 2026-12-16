@@ -57,7 +57,7 @@ export const sections: Section[] = [
     title: "Études de cas",
     intro: "En design comme en développement : du problème de départ à ce que j'en ai retenu.",
     icon: "projets",
-    stage: "ciel",
+    stage: "lilas",
     sun: { x: 74, y: 18, size: 120 },
   },
   {
@@ -66,7 +66,7 @@ export const sections: Section[] = [
     title: "Écrivons la suite",
     intro: "Un premier poste, un projet ?",
     icon: "contact",
-    stage: "lune",
-    sun: { x: 72, y: 40, size: 340 },
+    stage: "encre",
+    sun: { x: 68, y: 35, size: 0 },
   },
 ];
