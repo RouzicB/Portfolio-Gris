@@ -166,7 +166,7 @@ export function portfolioMarkdown(full: boolean): string {
       "",
     );
 
-  lines.push(`## Contact (${sectionUrl("contact")})`, "", `${site.status}. Réponse sous 48 h.`, "", `- E-mail : ${site.email}`);
+  lines.push(`## Contact (${sectionUrl("contact")})`, "", `${site.status}.`, "", `- E-mail : ${site.email}`);
   if (cv) lines.push(`- CV : ${cv}`);
   realSocials.forEach((s) => lines.push(`- ${s.label} : ${s.href}`));
   lines.push("");

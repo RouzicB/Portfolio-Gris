@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, type Variants } from "framer-motion";
 import { pad } from "../../lib/journey";
@@ -28,29 +28,12 @@ const cascade: Variants = { hidden: {}, show: { transition: { staggerChildren: 0
 /** Icône de chaque famille : les mêmes que les profils designer et développeur de la section Aptitudes */
 const CATEGORY_ICON: Record<ProjectCategory, Icon> = { design: ConceptionIcon, dev: InterfaceIcon };
 
-/**
- * Signature discrète de chaque famille, comme dans la section Aptitudes : une fleur de pigment dans le coin du cadre
- * pour le design, un quadrillage fin qui s'efface depuis le sien pour le développement.
- */
-const SIGNATURE: Record<ProjectCategory, CSSProperties> = {
-  design: {
-    backgroundImage:
-      "radial-gradient(45% 55% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%), radial-gradient(30% 40% at 100% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%)",
-  },
-  dev: {
-    backgroundImage:
-      "linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px)",
-    backgroundSize: "22px 22px",
-    maskImage: "radial-gradient(80% 70% at 100% 0%, #000, transparent 80%)",
-  },
-};
-
 type Page = { cat: ProjectCategory; label: string; total: number; cards: { project: ProjectCard; number: number; thumb: number }[] };
 
 /**
  * 06 — Projets : une galerie d'arches, page par page, dans le cadre de leur famille.
  * Le cadre entoure les cartes d'une même famille (design & UX/UI, puis développement) : un filet fin, un onglet au nom
- * de la famille posé sur le filet, et une signature discrète dans son fond. Il reste en place tant qu'on parcourt la
+ * de la famille posé sur le filet. Il reste en place tant qu'on parcourt la
  * même famille (seules les cartes défilent) et ne change qu'en passant de l'une à l'autre. Une page ne mélange jamais
  * les deux familles.
  * Chaque projet est une arche de verre dépoli, sa mise en scène dans la fenêtre et une pierre de clé au sommet.
@@ -162,8 +145,8 @@ export default function Projets({ cards }: { cards: ProjectCard[] }) {
           <SideArrow dir="prev" disabled={current === 0} onClick={() => go(current - 1)} />
 
           {/* Le cadre de la famille : il reste en place tant qu'on parcourt la même famille, seules les cartes défilent ;
-              en passant du design au développement, son onglet et sa signature changent en fondu.
-              À l'arrivée sur la section, son filet et sa signature apparaissent en fondu sur un calque à part : le cadre
+              en passant du design au développement, son onglet change en fondu (aucune couleur ne distingue les deux familles).
+              À l'arrivée sur la section, son filet apparaît en fondu sur un calque à part : le cadre
               lui-même ne s'efface jamais, il couperait le flou des arches en verre qu'il contient (voir fadeUp).
               Rayons emboîtés : coins du cadre = bas des arches (1,5 rem) + marge du cadre */}
           <section
@@ -171,15 +154,7 @@ export default function Projets({ cards }: { cards: ProjectCard[] }) {
             className="relative isolate rounded-[calc(1.5rem+var(--pad))]"
             style={{ ["--pad" as string]: `${framePad}px`, padding: `${framePad + 14}px ${framePad}px ${framePad}px` }}
           >
-            <m.span variants={fadeIn} aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ink/15">
-              {projectCategories.map((c) => (
-                <span
-                  key={c.id}
-                  className="absolute -inset-px rounded-[inherit] transition-opacity duration-700"
-                  style={{ ...SIGNATURE[c.id], opacity: here?.cat === c.id ? 1 : 0 }}
-                />
-              ))}
-            </m.span>
+            <m.span variants={fadeIn} aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ink/15" />
             {/* Onglet posé sur le filet : la famille, son icône, son nombre de projets */}
             <m.div variants={fadeIn} className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
               <AnimatePresence mode="wait" initial={false}>
@@ -334,7 +309,7 @@ function ArchCard({ project: p, number, thumb }: { project: ProjectCard; number:
         <span className="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
           {p.mockup ? (
             // eslint-disable-next-line @next/next/no-img-element -- fichiers statiques déjà optimisés (WebP)
-            <img src={p.mockup} alt="" loading="lazy" className="size-full object-cover object-[50%_62%]" />
+            <img src={p.mockup} alt="" loading="lazy" className="size-full object-cover object-center" />
           ) : (
             <ProjectThumb project={p} index={thumb} frame="arch" />
           )}

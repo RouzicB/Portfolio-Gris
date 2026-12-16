@@ -135,7 +135,7 @@ export interface Project {
   cover?: string;
   /** Vignette des cartes (logo détouré, pictogramme…) : centrée en entier sur la première teinte du projet */
   thumb?: string;
-  /** Mise en scène du projet pour les cartes de la galerie (scripts/mockups/build.mjs) : prime sur la vignette */
+  /** Mockup photo du projet pour les cartes de la galerie (scripts/mockups/photo.mjs) : prime sur la vignette */
   mockup?: string;
   /** Document du projet (charte, rapport…) feuilletable page par page dans l'étude de cas */
   book?: Book;

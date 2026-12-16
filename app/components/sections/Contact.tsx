@@ -5,10 +5,9 @@ import Link from "next/link";
 import { m } from "framer-motion";
 import { sections } from "../../data/sections";
 import { site } from "../../data/site";
-import BrandIcon, { type BrandName } from "../icons/BrandIcons";
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from "../icons/GrisIcons";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, MailIcon, ReseauIcon } from "../icons/GrisIcons";
 import { useJourneyControls } from "../journey/JourneyContext";
-import { fadeIn, fadeUp, group } from "../journey/motion";
+import { fadeIn, fadeUp } from "../journey/motion";
 import Emblem from "../ui/Emblem";
 import SectionShell from "./SectionShell";
 
@@ -26,8 +25,8 @@ const CvIcon = () => (
 /**
  * 07 — Contact : le voyage se referme comme il a commencé.
  * L'emblème aux anneaux de l'accueil revient, « Écrivons la suite » en son centre, à côté de la grande lune ;
- * dessous, l'adresse en très grand soulignée d'un coup de pinceau, un bouton par réseau (avec son logo) et le CV,
- * la disponibilité et le retour au début. Tout est centré, sans panneau.
+ * dessous, une lettre : la question en titre, un timbre, la disponibilité, le bouton « Écrire un e-mail »,
+ * l'adresse en petit (copiable) ; à droite, une seconde carte pour LinkedIn et le CV. Le retour au début ferme la section.
  */
 export default function Contact() {
   const { goTo } = useJourneyControls();
@@ -43,13 +42,12 @@ export default function Contact() {
     }
   };
 
-
   return (
     <SectionShell index={6} heading={false}>
       <div className="legible flex flex-col items-center text-center">
         {/* L'emblème de l'accueil, refermé sur la suite */}
         <div
-          className="@container relative grid size-[min(16rem,66vw,32svh)] place-items-center sm:size-[min(19rem,34svh)]"
+          className="@container relative grid size-[min(16rem,60vw,28svh)] place-items-center sm:size-[min(18rem,30svh)]"
           style={{ ["--emblem-bg" as string]: "var(--sky-top)" }}
           aria-hidden
         >
@@ -66,89 +64,124 @@ export default function Contact() {
           </m.div>
         </div>
 
-        <m.p variants={fadeUp} className="max-md:mist mt-5 max-w-md text-balance text-ink short:mt-3">
-          {SECTION.intro}
-        </m.p>
-
-        {/* L'adresse, en très grand */}
-        <m.div variants={fadeUp} className="mt-4 flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <a
-            href={`mailto:${site.email}`}
-            className="group relative max-w-full break-all font-display text-[clamp(1.6rem,6vw,3.25rem)] font-light leading-tight text-ink"
+        {/* Deux cartes côte à côte (téléphone : l'une sous l'autre). Chaque carte s'anime elle-même : un conteneur
+            animé couperait le flou de leur verre. Rayons emboîtés : carte 1.75rem, marge 0.5rem → moulure 1.25rem */}
+        <div className="mt-6 flex w-full max-w-[28rem] flex-col gap-3 sm:max-w-[42rem] sm:flex-row sm:items-stretch short:mt-3">
+          {/* La lettre */}
+          <m.article
+            variants={fadeUp}
+            className="veil w-full rounded-[1.75rem] p-2 sm:flex-1"
+            aria-labelledby="contact-lettre-titre"
           >
-            {site.email}
-            <svg viewBox="0 0 200 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full" aria-hidden focusable="false">
-              <path
-                d="M2 8 C40 3 90 2 130 4 S185 9 198 5 C170 10 120 10 70 9 S20 10 2 8Z"
-                fill="var(--accent)"
-                className="origin-left opacity-70 transition-transform duration-700 group-hover:scale-x-105"
-              />
-            </svg>
-          </a>
-          <button
-            type="button"
-            onClick={copy}
-            aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
-            className="veil grid size-11 shrink-0 place-items-center rounded-full text-ink transition hover:-translate-y-0.5"
-          >
-            {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
-          </button>
-          <span className="sr-only" aria-live="polite">
-            {copied ? "Adresse copiée" : ""}
-          </span>
-        </m.div>
-
-        {/* Les autres chemins : chaque réseau a son bouton, avec son logo ; le CV à part, en bouton plein */}
-        <m.ul
-          variants={group}
-          className="mt-7 flex flex-wrap items-center justify-center gap-2.5 short:mt-5"
-          aria-label="Ailleurs"
-        >
-          {site.socials.map((s) => (
-            <m.li key={s.label} variants={fadeUp}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="veil group inline-flex h-11 items-center gap-2.5 rounded-full pl-3.5 pr-4 text-sm text-ink transition hover:-translate-y-0.5"
+            {/* Tout est centré sur l'axe de la lettre, et le bloc au milieu de sa hauteur */}
+            <div className="flex h-full flex-col items-center justify-center rounded-[1.25rem] border border-ink/10 px-6 py-6 text-center max-sm:px-5 short:py-4">
+              {/* Le timbre, posé au-dessus de la question */}
+              <span
+                aria-hidden
+                className="grid size-10 rotate-6 place-items-center rounded-md border border-dashed border-ink/30 text-accent max-sm:hidden"
               >
-                <BrandIcon name={s.label.toLowerCase() as BrandName} size={18} />
-                {s.label}
-                <ArrowUpRightIcon size={13} className="opacity-60 transition group-hover:opacity-100" />
-                <span className="sr-only">(nouvel onglet)</span>
-              </a>
-            </m.li>
-          ))}
-          <m.li variants={fadeUp}>
-            {/* Le CV s'ouvre d'abord dans le site (page /cv), où on choisit ensuite la version à télécharger */}
-            <Link href="/cv" className="group inline-flex h-11 items-center gap-2.5 stone rounded-full pl-4 pr-5 text-sm transition [text-shadow:none] hover:-translate-y-0.5">
-              <CvIcon />
-              Voir le CV
-            </Link>
-          </m.li>
-        </m.ul>
+                <MailIcon size={18} />
+              </span>
+              <h3 id="contact-lettre-titre" className="mt-3 text-balance max-sm:mt-0 font-display text-[1.6rem] font-light leading-tight text-ink max-sm:text-[1.35rem]">
+                {SECTION.intro}
+              </h3>
 
-        {/* Disponibilité et retour au début */}
-        <m.div variants={fadeUp} className="mt-7 flex flex-col items-center gap-3 short:mt-4">
-          <p className="veil inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-4 text-sm text-ink">
-            <span aria-hidden className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
-            </span>
-            {site.status}
-          </p>
-          {/* Retour au début : un vrai bouton, lisible et assez grand pour être visé */}
-          <button
-            type="button"
-            onClick={() => goTo(0)}
-            className="veil group mt-1 inline-flex h-11 items-center gap-2.5 rounded-full pl-3 pr-5 text-sm text-ink transition hover:-translate-y-0.5"
-          >
-            <span className="grid size-7 place-items-center rounded-full bg-ink text-sky-top transition-transform group-hover:-translate-y-0.5">
-              <ArrowRightIcon size={14} className="-rotate-90" />
-            </span>
-            Revenir au début du voyage
-          </button>
-        </m.div>
+              {/* La disponibilité */}
+              <p className="mt-2 flex items-start justify-center gap-2 text-sm text-ink-soft max-sm:text-xs">
+                <span aria-hidden className="relative mt-[0.45em] flex size-2 shrink-0">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
+                {site.status}
+              </p>
+
+              {/* Le geste principal */}
+              <a
+                href={`mailto:${site.email}`}
+                className="stone mt-6 flex h-12 w-full items-center justify-center gap-2.5 rounded-full transition [text-shadow:none] hover:-translate-y-0.5 short:mt-4"
+              >
+                <MailIcon size={18} />
+                Écrire un e-mail
+              </a>
+
+              {/* L'adresse, en petit, à copier */}
+              <div className="mt-3 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
+                <span className="break-all">{site.email}</span>
+                <button
+                  type="button"
+                  onClick={copy}
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-ink/[0.08]"
+                  aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
+                  title={copied ? "Adresse copiée" : "Copier l'adresse"}
+                >
+                  {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
+                </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? "Adresse copiée" : ""}
+                </span>
+              </div>
+            </div>
+          </m.article>
+
+          {/* À droite : les autres chemins, LinkedIn et le CV, en deux tuiles */}
+          <m.nav variants={fadeUp} aria-label="Ailleurs" className="veil rounded-[1.75rem] p-2 text-left sm:w-52">
+            <ul className="grid h-full grid-cols-2 gap-2 sm:grid-cols-1 sm:grid-rows-2">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex h-full flex-col justify-between gap-4 rounded-[1.25rem] border border-ink/10 p-4 text-ink transition hover:bg-ink/[0.06] max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-2.5 max-sm:p-2.5"
+                  >
+                    <span className="flex items-start justify-between max-sm:contents">
+                      {/* L'icône « réseau » du site (« in » au pinceau dans un cadre) plutôt que le logo officiel */}
+                      <span className="grid size-10 shrink-0 place-items-center max-sm:size-9">
+                        <ReseauIcon size={28} className="max-sm:size-6" />
+                      </span>
+                      <ArrowUpRightIcon size={14} className="opacity-50 transition max-sm:order-last max-sm:ml-auto group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    </span>
+                    <span>
+                      <span className="block">{s.label}</span>
+                      <span className="block text-xs text-ink-soft max-sm:hidden">Mon parcours</span>
+                    </span>
+                    <span className="sr-only">(nouvel onglet)</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                {/* Le CV s'ouvre d'abord dans le site (page /cv), où on choisit ensuite la version à télécharger.
+                    Mis en avant : la tuile est une pierre claire, comme le bouton principal */}
+                <Link
+                  href="/cv"
+                  className="stone group flex h-full flex-col justify-between gap-4 rounded-[1.25rem] p-4 transition hover:-translate-y-0.5 max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-2.5 max-sm:p-2.5"
+                >
+                  <span className="flex items-start justify-between max-sm:contents">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,currentColor_12%,transparent)] max-sm:size-9">
+                      <CvIcon />
+                    </span>
+                    <ArrowRightIcon size={14} className="opacity-50 transition max-sm:order-last max-sm:ml-auto group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  </span>
+                  <span>
+                    <span className="block">Voir le CV</span>
+                    <span className="block text-xs opacity-70 max-sm:hidden">En ligne ou en PDF</span>
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          </m.nav>
+        </div>
+
+        {/* Le retour au début : une petite pastille de verre, la fin du voyage */}
+        <m.button
+          variants={fadeUp}
+          type="button"
+          onClick={() => goTo(0)}
+          className="veil group mt-6 inline-flex h-11 items-center gap-2 rounded-full pl-4 pr-5 text-sm text-ink transition hover:-translate-y-0.5 short:mt-3"
+        >
+          <ArrowRightIcon size={14} className="-rotate-90 transition-transform group-hover:-translate-y-0.5" />
+          Revenir au début du voyage
+        </m.button>
       </div>
     </SectionShell>
   );

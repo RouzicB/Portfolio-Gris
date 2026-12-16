@@ -79,9 +79,6 @@ export default function CvPage() {
                 Mon parcours sur une page : expériences, formation, aptitudes et projets choisis. Lisez-le ici, puis téléchargez la version qui
                 vous convient.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                Le QR code en haut à droite du CV ramène à ce portfolio : pratique sur une version imprimée.
-              </p>
             </m.header>
 
             {/* Options : la version (comme un mode clair / sombre), ouvrir, télécharger */}

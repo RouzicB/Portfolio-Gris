@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { m } from "framer-motion";
 import { careerChapters, careerEdges, careerNodes, defaultNodeId } from "../../data/career";
 import type { FlowNode } from "../../types";
 import { flowLayout, isTaken, kindLabels, type Orientation } from "../../lib/flowchart";
@@ -90,16 +90,6 @@ export default function Parcours() {
 
   return (
     <SectionShell index={4}>
-      {/* Invite : les étapes se choisissent (le détail s'affiche sous l'arborescence) */}
-      <m.p variants={fadeUp} className="veil mb-5 inline-flex items-center gap-2.5 rounded-full py-2 pl-3.5 pr-4 text-sm text-ink short:mb-3">
-        <span aria-hidden className="relative grid size-2.5 place-items-center">
-          <span className="absolute size-2.5 animate-ping rounded-full bg-accent/60 motion-reduce:hidden" />
-          <span className="size-1.5 rotate-45 bg-accent" />
-        </span>
-        <span className="pointer-coarse:hidden">Cliquez sur une étape pour lire son détail</span>
-        <span className="hidden pointer-coarse:inline">Touchez une étape pour lire son détail</span>
-        <ChevronIcon size={14} className="rotate-90" />
-      </m.p>
       {/* Canevas : défile horizontalement sur petit écran */}
       <m.div
         ref={scrollRef}
@@ -132,7 +122,6 @@ export default function Parcours() {
                   <span className="mark-caps size-1.5 shrink-0 rotate-45 bg-accent" />
                   <span className="label-spaced legible whitespace-nowrap text-ink">{c.title}</span>
                 </span>
-                <span className="h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent" />
               </m.div>
             );
           })}
@@ -233,44 +222,47 @@ export default function Parcours() {
         className="veil panel mx-auto mt-6 scroll-mb-6 rounded-[1.5rem_0.6rem_1.5rem_0.6rem] sm:rounded-[2.25rem_0.75rem_2.25rem_0.75rem] px-6 py-6 sm:px-10 sm:py-8 short:mt-4 short:sm:py-6"
         style={{ maxWidth: vertical ? undefined : size.width }}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <m.article
-            key={selected.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.35, ease: WASH }}
-            className="grid gap-4 sm:grid-cols-[1fr_auto_1.4fr] sm:gap-10"
-            aria-live="polite"
-          >
-            <div>
-              <p className="label-spaced flex items-center gap-2 text-ink-soft">
-                <NodeGlyph node={selected} size={16} className="text-ink" />
-                {kindLabels[selected.kind]}
-                {selected.period && <span className="tabular-nums">· {selected.period}</span>}
-              </p>
-              <h3 className="title-spaced mt-3.5 text-base leading-snug text-ink sm:text-lg">{selected.title}</h3>
-              {selected.place && <p className="mt-2 text-sm text-ink-soft">{selected.place}</p>}
-            </div>
-            {/* Filet vertical et losange, comme une couture entre les deux colonnes */}
-            <span aria-hidden className="relative hidden w-px bg-ink/15 sm:block">
-              <span className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent" />
-            </span>
-            <div>
-              <p className="text-sm leading-[1.8] text-ink">{selected.text}</p>
-              {selected.tags && (
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                  {selected.tags.map((t) => (
-                    <li key={t} className="flex items-center gap-2 text-xs text-ink">
-                      <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </m.article>
-        </AnimatePresence>
+        {/* Toutes les étapes sont posées dans la même case de grille : le panneau prend la hauteur de la plus longue
+            et ne bouge plus quand on change d'étape. Seule l'étape choisie est visible ; les autres restent invisibles
+            et hors de l'arbre d'accessibilité. */}
+        <div className="grid" aria-live="polite">
+          {careerNodes.map((n) => {
+            const on = n.id === selected.id;
+            return (
+              <m.article
+                key={n.id}
+                initial={false}
+                animate={{ opacity: on ? 1 : 0, y: on ? 0 : 8 }}
+                transition={{ duration: 0.35, ease: WASH, delay: on ? 0.12 : 0 }}
+                className={`col-start-1 row-start-1 grid gap-4 self-center sm:grid-cols-[1fr_1.4fr] sm:gap-14 ${on ? "" : "invisible pointer-events-none"}`}
+                aria-hidden={!on}
+              >
+                <div>
+                  <p className="label-spaced flex items-center gap-2 text-ink-soft">
+                    <NodeGlyph node={n} size={16} className="text-ink" />
+                    {kindLabels[n.kind]}
+                    {n.period && <span className="tabular-nums">· {n.period}</span>}
+                  </p>
+                  <h3 className="title-spaced mt-3.5 text-base leading-snug text-ink sm:text-lg">{n.title}</h3>
+                  {n.place && <p className="mt-2 text-sm text-ink-soft">{n.place}</p>}
+                </div>
+                <div>
+                  <p className="text-sm leading-[1.8] text-ink">{n.text}</p>
+                  {n.tags && (
+                    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                      {n.tags.map((t) => (
+                        <li key={t} className="flex items-center gap-2 text-xs text-ink">
+                          <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </m.article>
+            );
+          })}
+        </div>
       </m.div>
     </SectionShell>
   );

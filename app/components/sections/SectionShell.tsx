@@ -121,10 +121,11 @@ export default function SectionShell({
                 <m.span variants={fadeUp} aria-hidden className="title-wash absolute -bottom-2 -left-6 -top-5 right-0 sm:-bottom-3 sm:-left-10 sm:-top-6" />
                 <Medallion Icon={Icon} />
                 <m.div variants={fadeUp} className="relative min-w-0">
-                  <p className="label-spaced flex items-center gap-2 text-ink-soft">
+                  <p className="label-spaced flex items-center gap-2.5 text-ink-soft">
                     <Icon size={16} className="text-ink sm:hidden" />
                     <span className="tabular-nums text-ink">{pad(index + 1)}</span>
-                    <span aria-hidden className="h-px w-6 bg-current opacity-50" />
+                    {/* Un petit losange de pigment, comme les pierres de clé des arches, entre le numéro et le nom */}
+                    <span aria-hidden className="mark-caps size-[5px] shrink-0 rotate-45 bg-accent" />
                     {section.label}
                   </p>
                   <h2 id={titleId} className="title-spaced mt-2.5 text-[1.6rem] leading-tight text-ink sm:text-4xl lg:text-5xl short:mt-2 short:lg:text-4xl">
