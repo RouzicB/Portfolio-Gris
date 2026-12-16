@@ -17,6 +17,7 @@ import "@fontsource/ostrich-sans-rounded/latin-500.css";
 import "@fontsource/apfel-grotezk/latin-400.css";
 import type { Universe as UniverseData } from "../../types";
 import { fadeUp } from "../journey/motion";
+import { tieEnd } from "../../lib/typo";
 
 const leaf = (mirrored = false) => (mirrored ? "rounded-[0.6rem_1.5rem_0.6rem_1.5rem] sm:rounded-[0.75rem_2.5rem_0.75rem_2.5rem]" : "rounded-[1.5rem_0.6rem_1.5rem_0.6rem] sm:rounded-[2.5rem_0.75rem_2.5rem_0.75rem]");
 
@@ -29,8 +30,8 @@ export default function Universe({ universe }: { universe: UniverseData }) {
   const { logo, palette, fonts, motif, photo } = universe;
   return (
     <div className="space-y-14">
-      <m.p variants={fadeUp} className={`veil panel mx-auto max-w-3xl px-6 py-5 text-center text-pretty leading-relaxed text-ink sm:px-10 ${leaf()}`}>
-        {universe.intro}
+      <m.p variants={fadeUp} className={`veil panel mx-auto max-w-3xl px-6 py-5 text-center leading-relaxed text-ink sm:px-10 ${leaf()}`}>
+        {tieEnd(universe.intro)}
       </m.p>
 
       {/* Le logotype, sur le fond de la marque, et le sens de chaque lettre */}
@@ -69,14 +70,14 @@ export default function Universe({ universe }: { universe: UniverseData }) {
                         <span className="min-w-0">
                           {/* Une lettre seule est déjà dans le repère : on ne la répète que pour les lecteurs d'écran */}
                           <span className={g.letter.length > 2 ? "label-spaced mb-1 block text-ink" : "sr-only"}>{g.letter}</span>
-                          <span className="block text-pretty text-sm leading-relaxed text-ink">{g.meaning}</span>
+                          <span className="block text-sm leading-relaxed text-ink">{g.meaning}</span>
                         </span>
                       </li>
                     ))}
                   </ol>
                 )}
                 {logo.note && (
-                  <p className="mt-5 flex items-start gap-2.5 border-t border-ink/15 pt-4 text-pretty text-sm leading-relaxed text-ink">
+                  <p className="mt-5 flex items-start gap-2.5 border-t border-ink/15 pt-4 text-sm leading-relaxed text-ink">
                     <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rotate-45 bg-accent" />
                     {logo.note}
                   </p>
@@ -102,7 +103,7 @@ export default function Universe({ universe }: { universe: UniverseData }) {
               <span className="mt-3 px-2 text-center">
                 <span className="label-spaced block text-ink">{c.name}</span>
                 <span className="mt-1 block font-mono text-xs tracking-wider text-ink">{c.hex}</span>
-                <span className="mt-2 block text-pretty text-sm leading-snug text-ink">{c.role}</span>
+                <span className="mt-2 block text-sm leading-snug text-ink">{c.role}</span>
               </span>
             </m.li>
           ))}
@@ -124,7 +125,7 @@ export default function Universe({ universe }: { universe: UniverseData }) {
                 <h4 className="mt-1 text-lg text-ink" style={{ fontFamily: f.family }}>
                   {f.name}
                 </h4>
-                <p className="mt-1.5 text-pretty text-sm leading-relaxed text-ink">{f.use}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink">{f.use}</p>
               </div>
             </li>
           ))}
@@ -157,7 +158,7 @@ export default function Universe({ universe }: { universe: UniverseData }) {
                   </span>
                   <figcaption className="px-4 pb-4 pt-5 sm:px-5">
                     <span className="label-spaced text-ink">{label}</span>
-                    <span className="mt-2 block text-pretty text-sm leading-relaxed text-ink">{item.text}</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-ink">{item.text}</span>
                   </figcaption>
                 </m.figure>
               ) : null,

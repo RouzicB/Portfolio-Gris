@@ -28,6 +28,7 @@ import PageScene from "../layouts/PageScene";
 import CopyEmail from "../ui/CopyEmail";
 import Portrait from "../ui/Portrait";
 import ProjectThumb from "../ui/ProjectThumb";
+import { sepList, tieEnd } from "../../lib/typo";
 
 /** Carte d'un projet, avec le rôle tenu (« Développeur full-stack (solo) ») */
 export type EssentielProject = ProjectCard & { role: string };
@@ -44,7 +45,7 @@ const work = steps.filter((n) => n.domain === "work");
 const school = steps.filter((n) => n.domain === "formation");
 
 const availability = specs.find((s) => s.icon === "statut")?.value;
-/** La fiche, sans la spécialité (déjà dite par le rôle et les trois points) : elle tient sur une ligne en grand écran */
+/** La fiche, sans la spécialité (déjà dite par le rôle et les trois points), en quatre colonnes sur grand écran */
 const facts = specs.filter((s) => s.icon !== "conception");
 const linkedin = site.socials.find((s) => s.label === "LinkedIn");
 const cvFile = site.cv.split("/").pop();
@@ -59,7 +60,7 @@ const cvFile = site.cv.split("/").pop();
  */
 export default function EssentielPage({ projects }: { projects: EssentielProject[] }) {
   return (
-    <PageScene stage="encre" back={{ href: "/", label: "Accueil" }}>
+    <PageScene stage="lilas" back={{ href: "/", label: "Accueil" }}>
       <m.main
         className="relative mx-auto flex max-w-[1100px] flex-col gap-4 px-4 pb-24 pt-20 sm:px-8 sm:pt-24"
         variants={stagger}
@@ -103,7 +104,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
           </div>
 
           {/* La fiche du profil */}
-          <dl className="mt-8 grid gap-x-6 gap-y-4 rounded-[1.25rem] bg-ink/[0.05] p-5 text-left sm:grid-cols-2 lg:flex lg:justify-between lg:px-6">
+          <dl className="mt-8 grid gap-x-6 gap-y-4 rounded-[1.25rem] bg-ink/[0.05] p-5 text-left sm:grid-cols-2 xl:grid-cols-4 xl:px-6">
             {facts.map((s) => {
               const SpecIcon = icons[s.icon];
               return (
@@ -113,7 +114,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
                   </span>
                   <div className="min-w-0">
                     <dt className="label-spaced text-ink-soft">{s.label}</dt>
-                    <dd className="mt-0.5 text-sm text-ink lg:whitespace-nowrap">{s.value}</dd>
+                    <dd className="mt-0.5 text-sm text-ink">{s.value}</dd>
                   </div>
                 </div>
               );
@@ -134,7 +135,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
                   </span>
                   {h.title}
                 </h3>
-                <p className="mt-1.5 text-pretty text-sm leading-relaxed text-ink-soft">{h.text}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{h.text}</p>
               </m.article>
             );
           })}
@@ -159,10 +160,10 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
                   </span>
                   <span className="min-w-0 flex-1 py-1">
                     <span className="block text-xs text-ink-soft">
-                      {p.year} · {p.role}
+                      {p.year}{"\u00a0· "}{tieEnd(p.role)}
                     </span>
                     <span className="mt-1 block font-display text-lg leading-tight text-ink">{p.title}</span>
-                    <span className="mt-1 block text-pretty text-sm leading-snug text-ink-soft">{p.summary}</span>
+                    <span className="mt-1 block text-sm leading-snug text-ink-soft">{tieEnd(p.summary)}</span>
                   </span>
                   <ArrowRightIcon size={16} className="shrink-0 opacity-50 transition group-hover:translate-x-0.5 group-hover:opacity-100 max-sm:hidden" />
                 </Link>
@@ -191,7 +192,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
                       <ProfileIcon size={18} />
                       {p.name}
                     </h3>
-                    <p className="mt-1.5 text-pretty text-sm leading-relaxed text-ink-soft">{p.pitch}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{p.pitch}</p>
                     <ul className="mt-3 space-y-1 text-sm">
                       {p.skills.map((s) => (
                         <li key={s.name} className="text-ink">
@@ -212,7 +213,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
               })}
             </div>
             <p className="px-4 pb-3 pt-3.5 text-sm text-ink-soft">
-              <span className="font-semibold text-ink">Entre les deux :</span> {bridge.join(" · ")}
+              <span className="font-semibold text-ink">Entre les deux&nbsp;:</span> {sepList(bridge)}
             </p>
           </Block>
         </div>
@@ -230,7 +231,7 @@ export default function EssentielPage({ projects }: { projects: EssentielProject
                     </span>
                     <span className="min-w-0">
                       <span className="block font-semibold text-ink">{c.title}</span>
-                      <span className="block text-pretty text-sm text-ink-soft">{c.text}</span>
+                      <span className="block text-sm text-ink-soft">{c.text}</span>
                     </span>
                   </span>
                   <Link
@@ -331,7 +332,7 @@ function Timeline({ title, Icon, nodes, detailed = false }: { title: string; Ico
             </p>
             <p className="mt-1 font-semibold text-ink">{n.title}</p>
             {n.place && <p className="text-sm text-ink-soft">{n.place}</p>}
-            {detailed && <p className="mt-1 text-pretty text-sm leading-relaxed text-ink">{n.text}</p>}
+            {detailed && <p className="mt-1 text-sm leading-relaxed text-ink">{n.text}</p>}
           </li>
         ))}
       </ol>
@@ -342,7 +343,7 @@ function Timeline({ title, Icon, nodes, detailed = false }: { title: string; Ico
 /** Une ligne de disponibilité, précédée du point qui pulse */
 function Status({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
-    <p className={`text-pretty text-sm text-ink-soft ${className}`}>
+    <p className={`text-sm text-ink-soft ${className}`}>
       <span className="mr-2 inline-flex align-middle">
         <Ping />
       </span>

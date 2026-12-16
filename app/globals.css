@@ -51,6 +51,14 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Pas d'un ou deux mots seuls en fin de bloc : tout texte se répartit en lignes de longueur égale (balance).
+   Chrome n'équilibre que jusqu'à 6 lignes, et au-delà coupe sans aucun soin : les longs paragraphes (études de cas
+   sur téléphone) portent donc text-pretty, qui refuse au moins le mot seul en dernière ligne.
+   Seul le style est réglé (text-wrap-style), jamais le retour à la ligne lui-même : les whitespace-nowrap restent maîtres. */
+@layer base {
+  body { text-wrap-style: balance; }
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
@@ -521,8 +529,13 @@ html.lite .paper-grain { mix-blend-mode: normal; opacity: 0.1; }
 @keyframes sound-in {
   from { opacity: 0; translate: 0 1rem; }
 }
+/* D'une étape à l'autre (choix de la visite, puis le son) : le contenu apparaît en fondu, sans bouger */
+.sound-step { animation: sound-step 0.4s ease-out; }
+@keyframes sound-step {
+  from { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sound-prompt[open] { animation: none; }
+  .sound-prompt[open], .sound-step { animation: none; }
 }
 /* Pochette : un filet, comme une petite toile */
 .music-cover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }

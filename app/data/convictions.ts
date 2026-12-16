@@ -7,7 +7,7 @@ import type { Conviction } from "../types";
 export const convictions: Conviction[] = [
   {
     title: "La structure avant l'habillage",
-    text: "Contenus, parcours et hiérarchie d'abord ; l'ambiance vient ensuite.",
+    text: "Contenus, parcours et hiérarchie d'abord\u00a0; l'ambiance vient ensuite.",
     icon: "interface",
     proof: { slug: "pluies-de-juillet", title: "Pluies de Juillet" },
   },
@@ -19,7 +19,7 @@ export const convictions: Conviction[] = [
   },
   {
     title: "Dire l'essentiel",
-    text: "Moins d'éléments, moins de mots : ce qui reste doit compter.",
+    text: "Moins d'éléments, moins de mots\u00a0: ce qui reste doit compter.",
     icon: "langue",
     proof: { slug: "delta", title: "Delta" },
   },

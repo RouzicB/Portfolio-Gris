@@ -24,6 +24,7 @@ import ProjectThumb from "../ui/ProjectThumb";
 import BookReader from "./BookReader";
 import ProjectVideos from "./ProjectVideos";
 import Universe from "./Universe";
+import { sepList, tieEnd } from "../../lib/typo";
 
 /** Panneau en feuille ; « mirrored » inverse les coins, pour deux panneaux qui se font face */
 const leaf = (mirrored = false) => (mirrored ? "rounded-[0.6rem_1.5rem_0.6rem_1.5rem] sm:rounded-[0.75rem_2.5rem_0.75rem_2.5rem]" : "rounded-[1.5rem_0.6rem_1.5rem_0.6rem] sm:rounded-[2.5rem_0.75rem_2.5rem_0.75rem]");
@@ -93,7 +94,7 @@ export default function ProjectCase({
         <header className="legible">
           <m.p variants={fadeUp} className="label-spaced flex items-center gap-2.5 text-ink">
             <span aria-hidden className="mark-caps size-1.5 rotate-45 bg-accent" />
-            Étude de cas · {project.context}
+            Étude de cas{"\u00a0· "}{project.context}
           </m.p>
           <m.h1
             variants={fadeUp}
@@ -101,7 +102,7 @@ export default function ProjectCase({
           >
             {project.title}
           </m.h1>
-          <m.p variants={fadeUp} className="mt-4 max-w-2xl text-pretty text-lg text-ink sm:text-xl">
+          <m.p variants={fadeUp} className="mt-4 max-w-2xl text-lg text-ink sm:text-xl">
             {project.summary}
           </m.p>
           {project.link && (
@@ -117,10 +118,10 @@ export default function ProjectCase({
           className={`veil panel mt-8 grid grid-cols-2 gap-x-3 gap-y-5 px-6 py-6 text-sm sm:px-7 lg:grid-cols-4 lg:divide-x lg:divide-ink/15 ${leaf()}`}
         >
           {[
-            { Icon: ProfilIcon, label: "Rôle", value: project.role },
-            { Icon: ClockIcon, label: "Durée", value: project.duration },
+            { Icon: ProfilIcon, label: "Rôle", value: tieEnd(project.role) },
+            { Icon: ClockIcon, label: "Durée", value: project.duration && tieEnd(project.duration) },
             { Icon: FormationIcon, label: "Année", value: String(project.year) },
-            { Icon: OutilsIcon, label: "Outils", value: project.tools.join(" · ") },
+            { Icon: OutilsIcon, label: "Outils", value: tieEnd(sepList(project.tools)) },
           ]
             .filter(({ value }) => value)
             .map(({ Icon, label, value }) => (
@@ -199,7 +200,7 @@ export default function ProjectCase({
         <Chapter {...chapter.enjeu}>
           <div className="grid gap-5 lg:grid-cols-[1fr_5.5rem_1fr] lg:gap-0">
             <Face icon={RechercheIcon} title="Le problème">
-              {project.problem}
+              {project.problem && tieEnd(project.problem)}
             </Face>
             <m.div variants={fadeUp} aria-hidden className="flex items-center justify-center lg:flex-col">
               <span className="hidden w-px flex-1 bg-gradient-to-b from-transparent to-ink/25 lg:block" />
@@ -209,7 +210,7 @@ export default function ProjectCase({
               <span className="hidden w-px flex-1 bg-gradient-to-t from-transparent to-ink/25 lg:block" />
             </m.div>
             <Face icon={ConceptionIcon} title="La réponse" mirrored>
-              {project.solution}
+              {project.solution && tieEnd(project.solution)}
             </Face>
           </div>
         </Chapter>
@@ -359,7 +360,7 @@ function Face({
         </span>
         <span className="title-spaced text-lg text-ink">{title}</span>
       </h3>
-      <p className="mt-4 text-pretty leading-relaxed text-ink">{children}</p>
+      <p className="mt-4 leading-relaxed text-ink">{children}</p>
     </m.article>
   );
 }
@@ -419,7 +420,7 @@ function Steps({ steps }: { steps: Project["process"] }) {
             </Ring>
             <div className="pt-1 lg:pt-3">
               <h3 className="title-spaced text-base text-ink">{s.title}</h3>
-              <p className="mt-2 text-pretty text-sm leading-relaxed text-ink">{s.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink">{tieEnd(s.text)}</p>
             </div>
           </li>
         ))}

@@ -14,6 +14,7 @@ import { sections } from "../data/sections";
 import { site, specs } from "../data/site";
 import { bridge, profiles } from "../data/skills";
 import type { Project } from "../types";
+import { plainText } from "./plain-text";
 import { absolute } from "./site-url";
 
 /** Réseaux renseignés pour de vrai (pas la simple page d'accueil du réseau) */
@@ -169,7 +170,7 @@ export function portfolioMarkdown(full: boolean): string {
   if (cv) lines.push(`- CV : ${cv}`);
   realSocials.forEach((s) => lines.push(`- ${s.label} : ${s.href}`));
   lines.push("");
-  return lines.join("\n");
+  return plainText(lines.join("\n"));
 }
 
 /** Données structurées d'une étude de cas */

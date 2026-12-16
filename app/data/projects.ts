@@ -18,12 +18,12 @@ const all: Project[] = [
     slug: "lokali",
     title: "Lokali",
     category: "dev",
-    context: "Alternance Renault Group · application web",
+    context: "Alternance Renault Group\u00a0· application web",
     year: 2026,
-    role: "Développeur full-stack (solo)",
+    role: "Développeur full-\u2060stack (solo)",
     duration: "Depuis février 2026",
     summary:
-      "Une cartographie interactive de l'usine : bâtiments, étages et poteaux, pour placer, retrouver et partager des points d'intérêt.",
+      "Une cartographie interactive de l'usine\u00a0: bâtiments, étages et poteaux, pour placer, retrouver et partager des points d'intérêt.",
     problem:
       "Dans une usine, savoir où se trouve un équipement, un défaut ou une zone de travaux passe par des plans papier, des tableurs et un repère, le poteau, que seuls les habitués maîtrisent. Chaque service tient sa propre liste, rien n'est relié à un plan à jour, et montrer une situation précise à quelqu'un qui n'est pas sur place est difficile.",
     solution:
@@ -31,7 +31,7 @@ const all: Project[] = [
     process: [
       {
         title: "Besoin",
-        text: "Échanges avec les équipes terrain : quoi localiser, avec quels statuts, et quel repère commun. Le poteau s'impose comme l'adresse que tout le monde comprend.",
+        text: "Échanges avec les équipes terrain\u00a0: quoi localiser, avec quels statuts, et quel repère commun. Le poteau s'impose comme l'adresse que tout le monde comprend.",
       },
       {
         title: "Carte",
@@ -39,7 +39,7 @@ const all: Project[] = [
       },
       {
         title: "Placement",
-        text: "Calibration de la grille de poteaux sur l'image du plan, puis glisser-déposer depuis une bibliothèque de pictos, aimanté au poteau le plus proche.",
+        text: "Calibration de la grille de poteaux sur l'image du plan, puis glisser-\u2060déposer depuis une bibliothèque de pictos, aimanté au poteau le plus proche.",
       },
       {
         title: "Ouverture",
@@ -72,14 +72,14 @@ const all: Project[] = [
         src: "/projets/lokali/lokali-explorer.mp4",
         poster: "/projets/lokali/lokali-explorer.webp",
         title: "Explorer le site",
-        text: "De la vue d'ensemble de l'usine aux points d'un bâtiment, colorés selon leur statut ; recherche d'un équipement, sa fiche, puis la liste des points visibles.",
+        text: "De la vue d'ensemble de l'usine aux points d'un bâtiment, colorés selon leur statut\u00a0; recherche d'un équipement, sa fiche, puis la liste des points visibles.",
         duration: "0:38",
       },
       {
         src: "/projets/lokali/lokali-placer.mp4",
         poster: "/projets/lokali/lokali-placer.webp",
         title: "Placer un point",
-        text: "Un picto glissé de la barre d'outils crée le point sur la carte ; on complète sa fiche (titre, description, statut), aussitôt à jour pour tous.",
+        text: "Un picto glissé de la barre d'outils crée le point sur la carte\u00a0; on complète sa fiche (titre, description, statut), aussitôt à jour pour tous.",
         duration: "0:45",
       },
     ],
@@ -88,24 +88,24 @@ const all: Project[] = [
     slug: "meetsign",
     title: "MeetSign",
     category: "dev",
-    context: "Alternance Renault Group · application web",
+    context: "Alternance Renault Group\u00a0· application web",
     year: 2026,
-    role: "Développeur full-stack (solo)",
+    role: "Développeur full-\u2060stack (solo)",
     duration: "Depuis mai 2026",
     summary:
       "Des campagnes de lecture et de signature numérique (documents, vidéo, quiz, pass QR) et un tableau de bord pour suivre qui a signé.",
     problem:
-      "Consignes de sécurité, formations, chartes internes : la preuve de lecture reposait sur des feuilles d'émargement papier ou des tableaux à consolider à la main. À l'accueil, les visiteurs signaient une plaquette sans que leur compréhension soit vérifiée, et personne ne savait d'un coup d'œil qui restait à former.",
+      "Consignes de sécurité, formations, chartes internes\u00a0: la preuve de lecture reposait sur des feuilles d'émargement papier ou des tableaux à consolider à la main. À l'accueil, les visiteurs signaient une plaquette sans que leur compréhension soit vérifiée, et personne ne savait d'un coup d'œil qui restait à former.",
     solution:
-      "MeetSign organise des campagnes : un document à lire, une vidéo et son quiz, puis une signature horodatée, liée à la version du document. Le périmètre se choisit dans l'organigramme, synchronisé avec le SIRH, ou par entreprise externe. Les visiteurs se forment avant d'arriver et reçoivent un pass QR contrôlé à l'accueil ; un tableau de bord suit l'avancement équipe par équipe et repère les questions mal comprises.",
+      "MeetSign organise des campagnes\u00a0: un document à lire, une vidéo et son quiz, puis une signature horodatée, liée à la version du document. Le périmètre se choisit dans l'organigramme, synchronisé avec le SIRH, ou par entreprise externe. Les visiteurs se forment avant d'arriver et reçoivent un pass QR contrôlé à l'accueil\u00a0; un tableau de bord suit l'avancement équipe par équipe et repère les questions mal comprises.",
     process: [
       {
         title: "Cadrage",
-        text: "Le parcours d'accueil existant, observé avec les équipes accueil et HSE, et comparé à d'autres sites : former avant l'arrivée, vérifier la compréhension, tout historiser.",
+        text: "Le parcours d'accueil existant, observé avec les équipes accueil et HSE, et comparé à d'autres sites\u00a0: former avant l'arrivée, vérifier la compréhension, tout historiser.",
       },
       {
         title: "Parcours",
-        text: "Un assistant de création en quatre étapes ; côté participant, vidéo, quiz, signature et pass, pensés pour le téléphone et la tablette de l'accueil.",
+        text: "Un assistant de création en quatre étapes\u00a0; côté participant, vidéo, quiz, signature et pass, pensés pour le téléphone et la tablette de l'accueil.",
       },
       {
         title: "Organisation",
@@ -113,7 +113,7 @@ const all: Project[] = [
       },
       {
         title: "Suivi",
-        text: "Tableau de bord, comparaison entre campagnes, traçabilité (qui, quand, quelle version, quel score) et relances par e-mail.",
+        text: "Tableau de bord, comparaison entre campagnes, traçabilité (qui, quand, quelle version, quel score) et relances par e-\u2060mail.",
       },
       {
         title: "Production",
@@ -121,9 +121,9 @@ const all: Project[] = [
       },
     ],
     learnings: [
-      "Une signature ne vaut que si l'on peut prouver ce qui a été signé : versionner les documents a compté autant que l'écran de signature.",
-      "Figer la hiérarchie au lancement : invisible pour l'utilisateur, mais sans cela les taux changeaient à chaque mutation.",
-      "Un même parcours doit marcher sur ordinateur, téléphone et borne : partir du mobile a simplifié tout le reste.",
+      "Une signature ne vaut que si l'on peut prouver ce qui a été signé\u00a0: versionner les documents a compté autant que l'écran de signature.",
+      "Figer la hiérarchie au lancement\u00a0: invisible pour l'utilisateur, mais sans cela les taux changeaient à chaque mutation.",
+      "Un même parcours doit marcher sur ordinateur, téléphone et borne\u00a0: partir du mobile a simplifié tout le reste.",
     ],
     outcomes: [
       { value: "4", label: "étapes pour créer une campagne" },
@@ -142,7 +142,7 @@ const all: Project[] = [
         src: "/projets/meetsign/meetsign-campagne.mp4",
         poster: "/projets/meetsign/meetsign-campagne.webp",
         title: "Créer une campagne",
-        text: "L'assistant en quatre étapes : informations, périmètre (un département de l'organigramme et une entreprise extérieure), document à lire, puis confirmation.",
+        text: "L'assistant en quatre étapes\u00a0: informations, périmètre (un département de l'organigramme et une entreprise extérieure), document à lire, puis confirmation.",
         duration: "1:10",
       },
       {
@@ -158,23 +158,23 @@ const all: Project[] = [
     slug: "vibes",
     title: "Vibes",
     category: "design",
-    context: "Projet de fin de M1 · UX/UI & Webflow",
+    context: "Projet de fin de M1\u00a0· UX/UI & Webflow",
     year: 2026,
     role: "UX/UI designer & développeur Webflow (solo)",
     duration: "Projet de fin d'année",
-    summary: "Une plateforme qui réunit billetterie de concerts et merch éco-responsable, dans l'esthétique de la nuit.",
+    summary: "Une plateforme qui réunit billetterie de concerts et merch éco-\u2060responsable, dans l'esthétique de la nuit.",
     problem:
-      "Billetterie d'un côté, boutiques de merch de l'autre : l'expérience des fans est éclatée et froide, l'écologie absente, et les salles prélèvent jusqu'à 25 % sur le merch des artistes. Les marques « vertes », elles, parlent une langue pastel qui n'a rien à voir avec la culture club.",
+      "Billetterie d'un côté, boutiques de merch de l'autre\u00a0: l'expérience des fans est éclatée et froide, l'écologie absente, et les salles prélèvent jusqu'à 25 % sur le merch des artistes. Les marques «\u00a0vertes\u00a0», elles, parlent une langue pastel qui n'a rien à voir avec la culture club.",
     solution:
-      "VIBES réunit billets et merch imprimé à la demande dans un panier unifié, et donne à chaque artiste sa page à sa couleur. Son identité assume « l'éco-responsabilité version Dark Mode » : la nuit, des néons bleus et violets, des typographies de code pour dire la transparence.",
+      "VIBES réunit billets et merch imprimé à la demande dans un panier unifié, et donne à chaque artiste sa page à sa couleur. Son identité assume «\u00a0l'éco-\u2060responsabilité version Dark Mode\u00a0»\u00a0: la nuit, des néons bleus et violets, des typographies de code pour dire la transparence.",
     process: [
       {
         title: "Recherche",
-        text: "Marché du live, benchmark (Merchbar, Chez Simone, Twitch), deux personas (Chloé, fan ; Marcus, manager de label) et trois hypothèses.",
+        text: "Marché du live, benchmark (Merchbar, Chez Simone, Twitch), deux personas (Chloé, fan\u00a0; Marcus, manager de label) et trois hypothèses.",
       },
       {
         title: "Identité",
-        text: "Logotype dessiné lettre à lettre, palette nocturne, trois typos, motifs en W et M, direction photo, éco-conception graphique.",
+        text: "Logotype dessiné lettre à lettre, palette nocturne, trois typos, motifs en W et M, direction photo, éco-\u2060conception graphique.",
       },
       {
         title: "Prototype",
@@ -182,7 +182,7 @@ const all: Project[] = [
       },
       {
         title: "Tests",
-        text: "5 testeurs en think aloud : 3 points de friction (taille oubliée, prix et CO₂ confondus, XP incomprise), corrigés dans la maquette.",
+        text: "5 testeurs en think aloud\u00a0: 3 points de friction (taille oubliée, prix et CO₂ confondus, XP incomprise), corrigés dans la maquette.",
       },
       {
         title: "Intégration",
@@ -190,7 +190,7 @@ const all: Project[] = [
       },
     ],
     learnings: [
-      "Une identité peut porter un engagement : ici, le noir dit l'écologie mieux que le vert.",
+      "Une identité peut porter un engagement\u00a0: ici, le noir dit l'écologie mieux que le vert.",
       "Cinq tests ont suffi à révéler trois frictions invisibles en maquette.",
       "Concevoir en composants dès Figma rend l'intégration Webflow presque naturelle.",
     ],
@@ -231,15 +231,15 @@ const all: Project[] = [
     slug: "slift",
     title: "Slift",
     category: "design",
-    context: "Projet d'école · identité de marque",
+    context: "Projet d'école\u00a0· identité de marque",
     year: 2026,
     role: "Designer graphique (solo)",
     duration: "Projet de cours",
     summary: "Une charte graphique complète, de A à Z, pour une salle d'escalade tournée vers la performance.",
     problem:
-      "Les salles d'escalade se ressemblent : codes ludiques, ton familial, couleurs vives. SLIFT vise un autre public (grimpeurs confirmés, coachs, fédérations, marques d'équipement) qui attend une image sérieuse et professionnelle.",
+      "Les salles d'escalade se ressemblent\u00a0: codes ludiques, ton familial, couleurs vives. SLIFT vise un autre public (grimpeurs confirmés, coachs, fédérations, marques d'équipement) qui attend une image sérieuse et professionnelle.",
     solution:
-      "Une identité bâtie sur la précision : un pictogramme montagneux et une typographie anguleuse inscrits dans un triangle asymétrique, une base neutre où le rouge ne dépasse jamais 10 à 15 % de la surface, deux typographies et un motif de triangles dérivé du logo.",
+      "Une identité bâtie sur la précision\u00a0: un pictogramme montagneux et une typographie anguleuse inscrits dans un triangle asymétrique, une base neutre où le rouge ne dépasse jamais 10 à 15 % de la surface, deux typographies et un motif de triangles dérivé du logo.",
     process: [
       { title: "Plateforme de marque", text: "Mission, vision, valeurs (rigueur, sobriété, engagement), positionnement et public cible." },
       {
@@ -248,7 +248,7 @@ const all: Project[] = [
       },
       {
         title: "Couleurs & typographies",
-        text: "Trame noir, gris, blanc et un rouge d'accent rare ; Righteous pour les titres, Kumbh Sans pour le texte, hiérarchie complète.",
+        text: "Trame noir, gris, blanc et un rouge d'accent rare\u00a0; Righteous pour les titres, Kumbh Sans pour le texte, hiérarchie complète.",
       },
       {
         title: "Iconographie & mockups",
@@ -294,27 +294,27 @@ const all: Project[] = [
     slug: "chronicles-of-elyndor",
     title: "Elyndor",
     category: "design",
-    context: "Projet d'école · design system",
+    context: "Projet d'école\u00a0· design system",
     year: 2026,
     role: "UX/UI designer (projet à trois)",
     duration: "Projet de cours",
     summary: "Le design system d'un jeu de rôle, repensé pour les joueurs qui perçoivent les couleurs autrement.",
     problem:
-      "L'application compagnon de Chronicles of Elyndor (inventaire, quêtes, personnage) disait presque tout en couleurs. La rareté d'un objet, l'onglet actif, une erreur : en deutéranopie, Rare et Épique devenaient deux bleus identiques, Peu commun et Unique deux bruns. Huit informations reposaient sur la couleur seule, et environ un joueur sur douze risquait d'équiper ou de démonter le mauvais objet.",
+      "L'application compagnon de Chronicles of Elyndor (inventaire, quêtes, personnage) disait presque tout en couleurs. La rareté d'un objet, l'onglet actif, une erreur\u00a0: en deutéranopie, Rare et Épique devenaient deux bleus identiques, Peu commun et Unique deux bruns. Huit informations reposaient sur la couleur seule, et environ un joueur sur douze risquait d'équiper ou de démonter le mauvais objet.",
     solution:
-      "Une v1.1 du design system bâtie sur une règle : la couleur confirme, elle n'informe jamais seule. Une forme par rareté (du cercle à l'hexagone) et un libellé sur chaque badge, des états à deux signaux (barre, coche, anneau), un sens par couleur (bleu pour l'interaction, or pour la récompense), des contrastes AA mesurés et des couleurs passées en variables.",
+      "Une v1.1 du design system bâtie sur une règle\u00a0: la couleur confirme, elle n'informe jamais seule. Une forme par rareté (du cercle à l'hexagone) et un libellé sur chaque badge, des états à deux signaux (barre, coche, anneau), un sens par couleur (bleu pour l'interaction, or pour la récompense), des contrastes AA mesurés et des couleurs passées en variables.",
     process: [
       {
         title: "Audit",
-        text: "Chaque composant passé au simulateur (protanopie, deutéranopie, tritanopie), en niveaux de gris, au contraste et à l'écart ΔE : 8 informations portées par la couleur seule.",
+        text: "Chaque composant passé au simulateur (protanopie, deutéranopie, tritanopie), en niveaux de gris, au contraste et à l'écart ΔE\u00a0: 8 informations portées par la couleur seule.",
       },
       {
         title: "Priorités",
-        text: "Classées par impact sur le jeu, fréquence et composants touchés : d'abord les raretés, puis les alertes et boutons, enfin la navigation et le niveau.",
+        text: "Classées par impact sur le jeu, fréquence et composants touchés\u00a0: d'abord les raretés, puis les alertes et boutons, enfin la navigation et le niveau.",
       },
       {
         title: "Règles",
-        text: "Six règles de système : double codage, contraste, écart mesuré, un sens par couleur, états à deux signaux, vérification avant livraison.",
+        text: "Six règles de système\u00a0: double codage, contraste, écart mesuré, un sens par couleur, états à deux signaux, vérification avant livraison.",
       },
       {
         title: "Design system",
@@ -323,8 +323,8 @@ const all: Project[] = [
       { title: "Vérification", text: "Les mêmes tests avant et après, et l'écran Inventaire refait comme écran de référence." },
     ],
     learnings: [
-      "L'accessibilité ne retire rien à l'ambiance : la fantasy sombre est restée, seule l'information a changé de canal.",
-      "Mesurer (ΔE, contrastes) transforme un ressenti en décision : on sait quand une paire de couleurs ne suffit plus.",
+      "L'accessibilité ne retire rien à l'ambiance\u00a0: la fantasy sombre est restée, seule l'information a changé de canal.",
+      "Mesurer (ΔE, contrastes) transforme un ressenti en décision\u00a0: on sait quand une paire de couleurs ne suffit plus.",
       "Une règle simple, deux canaux sur trois, se vérifie sur chaque composant et survit aux mises à jour.",
     ],
     outcomes: [
@@ -362,33 +362,33 @@ const all: Project[] = [
     slug: "ia-robotique-industrielle",
     title: "IA & Robotique",
     category: "design",
-    context: "Projet d'école · affiche",
+    context: "Projet d'école\u00a0· affiche",
     year: 2026,
     role: "Designer graphique",
     duration: "Projet de cours",
     summary: "Une affiche sur ce que l'IA apporte à la robotique et à l'industrie, construite comme un circuit imprimé.",
     problem:
-      "Le sujet : représenter les avantages de l'IA dans la robotique et la production industrielle. Un thème technique, chargé de chiffres et de jargon (fabrication additive, maintenance prédictive, vision artificielle) qui, sur une affiche, risque de devenir un mur de texte que personne ne lit.",
+      "Le sujet\u00a0: représenter les avantages de l'IA dans la robotique et la production industrielle. Un thème technique, chargé de chiffres et de jargon (fabrication additive, maintenance prédictive, vision artificielle) qui, sur une affiche, risque de devenir un mur de texte que personne ne lit.",
     solution:
-      "Une affiche pensée comme un circuit imprimé : des pistes bleues relient des blocs repérés comme des composants (A1, B1, C1…) et guident l'œil du titre aux chiffres clés, de l'impression 3D aux secteurs puis aux avantages. Les chiffres passent en grand, chaque explication tient sur une ligne, et un seul bleu hiérarchise tout sur un fond clair quadrillé.",
+      "Une affiche pensée comme un circuit imprimé\u00a0: des pistes bleues relient des blocs repérés comme des composants (A1, B1, C1…) et guident l'œil du titre aux chiffres clés, de l'impression 3D aux secteurs puis aux avantages. Les chiffres passent en grand, chaque explication tient sur une ligne, et un seul bleu hiérarchise tout sur un fond clair quadrillé.",
     process: [
       {
         title: "Recherche",
-        text: "Les apports de l'IA dans l'industrie, rassemblés en chiffres : productivité, rebut, précision, défauts détectés, maintenance prédictive.",
+        text: "Les apports de l'IA dans l'industrie, rassemblés en chiffres\u00a0: productivité, rebut, précision, défauts détectés, maintenance prédictive.",
       },
       {
         title: "Hiérarchie",
-        text: "Six chiffres clés, trois volets d'impression 3D, quatre secteurs, trois avantages : chaque niveau d'information a son bloc.",
+        text: "Six chiffres clés, trois volets d'impression 3D, quatre secteurs, trois avantages\u00a0: chaque niveau d'information a son bloc.",
       },
       {
         title: "Grille",
-        text: "Un fond quadrillé, des pistes coudées et des repères de composants (A1 à E1) : l'affiche se lit comme une carte électronique.",
+        text: "Un fond quadrillé, des pistes coudées et des repères de composants (A1 à E1)\u00a0: l'affiche se lit comme une carte électronique.",
       },
       {
         title: "Images",
         text: "Un bras robotisé en pleine soudure et une impression 3D métal, en teintes froides relevées par l'orange du métal chauffé.",
       },
-      { title: "Impression", text: "Un fichier prêt pour l'imprimeur : fonds perdus, traits de coupe et gamme de contrôle des couleurs." },
+      { title: "Impression", text: "Un fichier prêt pour l'imprimeur\u00a0: fonds perdus, traits de coupe et gamme de contrôle des couleurs." },
     ],
     // ⚠ Propositions à ajuster : ce que tu en as retenu
     learnings: [
@@ -431,25 +431,25 @@ const all: Project[] = [
     slug: "delta",
     title: "Delta",
     category: "design",
-    context: "Projet d'école · éco-design",
+    context: "Projet d'école\u00a0· éco-\u2060design",
     year: 2025,
     role: "Designer graphique",
     duration: "Projet de cours",
     summary: "L'identité d'un festival de musique marseillais, redessinée pour imprimer deux fois moins d'encre.",
     problem:
-      "L'identité d'origine du festival (refonte d'école, non officielle) multiplie les couleurs, les dégradés et les illustrations : son affiche couvre 86 % de la feuille d'encre. Imprimée en grande série, distribuée puis jetée, chaque pièce de communication pèse sur l'empreinte d'un festival posé sur une plage.",
+      "L'identité d'origine du festival (refonte d'école, non officielle) multiplie les couleurs, les dégradés et les illustrations\u00a0: son affiche couvre 86 % de la feuille d'encre. Imprimée en grande série, distribuée puis jetée, chaque pièce de communication pèse sur l'empreinte d'un festival posé sur une plage.",
     solution:
-      "Une refonte guidée par les règles de l'éco-design : deux tons seulement, le blanc du papier comme troisième couleur, la silhouette de Marseille en aplats plutôt qu'une profusion d'illustrations. L'affiche descend à 43 % d'encrage, le flyer à 14 %, sur papier ensemencé ; les goodies deviennent utiles et durables.",
+      "Une refonte guidée par les règles de l'éco-\u2060design\u00a0: deux tons seulement, le blanc du papier comme troisième couleur, la silhouette de Marseille en aplats plutôt qu'une profusion d'illustrations. L'affiche descend à 43 % d'encrage, le flyer à 14 %, sur papier ensemencé\u00a0; les goodies deviennent utiles et durables.",
     process: [
       {
         title: "Diagnostic",
-        text: "Taux d'encrage mesuré sur l'affiche originale (86 %), trop de couleurs, trop d'éléments ; objectif fixé entre 30 et 40 %.",
+        text: "Taux d'encrage mesuré sur l'affiche originale (86 %), trop de couleurs, trop d'éléments\u00a0; objectif fixé entre 30 et 40 %.",
       },
       {
         title: "Logo",
-        text: "Le script d'origine gardé pour son geste, réduit à un contour ; les mains et le néon remplacés par un triangle, le delta.",
+        text: "Le script d'origine gardé pour son geste, réduit à un contour\u00a0; les mains et le néon remplacés par un triangle, le delta.",
       },
-      { title: "Affiche", text: "Notre-Dame-de-la-Garde, un soleil et des palmiers en bichromie ; impression offset et éco-encre." },
+      { title: "Affiche", text: "Notre-\u2060Dame-\u2060de-\u2060la-\u2060Garde, un soleil et des palmiers en bichromie\u00a0; impression offset et éco-\u2060encre." },
       {
         title: "Flyer",
         text: "La programmation au trait, sur papier ensemencé fabriqué à Marseille, chez un imprimeur certifié ISO 14001.",
@@ -457,9 +457,9 @@ const all: Project[] = [
       { title: "Goodies", text: "Bouchons d'oreilles en plastique océanique et lunettes en coquillages, logo sérigraphié en une couleur." },
     ],
     learnings: [
-      "En éco-design, la contrainte se mesure : un taux d'encrage tranche un débat d'esthétique.",
-      "Le papier non imprimé est une couleur à part entière ; le laisser respirer allège autant l'affiche que l'empreinte.",
-      "Un goodie éco-conçu commence par une question : servira-t-il encore après le festival ?",
+      "En éco-\u2060design, la contrainte se mesure\u00a0: un taux d'encrage tranche un débat d'esthétique.",
+      "Le papier non imprimé est une couleur à part entière\u00a0; le laisser respirer allège autant l'affiche que l'empreinte.",
+      "Un goodie éco-\u2060conçu commence par une question\u00a0: servira-\u2060t-\u2060il encore après le festival\u00a0?",
     ],
     outcomes: [
       { value: "86 → 43 %", label: "d'encre sur l'affiche" },
@@ -496,25 +496,25 @@ const all: Project[] = [
     slug: "pluies-de-juillet",
     title: "Pluies de Juillet",
     category: "design",
-    context: "Examen de M1 · UX/UI",
+    context: "Examen de M1\u00a0· UX/UI",
     year: 2025,
     role: "UX/UI designer",
     duration: "Examen",
     summary: "Le site d'un festival normand engagé, repensé pour s'y repérer et réserver sans effort.",
     problem:
-      "Le site du festival (à l'époque de l'examen) agressait d'emblée : fond rouge et rose saturé, capitales noires très grasses, contrastes faibles. Les informations pratiques étaient éparpillées, la billetterie cachée dans un petit bouton, et les offres de groupe tout en bas de page.",
+      "Le site du festival (à l'époque de l'examen) agressait d'emblée\u00a0: fond rouge et rose saturé, capitales noires très grasses, contrastes faibles. Les informations pratiques étaient éparpillées, la billetterie cachée dans un petit bouton, et les offres de groupe tout en bas de page.",
     solution:
-      "Une interface posée sur un vert profond et des roses dessinées, une seule couleur vive réservée aux actions. La billetterie est visible partout et ses offres remontent dès l'accueil ; le jour et la nuit du festival sont présentés côte à côte ; l'achat suit quatre étapes claires, avec Apple Pay pour le mobile.",
+      "Une interface posée sur un vert profond et des roses dessinées, une seule couleur vive réservée aux actions. La billetterie est visible partout et ses offres remontent dès l'accueil\u00a0; le jour et la nuit du festival sont présentés côte à côte\u00a0; l'achat suit quatre étapes claires, avec Apple Pay pour le mobile.",
     process: [
-      { title: "Audit", text: "Le site d'origine passé au crible : contraste, lisibilité, navigation, accès à la billetterie." },
-      { title: "Personas", text: "Marie, 42 ans, engagée et en famille ; Léo, 23 ans, étudiant, tout sur mobile." },
+      { title: "Audit", text: "Le site d'origine passé au crible\u00a0: contraste, lisibilité, navigation, accès à la billetterie." },
+      { title: "Personas", text: "Marie, 42 ans, engagée et en famille\u00a0; Léo, 23 ans, étudiant, tout sur mobile." },
       { title: "Parcours", text: "Deux parcours utilisateurs, de l'arrivée sur le site au paiement, avec leurs points de frustration." },
       { title: "Moodboard", text: "Logo conservé, deux typographies, une palette verte et rose, des roses et des photos du festival." },
       { title: "Maquettes", text: "Accueil, billetterie et financement participatif, tunnel d'achat en quatre étapes." },
     ],
     learnings: [
-      "Un problème de couleur est d'abord un problème de confort : avant d'être joli, un site doit se laisser lire.",
-      "Les personas tranchent les débats : l'offre de groupe de Léo justifiait à elle seule de remonter la billetterie.",
+      "Un problème de couleur est d'abord un problème de confort\u00a0: avant d'être joli, un site doit se laisser lire.",
+      "Les personas tranchent les débats\u00a0: l'offre de groupe de Léo justifiait à elle seule de remonter la billetterie.",
       "Un tunnel d'achat rassure quand chaque étape est nommée et que le total ne disparaît jamais.",
     ],
     outcomes: [
@@ -552,17 +552,17 @@ const all: Project[] = [
     slug: "bambou",
     title: "Bambou",
     category: "design",
-    context: "Projet d'école · documentation",
+    context: "Projet d'école\u00a0· documentation",
     year: 2025,
     role: "Designer graphique",
     duration: "Projet de cours",
     summary: "Un guide d'entretien en livret A5 pour prendre soin de son bambou, raconté en images plus qu'en mots.",
     problem:
-      "Le sujet : créer la documentation d'un objet précis. Une petite plante d'intérieur se perd vite sans mode d'emploi (quel contenant, quelle eau, combien de lumière, quand tailler ?), et une notice dense ou technique décourage avant même la première étape.",
+      "Le sujet\u00a0: créer la documentation d'un objet précis. Une petite plante d'intérieur se perd vite sans mode d'emploi (quel contenant, quelle eau, combien de lumière, quand tailler\u00a0?), et une notice dense ou technique décourage avant même la première étape.",
     solution:
-      "Un livret A5 de 12 pages qui montre avant d'expliquer : la liste des essentiels, quatre étapes illustrées où le même bambou se construit page après page, un geste d'entretien et des photos de résultats. Chaque étape annonce ce qu'elle demande (1× billes d'argile, 1× eau…), et une frise de bambous indique où l'on en est.",
+      "Un livret A5 de 12 pages qui montre avant d'expliquer\u00a0: la liste des essentiels, quatre étapes illustrées où le même bambou se construit page après page, un geste d'entretien et des photos de résultats. Chaque étape annonce ce qu'elle demande (1× billes d'argile, 1× eau…), et une frise de bambous indique où l'on en est.",
     process: [
-      { title: "Contenu", text: "Ce qu'il faut savoir, réduit à l'essentiel : le matériel, quatre gestes, un entretien." },
+      { title: "Contenu", text: "Ce qu'il faut savoir, réduit à l'essentiel\u00a0: le matériel, quatre gestes, un entretien." },
       {
         title: "Identité",
         text: "Un logo en pastille, un titre en lettres rondes découpées dans des photos, un vert profond et un papier clair.",
@@ -573,13 +573,13 @@ const all: Project[] = [
       },
       {
         title: "Mise en page",
-        text: "Des étapes numérotées en grand, des compteurs « 1× » pour le matériel et une frise de progression en pied de page.",
+        text: "Des étapes numérotées en grand, des compteurs «\u00a01×\u00a0» pour le matériel et une frise de progression en pied de page.",
       },
       { title: "Livret", text: "Le format A5 pensé en doubles pages, puis exporté en imposition livret pour l'impression." },
     ],
     // ⚠ Propositions à ajuster : ce que tu en as retenu
     learnings: [
-      "Une notice se lit d'abord en images : le texte ne vient qu'en appui.",
+      "Une notice se lit d'abord en images\u00a0: le texte ne vient qu'en appui.",
       "Répéter la même illustration d'étape en étape rend le progrès visible.",
       "Un livret se pense en doubles pages, pas en pages isolées.",
     ],
@@ -618,31 +618,31 @@ const all: Project[] = [
     slug: "holograph",
     title: "Holograph'",
     category: "design",
-    context: "Projet de début de M1 · anti-design",
+    context: "Projet de début de M1\u00a0· anti-\u2060design",
     year: 2025,
     role: "UX/UI designer",
     duration: "Projet de début d'année",
-    summary: "Le site d'une marque de vêtements holographiques, pensé en anti-design pour provoquer un choc visuel.",
+    summary: "Le site d'une marque de vêtements holographiques, pensé en anti-\u2060design pour provoquer un choc visuel.",
     problem:
-      "Holograph' habille de vestes et de pantalons holographiques et métalliques celles et ceux qui veulent sortir des normes. Un site e-commerce sage, aligné sur les conventions, aurait trahi la marque : en ligne, le visiteur devait ressentir le même choc que face à quelqu'un habillé en Holograph'.",
+      "Holograph' habille de vestes et de pantalons holographiques et métalliques celles et ceux qui veulent sortir des normes. Un site e-\u2060commerce sage, aligné sur les conventions, aurait trahi la marque\u00a0: en ligne, le visiteur devait ressentir le même choc que face à quelqu'un habillé en Holograph'.",
     solution:
-      "Un site pensé selon les principes de l'anti-design : typographies gothiques et condensées qui se chevauchent, mots posés à la verticale, formes chromées liquides, étoiles et nébuleuses, photos de mode cadrées en biais. La lisibilité cède là où l'impact compte ; la navigation (boutique, marque, contact, compte, panier) reste nette pour qu'on puisse acheter.",
+      "Un site pensé selon les principes de l'anti-\u2060design\u00a0: typographies gothiques et condensées qui se chevauchent, mots posés à la verticale, formes chromées liquides, étoiles et nébuleuses, photos de mode cadrées en biais. La lisibilité cède là où l'impact compte\u00a0; la navigation (boutique, marque, contact, compte, panier) reste nette pour qu'on puisse acheter.",
     process: [
-      { title: "Positionnement", text: "La marque, ses pièces et sa devise : « Ose briller. Sors des normes. Sois Holograph'. »" },
+      { title: "Positionnement", text: "La marque, ses pièces et sa devise\u00a0: «\u00a0Ose briller. Sors des normes. Sois Holograph'.\u00a0»" },
       {
         title: "Moodboard",
-        text: "Mode holographique, néons de ville, nébuleuses, un astronaute : une palette de cinq teintes, du rose au pêche, sur fond noir.",
+        text: "Mode holographique, néons de ville, nébuleuses, un astronaute\u00a0: une palette de cinq teintes, du rose au pêche, sur fond noir.",
       },
       { title: "Typographies", text: "Une gothique pour la voix de la marque, une condensée pour le rythme, des titres qui se heurtent." },
       {
         title: "Maquette",
-        text: "La page d'accueil sur Figma : l'accroche « Now / Future clothes », la marque, puis quatre collections (Quantum, Cybernetics, Hologram, Virtuality).",
+        text: "La page d'accueil sur Figma\u00a0: l'accroche «\u00a0Now\u00a0/ Future clothes\u00a0», la marque, puis quatre collections (Quantum, Cybernetics, Hologram, Virtuality).",
       },
-      { title: "Note d'intention", text: "Une présentation qui défend le parti pris : où et pourquoi le site enfreint les règles." },
+      { title: "Note d'intention", text: "Une présentation qui défend le parti pris\u00a0: où et pourquoi le site enfreint les règles." },
     ],
     // ⚠ Propositions à ajuster : ce que tu en as retenu
     learnings: [
-      "L'anti-design n'est pas l'absence de règles : chaque rupture doit servir l'identité de la marque.",
+      "L'anti-\u2060design n'est pas l'absence de règles\u00a0: chaque rupture doit servir l'identité de la marque.",
       "Garder la navigation et l'achat lisibles permet d'oser tout le reste.",
       "Un moodboard solide évite que le chaos visuel ne devienne du bruit.",
     ],

@@ -31,7 +31,7 @@ export default function Convictions() {
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 text-balance font-display text-lg leading-snug text-ink">{c.title}</h3>
-              <p className="mb-5 mt-2 text-pretty text-sm leading-relaxed text-ink-soft">{c.text}</p>
+              <p className="mb-5 mt-2 text-sm leading-relaxed text-ink-soft">{c.text}</p>
 
               {/* Le projet où il s'est vérifié, sous un filet */}
               <Link

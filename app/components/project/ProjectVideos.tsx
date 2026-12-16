@@ -39,7 +39,7 @@ export default function ProjectVideos({ videos }: { videos: ProjectVideo[] }) {
                   <span className="title-spaced text-base text-ink">{v.title}</span>
                   <span className="ml-auto text-sm tabular-nums text-ink-soft">{v.duration}</span>
                 </p>
-                <p id={`video-${i}-texte`} className="mt-1.5 text-pretty text-sm leading-relaxed text-ink">
+                <p id={`video-${i}-texte`} className="mt-1.5 text-sm leading-relaxed text-ink">
                   {v.text}
                 </p>
               </figcaption>
@@ -48,7 +48,7 @@ export default function ProjectVideos({ videos }: { videos: ProjectVideo[] }) {
         ))}
       </ul>
       <m.p variants={fadeUp} className="legible mt-5 text-center text-sm text-ink-soft">
-        Application interne : la vraie interface, lancée en local avec des données fictives.
+        Application interne&nbsp;: la vraie interface, lancée en local avec des données fictives.
       </m.p>
     </div>
   );

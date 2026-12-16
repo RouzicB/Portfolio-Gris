@@ -70,7 +70,7 @@ function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrore
           </h3>
         </div>
       </header>
-      <p className="mt-4 text-pretty text-sm leading-relaxed text-ink short:mt-2.5">{profile.pitch}</p>
+      <p className="mt-4 text-sm leading-relaxed text-ink short:mt-2.5">{profile.pitch}</p>
 
       <ul className="mt-5 space-y-2.5 short:mt-3 short:space-y-1.5" aria-label="Savoir-faire">
         {profile.skills.map((s) => (
@@ -78,7 +78,7 @@ function Profile({ profile, mirrored = false }: { profile: SkillProfile; mirrore
             <span aria-hidden className={`size-1.5 shrink-0 -translate-y-0.5 bg-accent ${dev ? "" : "rotate-45"}`} />
             <span>
               <span className="text-ink">{s.name}</span>
-              <span className="text-ink-soft"> · {s.detail}</span>
+              <span className="text-ink-soft">{"\u00a0· "}{s.detail}</span>
             </span>
           </li>
         ))}

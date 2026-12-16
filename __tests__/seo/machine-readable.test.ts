@@ -3,23 +3,24 @@ import { convictions } from "@/app/data/convictions";
 import { projects } from "@/app/data/projects";
 import { site } from "@/app/data/site";
 import { personJsonLd, portfolioMarkdown, projectJsonLd } from "@/app/lib/machine-readable";
+import { plainText } from "@/app/lib/plain-text";
 
 describe("Portfolio lisible par les IA", () => {
   it("donne tout le contenu en texte, y compris ce que l'interface ne montre qu'au clic", () => {
     const md = portfolioMarkdown(false);
     expect(md).toContain(site.name);
     expect(md).toContain(site.email);
-    convictions.forEach((c) => expect(md).toContain(c.text));
-    careerNodes.filter((n) => n.kind !== "future").forEach((n) => expect(md).toContain(n.text));
+    convictions.forEach((c) => expect(md).toContain(plainText(c.text)));
+    careerNodes.filter((n) => n.kind !== "future").forEach((n) => expect(md).toContain(plainText(n.text)));
     projects.forEach((p) => expect(md).toContain(`/projets/${p.slug}`));
   });
 
   it("détaille chaque étude de cas dans la version complète", () => {
     const full = portfolioMarkdown(true);
     projects.forEach((p) => {
-      expect(full).toContain(p.problem);
-      p.learnings.forEach((l) => expect(full).toContain(l));
-      p.book?.pages.forEach((pg) => expect(full).toContain(pg.title));
+      expect(full).toContain(plainText(p.problem));
+      p.learnings.forEach((l) => expect(full).toContain(plainText(l)));
+      p.book?.pages.forEach((pg) => expect(full).toContain(plainText(pg.title)));
     });
   });
 
@@ -30,6 +31,10 @@ describe("Portfolio lisible par les IA", () => {
     expect(person.email).toBe(`mailto:${site.email}`);
     expect(home["@graph"].filter((n: { "@type": string }) => n["@type"] === "CreativeWork")).toHaveLength(projects.length);
     expect(projectJsonLd(projects[0])["@context"]).toBe("https://schema.org");
+  });
+
+  it("retire des textes pour les machines le gluon invisible des mots composés", () => {
+    expect(portfolioMarkdown(true)).not.toContain("\u2060");
   });
 
   it("n'annonce pas les réseaux encore vides (simple page d'accueil du réseau)", () => {

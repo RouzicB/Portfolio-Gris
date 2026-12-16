@@ -3,7 +3,7 @@
  * Sept morceaux, un par zone du voyage, chacun avec ses instruments, son allure et sa forme, dans l'esprit
  * des bandes originales contemplatives : piano seul au départ, désert de vent et de violoncelle, forêt de marimba
  * et de flûte, profondeurs de harpe et de chœur, ascension de célesta et de cordes, montagne calme où une flûte
- * appelle et l'écho lui répond, nuit d'encre en gouttes et violoncelle (elle accompagne aussi la page L'essentiel).
+ * appelle et l'écho lui répond (elle accompagne aussi la page L'essentiel), nuit d'encre en gouttes et violoncelle.
  *
  * Chaque morceau est écrit d'avance par un tirage au sort « graine » : la mesure n° 5 d'un morceau est toujours
  * la même. Il a donc une vraie durée et une position, et on peut avancer, reculer, passer au suivant comme
@@ -288,7 +288,8 @@ export const TRACKS: Track[] = [
         const notes = part === "intro" ? chord : [...chord].reverse();
         notes.forEach((d, i) => n.push({ at: 0.3 + i * 1.2, inst: "harp", midi: [deg(d)], vel: 0.095 + rand() * 0.015, dur: 4 }));
       }
-      if (busy(part)) {
+      // La flûte entre dès la première mesure (sous elle, la harpe de l'ouverture)
+      if (busy(part) || part === "intro") {
         // L'appel : deux ou trois notes tenues ; puis l'écho, la même phrase renvoyée par la vallée
         const len = part === "develop" || rand() < 0.55 ? 3 : 2;
         for (let i = 0; i < len; i++) {
@@ -304,7 +305,7 @@ export const TRACKS: Track[] = [
     },
   },
   {
-    // Contact (et la page L'essentiel) : la nuit d'encre. Un violoncelle en bourdon, des gouttes qui tombent une à une
+    // Contact : la nuit d'encre. Un violoncelle en bourdon, des gouttes qui tombent une à une
     // dans une grande salle, chacune suivie de son écho ; au développement, des verres chantants montent vers la lumière.
     // La dernière mesure s'éclaire : l'accord final passe en majeur
     stage: "encre",

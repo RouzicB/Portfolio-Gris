@@ -33,7 +33,8 @@ describe("Pages projet", () => {
     const p = design[1];
     render(<ProjectCase project={p} nav={navFor(p.slug)} />);
     expect(screen.getByRole("heading", { level: 1, name: p.title })).toBeInTheDocument();
-    expect(screen.getByText(p.problem)).toBeInTheDocument();
+    // Le texte affiché a ses espaces insécables ramenées à des espaces ordinaires par Testing Library : on compare à l'identique
+    expect(screen.getByText(p.problem.replace(/\s+/g, " "))).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Démarche/ })).toBeInTheDocument();
     // Un intitulé d'étape peut aussi nommer une partie de l'univers graphique (« Logotype »…)
     p.process.forEach((s) => expect(screen.getAllByText(s.title).length).toBeGreaterThan(0));

@@ -23,7 +23,7 @@ const tools = credits.resources.filter((r) => !("specimen" in r));
 export default function CreditsPage() {
   const { game } = credits;
   return (
-    <PageScene stage="encre" back={{ href: "/", label: "Accueil" }}>
+    <PageScene stage="gris" back={{ href: "/", label: "Accueil" }}>
       <m.main
         className="relative mx-auto max-w-[1100px] px-4 pb-24 pt-20 sm:px-8 sm:pt-24"
         variants={stagger}
@@ -88,7 +88,7 @@ export default function CreditsPage() {
               ))}
             </dl>
             <Hairline />
-            <p className="mx-auto max-w-2xl text-pretty leading-relaxed text-ink">
+            <p className="mx-auto max-w-2xl leading-relaxed text-ink">
               Ce portfolio rend hommage à l&apos;univers de {game.title}. Ses aplats géométriques, ses architectures en ruine,
               ses textures de pigment, sa typographie très espacée et son monde qui se révèle peu à peu ont inspiré les décors
               et le rythme de ce site.
@@ -146,7 +146,7 @@ export default function CreditsPage() {
         {/* III — Icônes : chacune dans sa petite arche */}
         <Chapter numeral="III" title="Icônes" id="icones">
           <m.p variants={fadeUp} className="legible mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-ink">
-            Dessinées pour ce portfolio : un trait de pinceau qui s&apos;affine aux extrémités, des cercles ouverts et des
+            Dessinées pour ce portfolio&nbsp;: un trait de pinceau qui s&apos;affine aux extrémités, des cercles ouverts et des
             facettes, et un lavis d&apos;aquarelle qui prend la teinte du décor.
           </m.p>
           <ul className="grid grid-cols-3 gap-3 min-[420px]:grid-cols-4 sm:grid-cols-6 lg:grid-cols-9">
@@ -167,9 +167,9 @@ export default function CreditsPage() {
         {/* IV — Mentions */}
         <Chapter numeral="IV" title="Mentions" id="mentions">
           <m.div variants={fadeUp} className="veil panel mx-auto max-w-3xl rounded-3xl px-6 py-6 text-center sm:px-10">
-            <p className="text-pretty text-sm leading-relaxed text-ink">
+            <p className="text-sm leading-relaxed text-ink">
               Projet personnel de {site.name}, sans lien avec {game.studio} ni {game.publisher} et sans usage commercial. Aucun
-              personnage, logo ni visuel du jeu n&apos;est reproduit : décors et icônes sont dessinés pour ce site. Les marques
+              personnage, logo ni visuel du jeu n&apos;est reproduit&nbsp;: décors et icônes sont dessinés pour ce site. Les marques
               citées appartiennent à leurs propriétaires.
             </p>
           </m.div>

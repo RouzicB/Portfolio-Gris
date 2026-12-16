@@ -6,6 +6,7 @@ import type { Book } from "../../types";
 import { pad } from "../../lib/journey";
 import { ChevronIcon, DownloadIcon } from "../icons/GrisIcons";
 import { WASH } from "../journey/motion";
+import { tieEnd } from "../../lib/typo";
 
 const noSubscribe = () => () => {};
 
@@ -171,7 +172,7 @@ export default function BookReader({ book }: { book: Book }) {
           {/* En plein écran, la légende n'est plus visible : repère et bouton pour sortir, posés sur l'image */}
           {full && (
             <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-3 sm:inset-x-4 sm:top-4">
-              <p className="veil rounded-full px-4 py-2 font-display text-sm tabular-nums tracking-[0.12em] text-ink">
+              <p className="veil whitespace-nowrap rounded-full px-4 py-2 font-display text-sm tabular-nums tracking-[0.12em] text-ink">
                 <span className="text-[color-mix(in_srgb,var(--accent)_70%,var(--ink))]">{pad(index + 1)}</span> / {pad(total)}
               </p>
               <button
@@ -194,7 +195,7 @@ export default function BookReader({ book }: { book: Book }) {
       <div className="veil panel mt-4 rounded-[0.75rem_1.75rem_0.75rem_1.75rem] px-6 py-5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="flex items-baseline gap-3 text-ink">
-          <span className="font-display text-sm tabular-nums tracking-[0.12em]">
+          <span className="whitespace-nowrap font-display text-sm tabular-nums tracking-[0.12em]">
             <span className="text-[color-mix(in_srgb,var(--accent)_70%,var(--ink))]">{pad(index + 1)}</span>
             <span className="text-ink"> / {pad(total)}</span>
           </span>
@@ -234,7 +235,7 @@ export default function BookReader({ book }: { book: Book }) {
             <ChevronIcon size={14} className="transition group-open:rotate-90" />
             {words.read}
           </summary>
-          <p className="mt-2 max-w-3xl text-pretty leading-relaxed">{page.text}</p>
+          <p className="mt-2 max-w-3xl leading-relaxed">{tieEnd(page.text)}</p>
         </details>
       )}
       </div>

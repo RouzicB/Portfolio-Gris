@@ -22,7 +22,7 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p02.webp",
       mini: "/projets/slift/charte/mini/p02.webp",
       title: "Sommaire",
-      text: "Sommaire notre Marque Pages 3-8 Nos logos Pages 9-16 Nos Couleurs Pages 17-22 Nos Typographies Pages 23-27 notre iconographie Pages 28-32 Nos mockups Pages 33-34"
+      text: "Sommaire notre Marque Pages 3-\u20608 Nos logos Pages 9-\u206016 Nos Couleurs Pages 17-\u206022 Nos Typographies Pages 23-\u206027 notre iconographie Pages 28-\u206032 Nos mockups Pages 33-\u206034"
     },
     {
       src: "/projets/slift/charte/p03.webp",
@@ -45,13 +45,13 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p06.webp",
       mini: "/projets/slift/charte/mini/p06.webp",
       title: "Valeurs de marque",
-      text: "Valeur de marque Rigueur : chaque détail de notre identité, comme chaque prise sur nos murs, répond à une exigence de précision Sobriété : nous privilégions la clarté visuelle à la surenchère, pour une communication lisible et professionnelle Engagement : notre identité reflète l'intensité physique et mentale que demande l'escalade"
+      text: "Valeur de marque Rigueur\u00a0: chaque détail de notre identité, comme chaque prise sur nos murs, répond à une exigence de précision Sobriété\u00a0: nous privilégions la clarté visuelle à la surenchère, pour une communication lisible et professionnelle Engagement\u00a0: notre identité reflète l'intensité physique et mentale que demande l'escalade"
     },
     {
       src: "/projets/slift/charte/p07.webp",
       mini: "/projets/slift/charte/mini/p07.webp",
       title: "Positionnement",
-      text: "Positionnement SLIFT est une salle d'escalade pensée pour la performance et la rigueur Notre identité reflète l'exigence technique de la discipline : des lignes nettes, un contraste marqué, une structure sans excès Chaque élément visuel, du logo à la signalétique, traduit une même intention : la précision"
+      text: "Positionnement SLIFT est une salle d'escalade pensée pour la performance et la rigueur Notre identité reflète l'exigence technique de la discipline\u00a0: des lignes nettes, un contraste marqué, une structure sans excès Chaque élément visuel, du logo à la signalétique, traduit une même intention\u00a0: la précision"
     },
     {
       src: "/projets/slift/charte/p08.webp",
@@ -74,13 +74,13 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p11.webp",
       mini: "/projets/slift/charte/mini/p11.webp",
       title: "Logotype secondaire",
-      text: "Logotype Secondaire Cette variante horizontale s'utilise pour les supports nécessitant un format allongé : en-têtes de documents, bannières web, signalétique intérieure Elle conserve la lisibilité et l'impact du logo principal sur une largeur réduite"
+      text: "Logotype Secondaire Cette variante horizontale s'utilise pour les supports nécessitant un format allongé\u00a0: en-\u2060têtes de documents, bannières web, signalétique intérieure Elle conserve la lisibilité et l'impact du logo principal sur une largeur réduite"
     },
     {
       src: "/projets/slift/charte/p12.webp",
       mini: "/projets/slift/charte/mini/p12.webp",
       title: "Favicon",
-      text: "Logotype favicon Version simplifiée du pictogramme, sans le nom de la marque, destinée aux usages en petit format : icône de navigateur, réseaux sociaux, applications Slift www.slift.com"
+      text: "Logotype favicon Version simplifiée du pictogramme, sans le nom de la marque, destinée aux usages en petit format\u00a0: icône de navigateur, réseaux sociaux, applications Slift www.slift.com"
     },
     {
       src: "/projets/slift/charte/p13.webp",
@@ -92,13 +92,13 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p14.webp",
       mini: "/projets/slift/charte/mini/p14.webp",
       title: "Déclinaisons colorées",
-      text: "Déclinaisons colorées Le logo se décline en quatre traitements : plein rouge, plein rouge clair, plein noir et outline (contour) qui sont utilisables selon le fond d'application Sur fond sombre ou photographique, privilégier les versions outline blanches ou pleines blanches pour garantir le contraste"
+      text: "Déclinaisons colorées Le logo se décline en quatre traitements\u00a0: plein rouge, plein rouge clair, plein noir et outline (contour) qui sont utilisables selon le fond d'application Sur fond sombre ou photographique, privilégier les versions outline blanches ou pleines blanches pour garantir le contraste"
     },
     {
       src: "/projets/slift/charte/p15.webp",
       mini: "/projets/slift/charte/mini/p15.webp",
       title: "Taille minimale",
-      text: "Taille minimale Nous avons défini des tailles minimales pour notre logo, assurez-vous donc d’utiliser la bonne illustration. N’utilisez pas de logo sous-dimensionné 15mm / 100px 5mm / 30px 25mm / 120px"
+      text: "Taille minimale Nous avons défini des tailles minimales pour notre logo, assurez-\u2060vous donc d’utiliser la bonne illustration. N’utilisez pas de logo sous-\u2060dimensionné 15mm\u00a0/ 100px 5mm\u00a0/ 30px 25mm\u00a0/ 120px"
     },
     {
       src: "/projets/slift/charte/p16.webp",
@@ -115,25 +115,25 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p18.webp",
       mini: "/projets/slift/charte/mini/p18.webp",
       title: "Couleurs principales",
-      text: "Couleurs principales Le blanc, le gris et le noir forment la base chromatique de l'identité SLIFT. Cette trame neutre installe une image sobre et professionnelle, conforme aux standards attendus par un public exigeant, et offre un fond stable sur lequel la marque peut s'exprimer sans surcharge visuelle HEX : FDFDFD CMJN : 0, 0, 0, 1 RVB : 253, 253, 253 HEX : DFDFDF CMJN : 0, 0, 0, 13 RVB : 223, 223, 223 HEX : 1E1E1E CMJN : 0, 0, 0, 88 RVB : 30, 30, 30"
+      text: "Couleurs principales Le blanc, le gris et le noir forment la base chromatique de l'identité SLIFT. Cette trame neutre installe une image sobre et professionnelle, conforme aux standards attendus par un public exigeant, et offre un fond stable sur lequel la marque peut s'exprimer sans surcharge visuelle HEX\u00a0: FDFDFD CMJN\u00a0: 0, 0, 0, 1 RVB\u00a0: 253, 253, 253 HEX\u00a0: DFDFDF CMJN\u00a0: 0, 0, 0, 13 RVB\u00a0: 223, 223, 223 HEX\u00a0: 1E1E1E CMJN\u00a0: 0, 0, 0, 88 RVB\u00a0: 30, 30, 30"
     },
     {
       src: "/projets/slift/charte/p19.webp",
       mini: "/projets/slift/charte/mini/p19.webp",
       title: "Couleur d'accent",
-      text: "Couleur d'accent Le rouge, complété par sa variante claire, est la seule couleur chromatique du système Volontairement rare, il concentre l'attention sur l'essentiel : le logo, un appel à l'action, un élément à mettre en valeur et qui incarne l'intensité de l'effort propre à l'escalade HEX : DE5856 CMJN : 0, 60, 61, 13 RVB : 222, 88, 86 HEX : C14443 CMJN : 0, 65, 65, 24 RVB : 193, 68, 67"
+      text: "Couleur d'accent Le rouge, complété par sa variante claire, est la seule couleur chromatique du système Volontairement rare, il concentre l'attention sur l'essentiel\u00a0: le logo, un appel à l'action, un élément à mettre en valeur et qui incarne l'intensité de l'effort propre à l'escalade HEX\u00a0: DE5856 CMJN\u00a0: 0, 60, 61, 13 RVB\u00a0: 222, 88, 86 HEX\u00a0: C14443 CMJN\u00a0: 0, 65, 65, 24 RVB\u00a0: 193, 68, 67"
     },
     {
       src: "/projets/slift/charte/p20.webp",
       mini: "/projets/slift/charte/mini/p20.webp",
       title: "Règles d'usage et de proportion",
-      text: "Règles d'usage et de proportion Le noir, le blanc et le gris représentent environ 85 à 90 % de toute composition : fonds, textes courants, structure de mise en page Le rouge n'intervient que sur 10 à 15 % de la surface, réservé aux éléments qui doivent capter le regard en priorité : logo, titres clés, boutons, accents graphiques. Le rouge clair s'utilise en soutien du rouge principal, jamais en couleur dominante, pour nuancer un dégradé ou un état secondaire (survol, élément désactivé) 85 à 90 % 85 à 90 % 10 à 15%"
+      text: "Règles d'usage et de proportion Le noir, le blanc et le gris représentent environ 85 à 90 % de toute composition\u00a0: fonds, textes courants, structure de mise en page Le rouge n'intervient que sur 10 à 15 % de la surface, réservé aux éléments qui doivent capter le regard en priorité\u00a0: logo, titres clés, boutons, accents graphiques. Le rouge clair s'utilise en soutien du rouge principal, jamais en couleur dominante, pour nuancer un dégradé ou un état secondaire (survol, élément désactivé) 85 à 90 % 85 à 90 % 10 à 15%"
     },
     {
       src: "/projets/slift/charte/p21.webp",
       mini: "/projets/slift/charte/mini/p21.webp",
       title: "Logique d'application",
-      text: "Logique d'application Sur un fond noir, le texte et les éléments structurants passent en blanc ou gris clair ; le rouge y ressort avec un contraste maximal. Sur un fond blanc, la structure reste noire ou grise ; le rouge devient alors le seul point chromatique de la page Cette alternance garantit que le rouge est toujours perçu comme un signal, jamais comme une couleur de fond ou de remplissage étendu."
+      text: "Logique d'application Sur un fond noir, le texte et les éléments structurants passent en blanc ou gris clair\u00a0; le rouge y ressort avec un contraste maximal. Sur un fond blanc, la structure reste noire ou grise\u00a0; le rouge devient alors le seul point chromatique de la page Cette alternance garantit que le rouge est toujours perçu comme un signal, jamais comme une couleur de fond ou de remplissage étendu."
     },
     {
       src: "/projets/slift/charte/p22.webp",
@@ -162,13 +162,13 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p26.webp",
       mini: "/projets/slift/charte/mini/p26.webp",
       title: "Hiérarchie typographique",
-      text: "Hiérarchie typographique Titre principal (H1) : Righteous, majuscules, utilisé une seule fois par composition pour marquer l'entrée de lecture Sous-titres (H2/H3) : Righteous ou Kumbh Sans en graisse épaisse, selon le niveau d'importance Corps de texte : Kumbh Sans Regular, jamais en dessous de 14 px pour le digital ou 9 pt pour l'impression Légendes et mentions légales : Kumbh Sans, en gris sur fond clair ou blanc atténué sur fond sombre."
+      text: "Hiérarchie typographique Titre principal (H1)\u00a0: Righteous, majuscules, utilisé une seule fois par composition pour marquer l'entrée de lecture Sous-\u2060titres (H2/H3)\u00a0: Righteous ou Kumbh Sans en graisse épaisse, selon le niveau d'importance Corps de texte\u00a0: Kumbh Sans Regular, jamais en dessous de 14 px pour le digital ou 9 pt pour l'impression Légendes et mentions légales\u00a0: Kumbh Sans, en gris sur fond clair ou blanc atténué sur fond sombre."
     },
     {
       src: "/projets/slift/charte/p27.webp",
       mini: "/projets/slift/charte/mini/p27.webp",
       title: "Règles d'usage typographiques",
-      text: "Règles d'usage Ne jamais utiliser Righteous pour un paragraphe de plus d'une ligne : sa lisibilité chute rapidement au-delà d'un titre court Ne jamais associer une troisième famille typographique à la mise en page officielle, afin de préserver la cohérence du système"
+      text: "Règles d'usage Ne jamais utiliser Righteous pour un paragraphe de plus d'une ligne\u00a0: sa lisibilité chute rapidement au-\u2060delà d'un titre court Ne jamais associer une troisième famille typographique à la mise en page officielle, afin de préserver la cohérence du système"
     },
     {
       src: "/projets/slift/charte/p28.webp",
@@ -185,7 +185,7 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p30.webp",
       mini: "/projets/slift/charte/mini/p30.webp",
       title: "Motif",
-      text: "Paterne Le motif graphique, composé de triangles asymétriques dérivés du logo, s'utilise en arrière-plan ou en élément de rupture. Il ne doit jamais concurrencer un contenu textuel ou photographique et reste toujours décliné dans la palette officielle Son opacité peut être réduite pour un usage en fond de page, mais sa structure géométrique ne doit jamais être modifiée ou recomposée librement"
+      text: "Paterne Le motif graphique, composé de triangles asymétriques dérivés du logo, s'utilise en arrière-\u2060plan ou en élément de rupture. Il ne doit jamais concurrencer un contenu textuel ou photographique et reste toujours décliné dans la palette officielle Son opacité peut être réduite pour un usage en fond de page, mais sa structure géométrique ne doit jamais être modifiée ou recomposée librement"
     },
     {
       src: "/projets/slift/charte/p31.webp",
@@ -213,7 +213,7 @@ export const charteSlift: Book = {
       src: "/projets/slift/charte/p35.webp",
       mini: "/projets/slift/charte/mini/p35.webp",
       title: "Merci",
-      text: "Merci. Des questions : contact@slift.com"
+      text: "Merci. Des questions\u00a0: contact@slift.com"
     }
   ],
 };

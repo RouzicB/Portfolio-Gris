@@ -9,16 +9,16 @@ export const highlights: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "interface",
     title: "Du design au code",
-    text: "Je fais le design des interfaces, puis je les développe : mes maquettes arrivent en ligne telles que je les ai pensées.",
+    text: "Je fais le design des interfaces, puis je les développe\u00a0: mes maquettes arrivent en ligne telles que je les ai pensées.",
   },
   {
     icon: "outils",
     title: "En alternance chez Renault Group",
-    text: "Depuis 2025 : deux applications web conçues et développées seul, de l'échange avec les équipes jusqu'à la mise en production.",
+    text: "Depuis 2025\u00a0: deux applications web conçues et développées seul, de l'échange avec les équipes jusqu'à la mise en production.",
   },
   {
     icon: "formation",
     title: "Mastère UX/UI, 5e année",
-    text: "Normandie Web School, spécialité création graphique : certification « Expert en design d'expérience utilisateur » en 2027.",
+    text: "Normandie Web School, spécialité création graphique\u00a0: certification «\u00a0Expert en design d'expérience utilisateur\u00a0» en 2027.",
   },
 ];

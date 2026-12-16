@@ -59,7 +59,7 @@ export default function DesignSystemPage() {
             </m.h1>
           </div>
           <m.p variants={fadeUp} className="legible mt-6 max-w-2xl text-balance text-lg text-ink">
-            Le design system du portfolio. Rien n&apos;y est en verre lisse : chaque surface est un lavis d&apos;aquarelle posé sur le papier,
+            Le design system du portfolio. Rien n&apos;y est en verre lisse&nbsp;: chaque surface est un lavis d&apos;aquarelle posé sur le papier,
             chaque bouton une pierre d&apos;encre, chaque cadre un filet tracé à la main.
           </m.p>
 
@@ -84,7 +84,7 @@ export default function DesignSystemPage() {
         {/* I — Couleurs */}
         <Chapter numeral="I" title="Couleurs" id="couleurs">
           <m.p variants={fadeUp} className="legible mx-auto max-w-2xl text-center text-ink">
-            Sept palettes, une par zone du voyage. Les composants ne connaissent que des rôles (encre, pigment, lavis…) :
+            Sept palettes, une par zone du voyage. Les composants ne connaissent que des rôles (encre, pigment, lavis…)&nbsp;:
             en changeant de zone, tout se reteint sans exception.
           </m.p>
           <m.ul variants={fadeUp} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
@@ -116,8 +116,8 @@ export default function DesignSystemPage() {
             </div>
             <div>
               <p className="label-spaced text-ink-soft">texte · Quicksand 400 – 500</p>
-              <p className="mt-2 max-w-xl text-pretty leading-relaxed text-ink">
-                Le texte courant reste simple et aéré : la poésie vient du décor et des titres, la lecture doit rester calme.
+              <p className="mt-2 max-w-xl leading-relaxed text-ink">
+                Le texte courant reste simple et aéré&nbsp;: la poésie vient du décor et des titres, la lecture doit rester calme.
               </p>
             </div>
           </m.div>
@@ -130,13 +130,13 @@ export default function DesignSystemPage() {
             et un bord où le pigment s&apos;accumule en séchant.
           </m.p>
           <m.div variants={stagger} className="mt-10 grid gap-10 md:grid-cols-3">
-            <Specimen name="veil" use="Surface de base : pastilles, boutons secondaires, cadres d'images, nœuds.">
+            <Specimen name="veil" use="Surface de base&nbsp;: pastilles, boutons secondaires, cadres d'images, nœuds.">
               <div className="veil grid h-28 w-full place-items-center rounded-[1.75rem_0.6rem_1.75rem_0.6rem] text-sm text-ink">Lavis</div>
             </Specimen>
-            <Specimen name="veil panel" use="Grand panneau de texte : filet d'encre intérieur et pierre de clé au sommet.">
+            <Specimen name="veil panel" use="Grand panneau de texte&nbsp;: filet d'encre intérieur et pierre de clé au sommet.">
               <div className="veil panel grid h-28 w-full place-items-center rounded-[1.75rem_0.6rem_1.75rem_0.6rem] text-sm text-ink">Panneau</div>
             </Specimen>
-            <Specimen name="stone" use="Action principale : une pierre d'encre au grain clair. Une seule par écran.">
+            <Specimen name="stone" use="Action principale&nbsp;: une pierre d'encre au grain clair. Une seule par écran.">
               <div className="stone grid h-28 w-full place-items-center rounded-[1.75rem_0.6rem_1.75rem_0.6rem] text-sm">Pierre</div>
             </Specimen>
           </m.div>
@@ -163,14 +163,14 @@ export default function DesignSystemPage() {
                 <CheckIcon size={18} />
               </button>
             </Specimen>
-            <Specimen name="Puces" use="Outils, mots-clés : un simple filet, jamais de fond.">
+            <Specimen name="Puces" use="Outils, mots-clés&nbsp;: un simple filet, jamais de fond.">
               {["Figma", "React", "Design system"].map((t) => (
                 <span key={t} className="legible inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5 text-xs text-ink">
                   {t}
                 </span>
               ))}
             </Specimen>
-            <Specimen name="Liste à losanges" use="Énumérations courtes : le losange remplace la puce ronde.">
+            <Specimen name="Liste à losanges" use="Énumérations courtes&nbsp;: le losange remplace la puce ronde.">
               <ul className="legible space-y-2 text-sm text-ink">
                 {["Recherche utilisateur", "Architecture & parcours", "UI design"].map((t) => (
                   <li key={t} className="flex items-center gap-3">
@@ -180,10 +180,10 @@ export default function DesignSystemPage() {
                 ))}
               </ul>
             </Specimen>
-            <Specimen name="Hairline" use="Séparateur : deux filets et un losange de pigment.">
+            <Specimen name="Hairline" use="Séparateur&nbsp;: deux filets et un losange de pigment.">
               <Hairline className="my-0 w-full" />
             </Specimen>
-            <Specimen name="Chapitre" use="Titre de partie des pages longues : numéro romain, filets, pastille de lavis.">
+            <Specimen name="Chapitre" use="Titre de partie des pages longues&nbsp;: numéro romain, filets, pastille de lavis.">
               <div className="flex w-full items-center justify-center gap-3">
                 <span aria-hidden className="h-px max-w-16 flex-1 bg-ink/25" />
                 <span className="veil flex items-center gap-3 rounded-full px-5 py-3 text-ink">
@@ -199,7 +199,7 @@ export default function DesignSystemPage() {
         {/* V — Formes */}
         <Chapter numeral="V" title="Formes" id="formes">
           <m.p variants={fadeUp} className="legible mx-auto max-w-2xl text-center text-ink">
-            Pas d&apos;arrondis uniformes : des formes empruntées au décor. La feuille (deux coins ronds, deux coins vifs),
+            Pas d&apos;arrondis uniformes&nbsp;: des formes empruntées au décor. La feuille (deux coins ronds, deux coins vifs),
             l&apos;arche (sommet en plein cintre), le cercle des emblèmes et le losange.
           </m.p>
           <m.div variants={stagger} className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">

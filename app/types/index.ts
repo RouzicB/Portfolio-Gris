@@ -1,7 +1,7 @@
 import type { BrandName } from "../components/icons/BrandIcons";
 /**
  * Ambiance du décor : chaque section en emprunte une, le scroll les mélange.
- * « encre », la dernière zone du voyage (Contact), sert aussi de décor à la page L'essentiel.
+ * « lilas » (Projets) sert aussi de décor à la page L'essentiel, « gris » (Accueil) à la page Crédits.
  */
 export type StageId = "gris" | "rouge" | "vert" | "bleu" | "jaune" | "lilas" | "encre";
 

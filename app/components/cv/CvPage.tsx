@@ -9,6 +9,7 @@ import { profiles } from "../../data/skills";
 import { ArrowUpRightIcon, ChevronIcon, DownloadIcon, MoonIcon, SunIcon } from "../icons/GrisIcons";
 import { fadeIn, fadeUp, stagger } from "../journey/motion";
 import PageScene from "../layouts/PageScene";
+import { sepList } from "../../lib/typo";
 
 /** Les deux versions du CV (générées par scripts/cv/build.mjs), adresses suivies de leur empreinte (cache) */
 const VERSIONS = [
@@ -25,7 +26,7 @@ const VERSIONS = [
     id: "impression",
     label: "Imprimable",
     title: "Version imprimable",
-    note: "Papier clair : moins d'encre, mêmes informations.",
+    note: "Papier clair\u00a0: moins d'encre, mêmes informations.",
     pdf: cvUrl(site.cvPrint),
     file: site.cvPrint.split("/").pop(),
     preview: cvUrl("/cv/cv-impression.webp"),
@@ -75,8 +76,8 @@ export default function CvPage() {
               <p className="label-spaced text-ink-soft">Curriculum vitæ</p>
               <h1 className="title-spaced mt-3 text-2xl leading-snug text-ink sm:text-3xl">{site.name}</h1>
               <p className="mt-2 text-sm font-medium text-ink">{site.role}</p>
-              <p className="mt-4 text-pretty leading-relaxed text-ink">
-                Mon parcours sur une page : expériences, formation, aptitudes et projets choisis. Lisez-le ici, puis téléchargez la version qui
+              <p className="mt-4 leading-relaxed text-ink">
+                Mon parcours sur une page&nbsp;: expériences, formation, aptitudes et projets choisis. Lisez-le ici, puis téléchargez la version qui
                 vous convient.
               </p>
             </m.header>
@@ -129,7 +130,7 @@ export default function CvPage() {
                 </div>
               </div>
               <p className="mt-3 px-1 text-sm text-ink-soft" aria-live="polite">
-                {version.title} · {version.note}
+                {version.title}{"\u00a0· "}{version.note}
               </p>
             </m.div>
 
@@ -148,7 +149,7 @@ export default function CvPage() {
                       <li key={n.id}>
                         <p className="font-semibold">{n.title}</p>
                         <p className="text-ink-soft">
-                          {n.place} · {n.period}
+                          {n.place}{"\u00a0· "}{n.period}
                         </p>
                         <p>{n.text}</p>
                       </li>
@@ -162,7 +163,7 @@ export default function CvPage() {
                       <li key={n.id}>
                         <p className="font-semibold">{n.title}</p>
                         <p className="text-ink-soft">
-                          {n.place} · {n.period}
+                          {n.place}{"\u00a0· "}{n.period}
                         </p>
                       </li>
                     ))}
@@ -173,8 +174,8 @@ export default function CvPage() {
                     <h2 className="label-spaced text-ink-soft">
                       {p.side} : {p.name}
                     </h2>
-                    <p className="mt-2">{p.skills.map((s) => s.name).join(" · ")}</p>
-                    <p className="mt-1 text-ink-soft">Outils : {p.tools.map((t) => t.name).join(", ")}</p>
+                    <p className="mt-2">{sepList(p.skills.map((s) => s.name))}</p>
+                    <p className="mt-1 text-ink-soft">Outils&nbsp;: {p.tools.map((t) => t.name).join(", ")}</p>
                   </section>
                 ))}
                 <section>

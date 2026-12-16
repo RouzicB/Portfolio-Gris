@@ -5,7 +5,7 @@ import type { Palette, StageId, Sun } from "../types";
  * aucune section ne l'annonce, la couleur fait simplement partie du paysage.
  */
 export const palettes: Record<StageId, Palette> = {
-  /** Monde blanc et gris : arche brisée, nuages lourds, sol pâle */
+  /** Monde blanc et gris (Accueil, et la page Crédits) : arche brisée, nuages lourds, sol pâle */
   gris: {
     skyTop: "#d4d3d1",
     skyBottom: "#f3f2f0",
@@ -65,7 +65,7 @@ export const palettes: Record<StageId, Palette> = {
     washFar: "#c9a24a",
     sun: "#fff1c2",
   },
-  /** Lac miroir au crépuscule : montagnes lilas très pâles, reflétées dans une eau immobile */
+  /** Lac miroir au crépuscule (Projets, et la page L'essentiel) : montagnes lilas très pâles, reflétées dans une eau immobile */
   lilas: {
     skyTop: "#c6c3f0",
     skyBottom: "#f4d3ec",
@@ -78,7 +78,7 @@ export const palettes: Record<StageId, Palette> = {
     sun: "#fffafd",
   },
   /**
-   * Nuit d'encre (Contact, et la page L'essentiel) : un monde sans couleur, une trouée de lumière dans la brume,
+   * Nuit d'encre (Contact) : un monde sans couleur, une trouée de lumière dans la brume,
    * des gouttes d'encre qui montent. Verre plus couvrant que les autres nuits : la lumière passe derrière le texte.
    */
   encre: {

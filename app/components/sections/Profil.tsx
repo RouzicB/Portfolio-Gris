@@ -22,7 +22,7 @@ export default function Profil() {
         <div className="legible max-md:mist">
           <m.p
             variants={fadeUp}
-            className="text-pretty text-lg leading-relaxed text-ink sm:text-xl"
+            className="text-lg leading-relaxed text-ink sm:text-xl"
           >
             {site.bio}
           </m.p>

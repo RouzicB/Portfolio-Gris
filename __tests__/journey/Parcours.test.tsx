@@ -68,10 +68,10 @@ describe("Parcours (arborescence horizontale)", () => {
       </JourneyContext.Provider>,
     );
     // Par défaut : l'étape en cours
-    expect(screen.getByRole("heading", { level: 3, name: /Dév full-stack/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: /Dév full-\u2060?stack/ })).toBeInTheDocument();
     expect(screen.getByText("Renault Group · applications")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /B.U.T. MMI · Tronc commun/ }));
-    expect(await screen.findByRole("heading", { level: 3, name: "B.U.T. MMI · Tronc commun" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /B.U.T. MMI · Tronc commun/ })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: /B.U.T. MMI\s· Tronc commun/ }));
+    expect(await screen.findByRole("heading", { level: 3, name: /^B.U.T. MMI\s· Tronc commun$/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /B.U.T. MMI\s· Tronc commun/ })).toHaveAttribute("aria-pressed", "true");
   });
 });

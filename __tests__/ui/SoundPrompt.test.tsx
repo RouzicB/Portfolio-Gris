@@ -37,21 +37,41 @@ function open(path: string) {
 }
 
 describe("Fenêtre d'entrée", () => {
-  it("propose à l'accueil le voyage (avec ou sans le son) ou L'essentiel", () => {
+  it("propose d'abord à l'accueil le voyage ou L'essentiel, sans parler du son", () => {
     const { dialog } = open("/");
     expect(dialog).toHaveAttribute("open");
     expect(screen.getByRole("heading", { name: "Deux façons de visiter" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Avec le son" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sans le son" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Faire le voyage/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Lire l.essentiel/ })).toHaveAttribute("href", "/essentiel");
+    expect(screen.queryByRole("button", { name: "Activer le son" })).not.toBeInTheDocument();
   });
 
-  it("retient le choix du son et lance la musique", () => {
+  it("demande le son une fois le voyage choisi, retient le choix et lance la musique", () => {
     const { dialog } = open("/");
-    fireEvent.click(screen.getByRole("button", { name: "Avec le son" }));
+    fireEvent.click(screen.getByRole("button", { name: /Faire le voyage/ }));
+    expect(dialog).toHaveAttribute("open");
+    expect(screen.getByRole("heading", { name: "Avec le son\u00a0?" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Activer le son" }));
     expect(play).toHaveBeenCalled();
     expect(window.localStorage.getItem("portfolio-sound-choice")).toBe("on");
     expect(dialog).not.toHaveAttribute("open");
+  });
+
+  it("retient aussi le voyage sans son", () => {
+    const { dialog } = open("/");
+    fireEvent.click(screen.getByRole("button", { name: /Faire le voyage/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Continuer sans son" }));
+    expect(play).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem("portfolio-sound-choice")).toBe("off");
+    expect(dialog).not.toHaveAttribute("open");
+  });
+
+  it("permet de revenir de la question du son au choix de la visite", () => {
+    open("/");
+    fireEvent.click(screen.getByRole("button", { name: /Faire le voyage/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Revenir au choix de la visite" }));
+    expect(screen.getByRole("heading", { name: "Deux façons de visiter" })).toBeInTheDocument();
+    expect(window.localStorage.getItem("portfolio-sound-choice")).toBeNull();
   });
 
   it("ne tranche pas le son quand on choisit L'essentiel", () => {
@@ -64,8 +84,9 @@ describe("Fenêtre d'entrée", () => {
 
   it("ne pose que la question du son hors de l'accueil", () => {
     open("/projets/lokali");
-    expect(screen.getByRole("heading", { name: "Avec le son ?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Avec le son\u00a0?" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Lire l.essentiel/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Revenir au choix de la visite" })).not.toBeInTheDocument();
   });
 
   it("n'interrompt pas la lecture de L'essentiel, ni les études de cas ouvertes depuis elle", () => {
@@ -80,7 +101,7 @@ describe("Fenêtre d'entrée", () => {
     window.sessionStorage.setItem("portfolio-essentiel", "1");
     const { dialog } = open("/");
     expect(dialog).toHaveAttribute("open");
-    expect(screen.getByRole("heading", { name: "Avec le son ?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Avec le son\u00a0?" })).toBeInTheDocument();
   });
 
   it("ne revient pas une fois le choix fait", () => {
